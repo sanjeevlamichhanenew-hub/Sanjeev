@@ -1,0 +1,23 @@
+# Sanjeev Lamichhane
+
+> Mechanical engineer. M.S. student in Mechanical Engineering and Graduate Research Assistant at the University of Dayton (Dayton, Ohio, USA), since August 2026. Works across machine design, finite element analysis (ANSYS), digital fabrication (CNC, laser, 3D printing) and materials/energy research. Open to PhD positions, research collaborations, and mechanical engineering roles and internships.
+
+Contact: sanjeevlamichhanenew@gmail.com · LinkedIn: https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275
+
+## Summary
+- Education: M.S. Mechanical Engineering, University of Dayton (2026–present); B.E. Mechanical Engineering, Pulchowk Campus, IOE, Tribhuvan University, Nepal (2019–2024).
+- Experience: Graduate Research Assistant, University of Dayton (Aug 2026–present); Technical Assistant, Design & Fabrication, Fablab Nepal (Apr 2025–Apr 2026); Mechanical Engineer (energy audits, municipal energy planning), Multiscope Solution Pvt. Ltd. (Jun 2024–Apr 2025); Design & Modelling Intern, Ropeway Nepal (Oct–Dec 2023).
+- Awards: 1st place, national-level Go-Kart race, Mechtrix 2079 and Mechtrix 2080 (IOE Pulchowk); 2nd runner-up, BE-level 3D Design Hackathon, Mechtrix 2080.
+- Skills: SolidWorks, ANSYS (structural, thermal, impact), AutoCAD, Python, Vectric Aspire, CorelDRAW, LEAP; CNC router, CNC laser, 3D printing, welding, lathe, PCB milling; UTM testing, LCR measurements, energy audits.
+- Research interests: machine design and mechanisms; simulation-driven design; sustainable materials and manufacturing (bamboo composites); energy storage (laser-induced graphene supercapacitors) and energy systems.
+
+## Projects
+- [Bamboo Panel Manufacturing Machine](https://sanjeevlamichhane.com.np/projects/bamboo-panel-machine.html): B.E. thesis. Prototype machine for adhesive application, mat formation and hot pressing of bamboo panels; curved cam–follower converts a bottle jack into a press; ANSYS structural (24.02 MPa avg von Mises, 0.31 mm max deflection) and thermal analysis; urea-formaldehyde panels reached 45.971 MPa peak compressive stress.
+- [FireBall 2.0 Go-Kart](https://sanjeevlamichhane.com.np/projects/go-kart.html): Chassis designed and analysed in ANSYS for static and impact loads; 150 cc engine, 85 km/h; 1st place at Mechtrix national-level Go-Kart race (2079 and 2080).
+- [Laser-Induced Graphene Supercapacitors](https://sanjeevlamichhane.com.np/projects/lig-supercapacitor.html): CO₂-laser-written graphene electrodes on polyimide; six 1 M aqueous electrolytes compared; HCl highest areal capacitance (129 µF/cm²), H₂SO₄ lowest ESR (1.35 Ω).
+- [Injection Molding Machine](https://sanjeevlamichhane.com.np/projects/injection-molding-machine.html): Plasticpreneur-based manual injection molder designed in SolidWorks, CNC-routed plywood frame, heating and controls integrated, built at Fablab Nepal (2025).
+- [Automatic Vertical Fin Gate](https://sanjeevlamichhane.com.np/projects/fin-gate.html): Space-saving gate with interlocking folding fins and a weight-balance mechanism; 2nd runner-up, 3D Design Hackathon.
+
+## Pages
+- [Home](https://sanjeevlamichhane.com.np/)
+- [Résumé](https://sanjeevlamichhane.com.np/cv.html)
