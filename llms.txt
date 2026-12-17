@@ -1,12 +1,12 @@
 # Sanjeev Lamichhane
 
-> Mechanical engineer. M.S. student in Mechanical Engineering and Graduate Research Assistant at the University of Dayton (Dayton, Ohio, USA), since August 2026. Works across machine design, finite element analysis (ANSYS), digital fabrication (CNC, laser, 3D printing) and materials/energy research. Open to PhD positions, research collaborations, and mechanical engineering roles and internships.
+> Mechanical engineer. M.S. student in Mechanical Engineering and Research Assistant at the University of Dayton (Dayton, Ohio, USA), since August 2026. Works across machine design, finite element analysis (ANSYS), digital fabrication (CNC, laser, 3D printing) and materials/energy research. Open to PhD positions, research collaborations, and mechanical engineering roles and internships.
 
 Contact: sanjeevlamichhanenew@gmail.com · LinkedIn: https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275
 
 ## Summary
 - Education: M.S. Mechanical Engineering, University of Dayton (2026–present); B.E. Mechanical Engineering, Pulchowk Campus, IOE, Tribhuvan University, Nepal (2019–2024).
-- Experience: Graduate Research Assistant, University of Dayton (Aug 2026–present); Technical Assistant, Design & Fabrication, Fablab Nepal (Apr 2025–Apr 2026); Mechanical Engineer (energy audits, municipal energy planning), Multiscope Solution Pvt. Ltd. (Jun 2024–Apr 2025); Design & Modelling Intern, Ropeway Nepal (Oct–Dec 2023).
+- Experience: Research Assistant, ITAC Lab, University of Dayton (Aug 2026–present); Technical Assistant, Design & Fabrication, Fablab Nepal (Apr 2025–Apr 2026); Mechanical Engineer (energy audits, municipal energy planning), Multiscope Solution Pvt. Ltd. (Jun 2024–Apr 2025); Design & Modelling Intern, Ropeway Nepal (Oct–Dec 2023).
 - Awards: 1st place, national-level Go-Kart race, Mechtrix 2079 and Mechtrix 2080 (IOE Pulchowk); 2nd runner-up, BE-level 3D Design Hackathon, Mechtrix 2080.
 - Skills: SolidWorks, ANSYS (structural, thermal, impact), AutoCAD, Python, Vectric Aspire, CorelDRAW, LEAP; CNC router, CNC laser, 3D printing, welding, lathe, PCB milling; UTM testing, LCR measurements, energy audits.
 - Research interests: machine design and mechanisms; simulation-driven design; sustainable materials and manufacturing (bamboo composites); energy storage (laser-induced graphene supercapacitors) and energy systems.

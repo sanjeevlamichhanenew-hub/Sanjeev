@@ -191,7 +191,7 @@ def footer(pre='', sheet='1 OF 1', title='PORTFOLIO'):
     <div class="footer-top">
       <div>
         <a class="brand" href="{base}"><span class="brand-mark">SL</span><span class="brand-name">Sanjeev Lamichhane</span></a>
-        <p class="footer-blurb">Mechanical engineer — M.S. student and graduate research assistant at the University of Dayton, Ohio. Machine design, simulation, fabrication and materials research.</p>
+        <p class="footer-blurb">Mechanical engineer — M.S. student and research assistant at the University of Dayton, Ohio. Machine design, simulation, fabrication and materials research.</p>
       </div>
       <div><p class="footer-h">Projects</p><ul>{proj}</ul></div>
       <div><p class="footer-h">Connect</p><ul>
@@ -282,8 +282,8 @@ def project_card(p):
 PERSON = {
   "@type": "Person", "@id": SITE + "/#person", "name": "Sanjeev Lamichhane", "url": SITE + "/",
   "image": SITE + "/assets/img/profile-960.webp", "email": "mailto:" + EMAIL,
-  "jobTitle": "Graduate Research Assistant; M.S. student in Mechanical Engineering",
-  "description": "Mechanical engineer specialising in machine design, finite element analysis, digital fabrication and materials testing. M.S. Mechanical Engineering student and graduate research assistant at the University of Dayton.",
+  "jobTitle": "Research Assistant; M.S. student in Mechanical Engineering",
+  "description": "Mechanical engineer specialising in machine design, finite element analysis, digital fabrication and materials testing. M.S. Mechanical Engineering student and research assistant at the University of Dayton.",
   "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Dayton", "address": {"@type": "PostalAddress", "addressLocality": "Dayton", "addressRegion": "OH", "addressCountry": "US"}},
   "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Pulchowk Campus, Institute of Engineering, Tribhuvan University"}],
   "address": {"@type": "PostalAddress", "addressLocality": "Dayton", "addressRegion": "OH", "addressCountry": "US"},
@@ -311,7 +311,7 @@ def home():
     filt = ''.join(f'<button class="filter" type="button" data-filter="{k}" aria-pressed="{"true" if k=="all" else "false"}">{t}<span class="count">{counts[k]}</span></button>' for k, t in FILTERS)
     cards = '\n'.join(project_card(p) for p in PROJECTS)
     out = head('Sanjeev Lamichhane — Mechanical Engineer | Machine Design, FEA & Fabrication',
-               'Sanjeev Lamichhane is a mechanical engineer and graduate research assistant at the University of Dayton (M.S. Mechanical Engineering). Machine design, ANSYS simulation, digital fabrication and materials research — bamboo panel press, two-time Go-Kart race winner, LIG supercapacitors.',
+               'Sanjeev Lamichhane is a mechanical engineer and research assistant at the University of Dayton (M.S. Mechanical Engineering). Machine design, ANSYS simulation, digital fabrication and materials research — bamboo panel press, two-time Go-Kart race winner, LIG supercapacitors.',
                '', pre, jsonld=ld,
                extra=f'<link rel="preload" as="image" href="assets/img/profile-480.webp" imagesrcset="assets/img/profile-480.webp 480w, assets/img/profile-960.webp 960w" imagesizes="(min-width:960px) 300px, 60vw">')
     out += header(pre, home=True)
@@ -324,7 +324,7 @@ def home():
       <div>
         <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Open to PhD positions &amp; engineering roles</span>
         <h1 id="hero-title">Sanjeev <span class="serif-italic">Lamichhane</span></h1>
-        <p class="hero-role">Mechanical Engineer <span>· M.S. student &amp; Graduate Research Assistant, University of Dayton</span></p>
+        <p class="hero-role">Mechanical Engineer <span>· M.S. student &amp; Research Assistant, University of Dayton</span></p>
         <p class="lead">I design machines, test them in simulation, and then build them — from a hot press for bamboo building panels to a race-winning go-kart and laser-made graphene supercapacitors.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#projects">View my work {ic('arrow')}</a>
@@ -356,13 +356,13 @@ def home():
       <div class="about-text reveal">
         <p>I’m a mechanical engineer who enjoys taking an idea all the way through: modelling it in CAD, checking it with finite element analysis, building it with my own hands, and then measuring whether it really works. My projects span machine design and mechanisms, structural and thermal simulation, digital fabrication, and materials testing.</p>
         <p>After my B.E. in Mechanical Engineering at <b>Pulchowk Campus (IOE, Tribhuvan University)</b>, I worked on energy audits and municipal energy plans at Multiscope Solution, then spent a year at <b>Fablab Nepal</b> designing and building machines and teaching students and teachers digital fabrication.</p>
-        <p>Since August 2026 I’ve been pursuing an <b>M.S. in Mechanical Engineering at the University of Dayton</b>, Ohio, where I also work as a <b>graduate research assistant</b>.</p>
+        <p>Since August 2026 I’ve been pursuing an <b>M.S. in Mechanical Engineering at the University of Dayton</b>, Ohio, where I also work as a <b>research assistant</b>.</p>
         <blockquote class="pullquote">“Engineering is as much an art of observation as it is a science of calculation. I always look for the <em>why</em> before the <em>how</em>.”<cite>— my working philosophy</cite></blockquote>
       </div>
       <aside class="facts reveal" aria-label="Quick facts">
         <dl>
           <div class="fact"><dt>Now</dt><dd>M.S. Mechanical Engineering<span>University of Dayton · since Aug 2026</span></dd></div>
-          <div class="fact"><dt>Role</dt><dd>Graduate Research Assistant<span>University of Dayton</span></dd></div>
+          <div class="fact"><dt>Role</dt><dd>Research Assistant<span>ITAC Lab, University of Dayton</span></dd></div>
           <div class="fact"><dt>Based in</dt><dd>Dayton, Ohio, USA</dd></div>
           <div class="fact"><dt>Focus</dt><dd>Machine design · FEA · fabrication · materials</dd></div>
           <div class="fact"><dt>Open to</dt><dd>PhD positions, research collaborations, engineering roles &amp; internships</dd></div>
@@ -426,7 +426,7 @@ def home():
       <div class="reveal">
         <h3 class="tl-title">{ic('brief')}Experience</h3>
         <ol class="timeline">
-          <li class="tl-item current"><span class="tl-when">Aug 2026 – Present</span><h4>Graduate Research Assistant <span class="now-badge">NOW</span></h4><p class="tl-org">University of Dayton <span>· Dayton, Ohio, USA</span></p>
+          <li class="tl-item current"><span class="tl-when">Aug 2026 – Present</span><h4>Research Assistant <span class="now-badge">NOW</span></h4><p class="tl-org">ITAC Lab, University of Dayton <span>· Dayton, Ohio, USA</span></p>
             <ul><li>Research assistantship alongside M.S. studies in Mechanical Engineering.</li></ul></li>
           <li class="tl-item"><span class="tl-when">Apr 2025 – Apr 2026</span><h4>Technical Assistant — Design &amp; Fabrication</h4><p class="tl-org">Fablab Nepal</p>
             <ul><li>Designed and built machines end-to-end, including a plastic <a href="projects/injection-molding-machine.html">injection molding machine</a>.</li>
@@ -777,13 +777,13 @@ def cases():
 # ---------------------------------------------------------------- CV page
 def cv():
     pre = ''
-    out = head('Résumé — Sanjeev Lamichhane, Mechanical Engineer', 'Résumé of Sanjeev Lamichhane: M.S. Mechanical Engineering student and graduate research assistant at the University of Dayton; machine design, FEA, fabrication and materials research.', 'cv.html', pre,
+    out = head('Résumé — Sanjeev Lamichhane, Mechanical Engineer', 'Résumé of Sanjeev Lamichhane: M.S. Mechanical Engineering student and research assistant at the University of Dayton; machine design, FEA, fabrication and materials research.', 'cv.html', pre,
                jsonld={"@context": "https://schema.org", **PERSON})
     out += header(pre)
     out += f'''<main id="main" class="cv">
   <span class="eyebrow">Résumé</span>
   <h1 style="margin-top:12px">Sanjeev Lamichhane</h1>
-  <p class="hero-role" style="margin:8px 0 10px">Mechanical Engineer <span>· M.S. student &amp; Graduate Research Assistant, University of Dayton</span></p>
+  <p class="hero-role" style="margin:8px 0 10px">Mechanical Engineer <span>· M.S. student &amp; Research Assistant, University of Dayton</span></p>
   <div class="cv-contact"><span>Dayton, Ohio, USA</span><a class="link" href="mailto:{EMAIL}">{EMAIL}</a><a class="link" href="{SITE}">sanjeevlamichhane.com.np</a><a class="link" href="{LINKEDIN}">LinkedIn</a></div>
   <div class="cv-actions"><button class="btn btn-primary btn-sm" type="button" onclick="window.print()">{ic('printer')}Print / save as PDF</button><a class="btn btn-ghost btn-sm" href="files/Sanjeev_Lamichhane_CV.pdf" target="_blank" rel="noopener">{ic('download')}Download PDF</a></div>
 
@@ -794,7 +794,7 @@ def cv():
   <div class="cv-item"><div class="row"><b>Higher Secondary (10+2), Science — SOS Hermann Gmeiner School, Bhaktapur</b><span class="when">2017 – 2019</span></div></div>
 
   <h2>Experience</h2>
-  <div class="cv-item"><div class="row"><b>Graduate Research Assistant — University of Dayton</b><span class="when">Aug 2026 – Present</span></div>
+  <div class="cv-item"><div class="row"><b>Research Assistant — ITAC Lab, University of Dayton</b><span class="when">Aug 2026 – Present</span></div>
     <ul><li>Research assistantship alongside M.S. studies in Mechanical Engineering.</li></ul></div>
   <div class="cv-item"><div class="row"><b>Technical Assistant, Design &amp; Fabrication — Fablab Nepal</b><span class="when">Apr 2025 – Apr 2026</span></div>
     <ul><li>CAD design and modelling in SolidWorks, Vectric Aspire, CorelDRAW and slicers.</li>
@@ -865,13 +865,13 @@ def misc():
 
     llms = f'''# Sanjeev Lamichhane
 
-> Mechanical engineer. M.S. student in Mechanical Engineering and Graduate Research Assistant at the University of Dayton (Dayton, Ohio, USA), since August 2026. Works across machine design, finite element analysis (ANSYS), digital fabrication (CNC, laser, 3D printing) and materials/energy research. Open to PhD positions, research collaborations, and mechanical engineering roles and internships.
+> Mechanical engineer. M.S. student in Mechanical Engineering and Research Assistant at the University of Dayton (Dayton, Ohio, USA), since August 2026. Works across machine design, finite element analysis (ANSYS), digital fabrication (CNC, laser, 3D printing) and materials/energy research. Open to PhD positions, research collaborations, and mechanical engineering roles and internships.
 
 Contact: {EMAIL} · LinkedIn: {LINKEDIN}
 
 ## Summary
 - Education: M.S. Mechanical Engineering, University of Dayton (2026–present); B.E. Mechanical Engineering, Pulchowk Campus, IOE, Tribhuvan University, Nepal (2019–2024).
-- Experience: Graduate Research Assistant, University of Dayton (Aug 2026–present); Technical Assistant, Design & Fabrication, Fablab Nepal (Apr 2025–Apr 2026); Mechanical Engineer (energy audits, municipal energy planning), Multiscope Solution Pvt. Ltd. (Jun 2024–Apr 2025); Design & Modelling Intern, Ropeway Nepal (Oct–Dec 2023).
+- Experience: Research Assistant, ITAC Lab, University of Dayton (Aug 2026–present); Technical Assistant, Design & Fabrication, Fablab Nepal (Apr 2025–Apr 2026); Mechanical Engineer (energy audits, municipal energy planning), Multiscope Solution Pvt. Ltd. (Jun 2024–Apr 2025); Design & Modelling Intern, Ropeway Nepal (Oct–Dec 2023).
 - Awards: 1st place, national-level Go-Kart race, Mechtrix 2079 and Mechtrix 2080 (IOE Pulchowk); 2nd runner-up, BE-level 3D Design Hackathon, Mechtrix 2080.
 - Skills: SolidWorks, ANSYS (structural, thermal, impact), AutoCAD, Python, Vectric Aspire, CorelDRAW, LEAP; CNC router, CNC laser, 3D printing, welding, lathe, PCB milling; UTM testing, LCR measurements, energy audits.
 - Research interests: machine design and mechanisms; simulation-driven design; sustainable materials and manufacturing (bamboo composites); energy storage (laser-induced graphene supercapacitors) and energy systems.
