@@ -322,7 +322,7 @@ def home():
   <div class="container">
     <div class="hero-grid">
       <div>
-        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Open to PhD positions &amp; engineering roles</span>
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Seeking PhD positions &amp; engineering roles</span>
         <h1 id="hero-title">Sanjeev <span class="serif-italic">Lamichhane</span></h1>
         <p class="hero-role">Mechanical Engineer <span>· M.S. student &amp; Graduate Research Assistant, University of Dayton</span></p>
         <p class="lead">I design machines, check them in ANSYS and build them. Past work includes a hot press for bamboo panels, a go-kart that won two national races, and graphene supercapacitors made with a CO₂ laser.</p>
@@ -865,7 +865,7 @@ def misc():
 
     llms = f'''# Sanjeev Lamichhane
 
-> Mechanical engineer. M.S. student in Mechanical Engineering and Graduate Research Assistant at the University of Dayton (Dayton, Ohio, USA), since August 2026. Works across machine design, finite element analysis (ANSYS), digital fabrication (CNC, laser, 3D printing) and materials/energy research. Open to PhD positions, research collaborations, and mechanical engineering roles and internships.
+> Mechanical engineer. M.S. student in Mechanical Engineering and Graduate Research Assistant at the University of Dayton (Dayton, Ohio, USA), since August 2026. Works across machine design, finite element analysis (ANSYS), digital fabrication (CNC, laser, 3D printing) and materials/energy research. Seeking PhD positions; also open to research collaborations and mechanical engineering roles and internships.
 
 Contact: {EMAIL} · LinkedIn: {LINKEDIN}
 
