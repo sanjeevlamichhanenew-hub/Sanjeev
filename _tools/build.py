@@ -5,7 +5,7 @@ import json, math, os, html, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sanjeevlamichhane.com.np'
 M = json.load(open(os.path.join(R, '_tools', 'image-manifest.json')))
-VERSION = '20261217c'
+VERSION = '20261217e'
 EMAIL = 'sanjeevlamichhanenew@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275'
 UPDATED = 'December 2026'
@@ -70,9 +70,10 @@ def full(name, pre=''):
     return f'{pre}assets/img/{name}-{max(M[name]["sizes"])}.webp'
 
 def loop_video(name, poster, label, pre='', cls=''):
+    # Animated WebP made from the original GIF: always plays, like a GIF.
     c = f' class="{cls}"' if cls else ''
-    return (f'<video{c} data-loop muted loop playsinline preload="none" poster="{pre}assets/img/{poster}-400.webp" '
-            f'aria-hidden="true" title="{e(label)}" width="400"><source src="{pre}assets/video/{name}.webm" type="video/webm"><source src="{pre}assets/video/{name}.mp4" type="video/mp4"></video>')
+    h = {'injection-loop': 225, 'gate-loop': 261}[name]
+    return f'<img{c} src="{pre}assets/img/{name}.webp" alt="{e(label)}" width="400" height="{h}" loading="lazy" decoding="async">'
 
 # ---------------------------------------------------------------- gears (blueprint SVG)
 def gear_path(n, r, depth, hub):
@@ -136,8 +137,8 @@ def head(title, desc, path, pre='', og_image='assets/img/og-card.jpg', extra='',
 <meta name="description" content="{e(desc)}">
 <meta name="author" content="Sanjeev Lamichhane">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Sanjeev Lamichhane">
 <meta property="og:title" content="{e(title)}">
@@ -689,6 +690,7 @@ def cases():
        ('overview', 'At a glance', kpis([('CAD → machine', 'Complete design-to-build cycle'), ('18 mm', 'Plywood frame parts, CNC-routed'), ('3', 'Disciplines combined: mechanical, CNC fabrication, electrical')])
           + compare),
        ('design', 'Design', '<p>The machine was modelled part by part in SolidWorks, assembled to check fit, and rendered to review proportions and appearance before anything was cut.</p>'
+          + f'<figure class="fig"><div class="fig-media">{loop_video("injection-loop", "", "Animation of the injection molding machine design", pre)}</div><figcaption>Animation of the machine design.</figcaption></figure>'
           + figure('inj-sketch', 'Dimensioned SolidWorks sketch of the frame profile.', pre, 'Fig. 1')
           + figure('inj-assembly', 'Complete machine assembly in SolidWorks.', pre, 'Fig. 2')
           + figure('inj-metal', 'Metal sub-assembly: barrel, nozzle, heater block and screw drive.', pre, 'Fig. 3')),
@@ -889,7 +891,7 @@ Contact: {EMAIL} · LinkedIn: {LINKEDIN}
 '''
     open(R + '/llms.txt', 'w').write(llms)
 
-    fav = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f1a2a"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="600" fill="#f7f5f0">SL</text><rect x="14" y="48" width="36" height="3" rx="1.5" fill="#c2652a"/></svg>'
+    fav = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a66c2"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="600" fill="#ffffff">SL</text><rect x="14" y="48" width="36" height="3" rx="1.5" fill="#ffffff" opacity=".7"/></svg>'
     open(R + '/favicon.svg', 'w').write(fav)
 
 if __name__ == '__main__':
