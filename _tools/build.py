@@ -5,7 +5,7 @@ import json, math, os, html, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sanjeevlamichhane.com.np'
 M = json.load(open(os.path.join(R, '_tools', 'image-manifest.json')))
-VERSION = '20261217b'
+VERSION = '20261217c'
 EMAIL = 'sanjeevlamichhanenew@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275'
 UPDATED = 'December 2026'
@@ -171,7 +171,7 @@ def header(pre='', home=False):
 <div class="progress" aria-hidden="true"><span></span></div>
 <header class="site-header">
   <div class="container nav">
-    <a class="brand" href="{pre}index.html" aria-label="Sanjeev Lamichhane — home"><span class="brand-mark">SL</span><span class="brand-name">Sanjeev Lamichhane</span></a>
+    <a class="brand" href="{pre}index.html" aria-label="Sanjeev Lamichhane, home"><span class="brand-mark">SL</span><span class="brand-name">Sanjeev Lamichhane</span></a>
     <nav aria-label="Primary"><ul class="nav-links">{links}</ul></nav>
     <div class="nav-actions">
       <a class="btn btn-primary btn-sm nav-cv" href="{pre}cv.html">{ic('file')}Résumé</a>
@@ -191,7 +191,7 @@ def footer(pre='', sheet='1 OF 1', title='PORTFOLIO'):
     <div class="footer-top">
       <div>
         <a class="brand" href="{base}"><span class="brand-mark">SL</span><span class="brand-name">Sanjeev Lamichhane</span></a>
-        <p class="footer-blurb">Mechanical engineer — M.S. student and graduate research assistant at the University of Dayton, Ohio. Machine design, simulation, fabrication and materials research.</p>
+        <p class="footer-blurb">Mechanical engineer. M.S. student and Graduate Research Assistant at the University of Dayton, Ohio.</p>
       </div>
       <div><p class="footer-h">Projects</p><ul>{proj}</ul></div>
       <div><p class="footer-h">Connect</p><ul>
@@ -223,10 +223,10 @@ PROJECTS = [
  dict(slug='bamboo-panel-machine', short='Bamboo Panel Machine', title='Bamboo Panel Manufacturing Machine',
       cats='design fabrication simulation research', when='2023 – 2024', ctx='B.E. thesis · IOE Pulchowk',
       card_img='bamboo-cad', card_alt='SolidWorks model of the bamboo panel manufacturing machine', feature=True,
-      blurb='A prototype machine that glues, forms and hot-presses bamboo strips into structural panels — towards locally made bamboo building components.',
+      blurb='A prototype machine that glues, forms and hot-presses bamboo strips into structural panels for building use.',
       outcome='Urea-formaldehyde panels reached <b>45.97 MPa</b> peak compressive stress; frame validated in ANSYS.',
       tags=['SolidWorks', 'ANSYS', 'Hot pressing', 'Arduino', 'UTM testing'], pdf='Bamboo.pdf'),
- dict(slug='go-kart', short='FireBall 2.0 Go-Kart', title='FireBall 2.0 — Racing Go-Kart',
+ dict(slug='go-kart', short='FireBall 2.0 Go-Kart', title='FireBall 2.0 Racing Go-Kart',
       cats='design fabrication simulation', when='2023 – 2024', ctx='Mechtrix national Go-Kart race',
       card_img='gokart-cad', card_alt='CAD model of the FireBall 2.0 go-kart chassis', feature=True,
       blurb='Chassis designed, simulated for static and impact loads, and fabricated for a three-day national racing league.',
@@ -235,8 +235,8 @@ PROJECTS = [
  dict(slug='injection-molding-machine', short='Injection Molding Machine', title='Injection Molding Machine',
       cats='design fabrication', when='2025', ctx='Fablab Nepal',
       card_video=('injection-loop', 'injection-loop-poster'), card_alt='Animation of the injection molding machine design',
-      blurb='A manual plastic injection molding machine based on the open Plasticpreneur design — modelled, CNC-cut, wired and assembled.',
-      outcome='Taken from <b>CAD to a working machine</b>: CNC-routed 18 mm plywood frame with integrated heating and controls.',
+      blurb='A manual plastic injection molding machine based on the open Plasticpreneur design. I modelled, CNC-cut, wired and assembled it.',
+      outcome='Built at Fablab Nepal: <b>CNC-routed 18 mm plywood frame</b> with heating and controls wired in.',
       tags=['SolidWorks', 'Vectric Aspire', 'CNC router', 'Electrical integration'], pdf=None),
  dict(slug='lig-supercapacitor', short='LIG Supercapacitors', title='Laser-Induced Graphene Supercapacitors',
       cats='research fabrication', when='2025', ctx='Independent research study',
@@ -300,7 +300,7 @@ PERSON = {
 def home():
     pre = ''
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "ProfilePage", "@id": SITE + "/#page", "url": SITE + "/", "name": "Sanjeev Lamichhane — Mechanical Engineer",
+        {"@type": "ProfilePage", "@id": SITE + "/#page", "url": SITE + "/", "name": "Sanjeev Lamichhane, Mechanical Engineer",
          "dateModified": "2026-12-17", "mainEntity": {"@id": SITE + "/#person"}},
         PERSON,
         {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Sanjeev Lamichhane", "publisher": {"@id": SITE + "/#person"}},
@@ -310,8 +310,8 @@ def home():
     counts = {k: sum(1 for p in PROJECTS if k == 'all' or k in p['cats'].split()) for k, _ in FILTERS}
     filt = ''.join(f'<button class="filter" type="button" data-filter="{k}" aria-pressed="{"true" if k=="all" else "false"}">{t}<span class="count">{counts[k]}</span></button>' for k, t in FILTERS)
     cards = '\n'.join(project_card(p) for p in PROJECTS)
-    out = head('Sanjeev Lamichhane — Mechanical Engineer | Machine Design, FEA & Fabrication',
-               'Sanjeev Lamichhane is a mechanical engineer and graduate research assistant at the University of Dayton (M.S. Mechanical Engineering). Machine design, ANSYS simulation, digital fabrication and materials research — bamboo panel press, two-time Go-Kart race winner, LIG supercapacitors.',
+    out = head('Sanjeev Lamichhane | Mechanical Engineer | Machine Design, FEA & Fabrication',
+               'Sanjeev Lamichhane is a mechanical engineer and graduate research assistant at the University of Dayton (M.S. Mechanical Engineering). Machine design, ANSYS simulation, digital fabrication and materials research, bamboo panel press, two-time Go-Kart race winner, LIG supercapacitors.',
                '', pre, jsonld=ld,
                extra=f'<link rel="preload" as="image" href="assets/img/profile-480.webp" imagesrcset="assets/img/profile-480.webp 480w, assets/img/profile-960.webp 960w" imagesizes="(min-width:960px) 300px, 60vw">')
     out += header(pre, home=True)
@@ -325,7 +325,7 @@ def home():
         <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Open to PhD positions &amp; engineering roles</span>
         <h1 id="hero-title">Sanjeev <span class="serif-italic">Lamichhane</span></h1>
         <p class="hero-role">Mechanical Engineer <span>· M.S. student &amp; Graduate Research Assistant, University of Dayton</span></p>
-        <p class="lead">I design machines, test them in simulation, and then build them — from a hot press for bamboo building panels to a race-winning go-kart and laser-made graphene supercapacitors.</p>
+        <p class="lead">I design machines, check them in ANSYS and build them. Past work includes a hot press for bamboo panels, a go-kart that won two national races, and graphene supercapacitors made with a CO₂ laser.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#projects">View my work {ic('arrow')}</a>
           <a class="btn btn-ghost" href="cv.html">{ic('file')}Résumé</a>
@@ -351,13 +351,13 @@ def home():
 <!-- ============ ABOUT ============ -->
 <section class="section section-alt" id="about" aria-labelledby="about-title">
   <div class="container">
-    <div class="section-head reveal"><span class="eyebrow">01 · About</span><h2 id="about-title">From first sketch to tested prototype</h2></div>
+    <div class="section-head reveal"><span class="eyebrow">01</span><h2 id="about-title">About</h2></div>
     <div class="about-grid">
       <div class="about-text reveal">
-        <p>I’m a mechanical engineer who enjoys taking an idea all the way through: modelling it in CAD, checking it with finite element analysis, building it with my own hands, and then measuring whether it really works. My projects span machine design and mechanisms, structural and thermal simulation, digital fabrication, and materials testing.</p>
+        <p>I am a mechanical engineer. On most of my projects I did the CAD, the finite element analysis, the fabrication and the testing myself. The work covers mechanisms, structural and thermal simulation, CNC and laser fabrication, and materials testing.</p>
         <p>After my B.E. in Mechanical Engineering at <b>Pulchowk Campus (IOE, Tribhuvan University)</b>, I worked on energy audits and municipal energy plans at Multiscope Solution, then spent a year at <b>Fablab Nepal</b> designing and building machines and teaching students and teachers digital fabrication.</p>
         <p>Since August 2026 I’ve been pursuing an <b>M.S. in Mechanical Engineering at the University of Dayton</b>, Ohio, where I also work as a <b>graduate research assistant</b>.</p>
-        <blockquote class="pullquote">“Engineering is as much an art of observation as it is a science of calculation. I always look for the <em>why</em> before the <em>how</em>.”<cite>— my working philosophy</cite></blockquote>
+        <blockquote class="pullquote">“Engineering is as much an art of observation as it is a science of calculation. I always look for the <em>why</em> before the <em>how</em>.”</blockquote>
       </div>
       <aside class="facts reveal" aria-label="Quick facts">
         <dl>
@@ -376,31 +376,31 @@ def home():
 <!-- ============ RESEARCH ============ -->
 <section class="section" id="research" aria-labelledby="research-title">
   <div class="container">
-    <div class="section-head reveal"><span class="eyebrow">02 · Research interests</span><h2 id="research-title">Where I want to go deeper</h2>
-      <p>Each interest below grows out of work I have already done — follow the links to see the evidence.</p></div>
+    <div class="section-head reveal"><span class="eyebrow">02</span><h2 id="research-title">Research interests</h2>
+      <p>Each topic links to a project where I have already worked on it.</p></div>
     <div class="interests">
       <article class="interest reveal"><div class="interest-icon">{ic('cog')}</div><h3>Machine design &amp; mechanisms</h3>
         <p>Cam–follower presses, linkages and weight-balanced mechanisms; designing machines that are simple to build locally and reliable to run.</p>
         <div class="evidence"><a href="projects/bamboo-panel-machine.html">Bamboo press</a><a href="projects/fin-gate.html">Fin gate</a><a href="projects/injection-molding-machine.html">Injection molder</a></div></article>
-      <article class="interest reveal"><div class="interest-icon">{ic('layers')}</div><h3>Simulation-driven design (FEA)</h3>
+      <article class="interest reveal"><div class="interest-icon">{ic('layers')}</div><h3>Finite element analysis</h3>
         <p>Static, impact and steady-state thermal analysis in ANSYS to size structures and catch failure modes before cutting any metal.</p>
         <div class="evidence"><a href="projects/go-kart.html">Go-kart chassis</a><a href="projects/bamboo-panel-machine.html">Press frame</a></div></article>
       <article class="interest reveal"><div class="interest-icon">{ic('leaf')}</div><h3>Sustainable materials &amp; manufacturing</h3>
         <p>Bamboo composite panels as a low-carbon structural material, adhesive selection and compressive testing, and small-scale plastic processing.</p>
         <div class="evidence"><a href="projects/bamboo-panel-machine.html">Bamboo panels</a><a href="projects/injection-molding-machine.html">Plastic molding</a></div></article>
       <article class="interest reveal"><div class="interest-icon">{ic('battery')}</div><h3>Energy storage &amp; energy systems</h3>
-        <p>Laser-induced graphene electrodes for supercapacitors, plus hands-on experience in energy audits, energy planning and GHG projections.</p>
+        <p>Laser-induced graphene electrodes for supercapacitors, plus work on energy audits, energy planning and GHG projections.</p>
         <div class="evidence"><a href="projects/lig-supercapacitor.html">LIG supercapacitors</a><a href="#experience">Energy audits</a></div></article>
     </div>
-    <div class="research-cta reveal"><p><b>Professors and research groups:</b> if your lab works on related problems, I would be glad to hear about PhD or research opportunities.</p><a class="btn btn-primary btn-sm" href="#contact">Get in touch {ic('arrow')}</a></div>
+    <div class="research-cta reveal"><p><b>For professors:</b> I am looking for PhD positions in these areas. My CV and project reports are on this site.</p><a class="btn btn-primary btn-sm" href="#contact">Get in touch {ic('arrow')}</a></div>
   </div>
 </section>
 
 <!-- ============ PROJECTS ============ -->
 <section class="section section-alt" id="projects" aria-labelledby="projects-title">
   <div class="container">
-    <div class="section-head reveal"><span class="eyebrow">03 · Selected projects</span><h2 id="projects-title">Things I have designed, analysed and built</h2>
-      <p>Each case study explains the problem, my role, the method and the measured result. Filter by the kind of work you care about.</p></div>
+    <div class="section-head reveal"><span class="eyebrow">03</span><h2 id="projects-title">Projects</h2>
+      <p>Each page covers the problem, my role, the method and the results.</p></div>
     <div class="filters" role="group" aria-label="Filter projects">{filt}</div>
     <p id="filter-status" class="sr-only" aria-live="polite"></p>
     <div class="projects">
@@ -410,8 +410,8 @@ def home():
       <h3>More work</h3>
       <ul class="mini-list">
         <li class="mini"><span class="when">Internship · Oct – Dec 2023</span><b>Ropeway gondola &amp; chassis modelling</b><span>3D modelling of a ropeway gondola and chassis, and design of the driving mechanism, at Ropeway Nepal.</span></li>
-        <li class="mini"><span class="when">Earlier go-karts · 1st &amp; 3rd year</span><b>Pulsar-powered kart (75 km/h) — also 1st place</b><span>A chassis built around a 180 cc Bajaj Pulsar engine won Mechtrix 2079; my first kart raced at Mechtrix 2076.</span></li>
-        <li class="mini"><span class="when">Safety device</span><b>SuffoSafe — bathroom smoke evacuation</b><span>An automatic system that detects smoke and vapour build-up and ventilates the room, prompted by a real suffocation incident.</span></li>
+        <li class="mini"><span class="when">Earlier go-karts · 1st &amp; 3rd year</span><b>Pulsar-powered kart (75 km/h), 1st place</b><span>A chassis built around a 180 cc Bajaj Pulsar engine won Mechtrix 2079; my first kart raced at Mechtrix 2076.</span></li>
+        <li class="mini"><span class="when">Safety device</span><b>SuffoSafe bathroom smoke evacuation</b><span>An automatic system that detects smoke and vapour build-up and ventilates the room, prompted by a real suffocation incident.</span></li>
         <li class="mini"><span class="when">Personal project</span><b>Chess-playing robot</b><span>A self-initiated project to design and develop a chess-playing robot, worked on independently alongside my Fablab role.</span></li>
       </ul>
     </div>
@@ -421,18 +421,18 @@ def home():
 <!-- ============ EXPERIENCE ============ -->
 <section class="section" id="experience" aria-labelledby="exp-title">
   <div class="container">
-    <div class="section-head reveal"><span class="eyebrow">04 · Experience &amp; education</span><h2 id="exp-title">Where I have worked and studied</h2></div>
+    <div class="section-head reveal"><span class="eyebrow">04</span><h2 id="exp-title">Experience &amp; education</h2></div>
     <div class="tl-wrap">
       <div class="reveal">
         <h3 class="tl-title">{ic('brief')}Experience</h3>
         <ol class="timeline">
           <li class="tl-item current"><span class="tl-when">Aug 2026 – Present</span><h4>Graduate Research Assistant <span class="now-badge">NOW</span></h4><p class="tl-org">University of Dayton <span>· Dayton, Ohio, USA</span></p>
             <ul><li>Research assistantship alongside M.S. studies in Mechanical Engineering.</li></ul></li>
-          <li class="tl-item"><span class="tl-when">Apr 2025 – Apr 2026</span><h4>Technical Assistant — Design &amp; Fabrication</h4><p class="tl-org">Fablab Nepal</p>
+          <li class="tl-item"><span class="tl-when">Apr 2025 – Apr 2026</span><h4>Technical Assistant, Design &amp; Fabrication</h4><p class="tl-org">Fablab Nepal</p>
             <ul><li>Designed and built machines end-to-end, including a plastic <a href="projects/injection-molding-machine.html">injection molding machine</a>.</li>
                 <li>CAD in SolidWorks, Vectric Aspire and CorelDRAW; ran CNC laser, 3-axis CNC router, 3D printers, vinyl cutter and PCB milling.</li>
-                <li>Led hands-on training for teachers and students in 3D printing, laser cutting and basic electronics.</li></ul></li>
-          <li class="tl-item"><span class="tl-when">Jun 2024 – Apr 2025</span><h4>Mechanical Engineer — Energy</h4><p class="tl-org">Multiscope Solution Pvt. Ltd. <span>· AEPC / WECS-supported projects</span></p>
+                <li>Trained teachers and students in 3D printing, laser cutting and basic electronics.</li></ul></li>
+          <li class="tl-item"><span class="tl-when">Jun 2024 – Apr 2025</span><h4>Mechanical Engineer, Energy</h4><p class="tl-org">Multiscope Solution Pvt. Ltd. <span>· AEPC / WECS-supported projects</span></p>
             <ul><li>Developed Municipal Energy Plans for the shift from traditional fuels to efficient modern energy; energy modelling and GHG projections.</li>
                 <li>Performed energy audits and contributed to Nepal’s national Energy Audit Guidelines (2024).</li></ul></li>
           <li class="tl-item"><span class="tl-when">Oct – Dec 2023</span><h4>Design &amp; Modelling Intern</h4><p class="tl-org">Ropeway Nepal</p>
@@ -449,9 +449,9 @@ def home():
         </ol>
         <h3 class="tl-title" style="margin-top:48px">{ic('trophy')}Honours &amp; awards</h3>
         <ul class="awards" style="margin-top:0">
-          <li class="award"><span class="award-ico">{ic('trophy')}</span><div><b>1st place — National-level Go-Kart race</b><span>Mechtrix 2080 · SOMAES, IOE Pulchowk</span></div></li>
-          <li class="award"><span class="award-ico">{ic('trophy')}</span><div><b>1st place — National-level Go-Kart race</b><span>Mechtrix 2079 · SOMAES, IOE Pulchowk</span></div></li>
-          <li class="award"><span class="award-ico">{ic('cube')}</span><div><b>2nd runner-up — BE-level 3D Design Hackathon</b><span>Automatic fin gate · Mechtrix 2080</span></div></li>
+          <li class="award"><span class="award-ico">{ic('trophy')}</span><div><b>1st place, national-level Go-Kart race</b><span>Mechtrix 2080 · SOMAES, IOE Pulchowk</span></div></li>
+          <li class="award"><span class="award-ico">{ic('trophy')}</span><div><b>1st place, national-level Go-Kart race</b><span>Mechtrix 2079 · SOMAES, IOE Pulchowk</span></div></li>
+          <li class="award"><span class="award-ico">{ic('cube')}</span><div><b>2nd runner-up, BE-level 3D Design Hackathon</b><span>Automatic fin gate · Mechtrix 2080</span></div></li>
         </ul>
       </div>
     </div>
@@ -461,7 +461,7 @@ def home():
 <!-- ============ SKILLS ============ -->
 <section class="section section-alt" id="skills" aria-labelledby="skills-title">
   <div class="container">
-    <div class="section-head reveal"><span class="eyebrow">05 · Skills</span><h2 id="skills-title">Tools I use to get from idea to hardware</h2></div>
+    <div class="section-head reveal"><span class="eyebrow">05</span><h2 id="skills-title">Skills</h2></div>
     <div class="skills">
       <div class="skill-group reveal"><h3>{ic('cube')}Design &amp; CAD</h3><ul class="chips"><li class="chip">SolidWorks</li><li class="chip">AutoCAD</li><li class="chip">Vectric Aspire</li><li class="chip">CorelDRAW</li><li class="chip">Shop drawings</li><li class="chip">3D-printing slicers</li></ul></div>
       <div class="skill-group reveal"><h3>{ic('layers')}Simulation &amp; analysis</h3><ul class="chips"><li class="chip">ANSYS structural</li><li class="chip">ANSYS thermal</li><li class="chip">Impact analysis</li><li class="chip">Python</li><li class="chip">Excel</li><li class="chip">LEAP energy modelling</li></ul></div>
@@ -478,9 +478,9 @@ def home():
   <div class="container">
     <div class="contact-grid">
       <div class="reveal">
-        <span class="eyebrow">06 · Contact</span>
-        <h2 id="contact-title" style="font-size:clamp(2rem,4vw,2.75rem);margin:14px 0 16px">Let’s build something together</h2>
-        <p class="muted" style="font-size:1.06rem">I’m interested in PhD positions, research collaborations, and mechanical engineering roles and internships. The quickest way to reach me is email.</p>
+        <span class="eyebrow">06</span>
+        <h2 id="contact-title" style="font-size:clamp(2rem,4vw,2.75rem);margin:14px 0 16px">Contact</h2>
+        <p class="muted" style="font-size:1.06rem">I am looking for PhD positions and mechanical engineering roles or internships. Email is the fastest way to reach me.</p>
         <div class="contact-lines">
           <div class="contact-line"><span class="ico">{ic('mail')}</span><span class="txt"><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></span><button class="copy-btn" type="button" data-copy="{EMAIL}" aria-label="Copy email address">{ic('copy')}Copy</button></div>
           <a class="contact-line" href="{LINKEDIN}" target="_blank" rel="noopener"><span class="ico">{ic('linkedin')}</span><span class="txt"><small>LinkedIn</small><b>Sanjeev Lamichhane</b></span>{ic('arrow')}</a>
@@ -542,7 +542,7 @@ def role_box(items):
 def report_cta(p, pre):
     if not p['pdf']:
         return ''
-    return f'''<div class="report-cta"><div><h3>Read the full report</h3><p>Complete methodology, calculations and results (PDF).</p></div>
+    return f'''<div class="report-cta"><div><h3>Project report (PDF)</h3><p>Calculations, drawings and test data.</p></div>
 <a class="btn" href="{pre}files/{p['pdf']}" target="_blank" rel="noopener">{ic('download')}Open PDF</a></div>'''
 
 def case_page(p, meta, lead, cover, sections, og_img, cover_cls=''):
@@ -559,7 +559,7 @@ def case_page(p, meta, lead, cover, sections, og_img, cover_cls=''):
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Projects", "item": SITE + "/#projects"},
             {"@type": "ListItem", "position": 3, "name": p['title'], "item": f"{SITE}/projects/{p['slug']}.html"}]}]}
-    out = head(f"{p['title']} — Case study | Sanjeev Lamichhane", p['blurb'], f"projects/{p['slug']}.html", pre,
+    out = head(f"{p['title']} | Sanjeev Lamichhane", p['blurb'], f"projects/{p['slug']}.html", pre,
                og_image=f'assets/img/og-{p["slug"]}.jpg', jsonld=ld, og_type='article')
     out += header(pre)
     idx = PROJECTS.index(p) + 1
@@ -603,24 +603,24 @@ def cases():
     case_page(p,
       [('Context', 'B.E. final-year project, IOE Pulchowk'), ('Team', '4 students · supervised by Assoc. Prof. Dr. Shree Raj Shakya'),
        ('My role', 'Mechanism design, FEA, fabrication &amp; testing'), ('Tools', 'SolidWorks, ANSYS, Arduino, UTM')],
-      'A scaled-down prototype machine that applies adhesive, forms bamboo mats and hot-presses them into structural panels — one essential step towards sustainable, locally manufacturable bamboo building components for housing in Nepal.',
+      'A scaled-down prototype machine that applies adhesive, forms bamboo mats and hot-presses them into structural panels. The aim was bamboo building panels that can be made locally in Nepal.',
       img('bamboo-082-068', 'The fabricated bamboo panel manufacturing machine', pre, sizes='(min-width:1160px) 1080px, 100vw', eager=True),
       [
-       ('overview', 'At a glance', kpis([('45.97 MPa', 'Peak compressive stress — urea-formaldehyde panels'), ('24.02 MPa', 'Average von Mises stress in the frame (FEA)'),
+       ('overview', 'At a glance', kpis([('45.97 MPa', 'Peak compressive stress, urea-formaldehyde panels'), ('24.02 MPa', 'Average von Mises stress in the frame (FEA)'),
                                           ('0.31 mm', 'Maximum frame deflection under load'), ('&lt; 65 °C', 'Hydraulic fluid temperature, verified by thermal analysis'),
                                           ('3', 'Adhesives compared in compressive tests'), ('4', 'Process stages: strips → glue → mat → hot press')])
-                               + '<p>Bamboo grows fast, is strong for its weight and is widely available in Nepal — but turning it into consistent engineered panels normally needs expensive industrial equipment. Our goal was to design and build a compact machine that covers the core of the process and to test the panels it makes.</p>'),
+                               + '<p>Bamboo grows fast, is strong for its weight and is widely available in Nepal, but turning it into consistent engineered panels normally needs expensive industrial equipment. Our goal was to design and build a compact machine that covers the core of the process and to test the panels it makes.</p>'),
        ('approach', 'Approach', '<p>The design moved from concept sketches to a full 3D CAD model in SolidWorks, then to finite element analysis before fabrication.</p>'
           + bullets(['<b>Process design:</b> strip preparation, adhesive application, mat formation and hot pressing combined into one machine.',
                      '<b>Structural validation:</b> static structural analysis of the press frame in ANSYS gave an average von Mises stress of 24.02 MPa and a maximum deflection of 0.31 mm, so we selected a design with a high factor of safety.',
                      '<b>Thermal validation:</b> a steady-state thermal analysis confirmed that the hydraulic fluid stays below 65 °C while the platens are heated.',
                      '<b>Heating &amp; control:</b> an Arduino-based circuit with temperature sensing and relays to control the heating system.'])
-          + figure('bamboo-044-010', 'Full machine model in SolidWorks — adhesive application, mat formation and press in one frame.', pre, 'Fig. 1')
-          + figure('bamboo-053-030', 'ANSYS static structural analysis — total deformation of the press frame (maximum 0.31 mm).', pre, 'Fig. 2')),
-       ('innovation', 'Key design idea: a curved cam follower', '<p>Instead of buying a dedicated hydraulic press, we converted a standard bottle jack into a press. A custom <b>curved cam–follower mechanism</b> gives the follower a tailored motion profile, which improved precision and efficiency while keeping the machine cheap and buildable with local workshop tools.</p>'
+          + figure('bamboo-044-010', 'Full machine model in SolidWorks: adhesive application, mat formation and press in one frame.', pre, 'Fig. 1')
+          + figure('bamboo-053-030', 'ANSYS static structural analysis: total deformation of the press frame (maximum 0.31 mm).', pre, 'Fig. 2')),
+       ('innovation', 'Key design idea: a curved cam follower', '<p>Instead of buying a hydraulic press, we converted a standard bottle jack into a press. A custom <b>curved cam–follower mechanism</b> gives the follower a tailored motion profile, so the press could be built cheaply with local workshop tools.</p>'
           + figure('bamboo-043-009', 'The curved cam–follower mechanism that drives the bottle-jack press.', pre, 'Fig. 3')
-          + '<p>Fabrication happened in several phases. Testing each phase led to real design changes — to the cam–follower mechanism, the heating system and the adhesive application process.</p>'),
-       ('results', 'Results', '<p>Panels were produced with three adhesives — <b>urea formaldehyde</b>, <b>poly synthetic resin</b>, and an <b>alicyclic &amp; ketonic solvent-based adhesive</b> — and tested in compression on a universal testing machine (vertical and horizontal loading).</p>'
+          + '<p>Fabrication happened in several phases. Testing each phase led to design changes in the cam–follower mechanism, the heating system and the adhesive application process.</p>'),
+       ('results', 'Results', '<p>Panels were produced with three adhesives (<b>urea formaldehyde</b>, <b>poly synthetic resin</b>, and an <b>alicyclic &amp; ketonic solvent-based adhesive</b>) and tested in compression on a universal testing machine (vertical and horizontal loading).</p>'
           + '<p>Panels bonded with <b>urea formaldehyde</b> showed the highest peak compressive stress: <b>45.971 MPa</b>.</p>'
           + gallery([('bamboo-085-073', 'A finished bamboo panel'), ('bamboo-086-075', 'Compression test on the universal testing machine'), ('bamboo-089-078', 'Test specimen after failure')], pre)),
        ('role', 'My contribution', role_box(['Designed the curved cam–follower that turns a bottle jack into a controlled press.',
@@ -651,16 +651,16 @@ def cases():
     case_page(p,
       [('Event', 'Mechtrix national-level Go-Kart race, IOE Pulchowk'), ('Team', '4-member student team'),
        ('My role', 'Chassis design, FEA &amp; fabrication'), ('Tools', 'SolidWorks, ANSYS, welding')],
-      'FireBall 2.0 was a high-performance go-kart built for a three-day racing league. We designed the chassis in CAD, verified it under static and impact loads in ANSYS, fabricated it, and kept improving it between races — including an engine upgrade on day two.',
+      'FireBall 2.0 was a high-performance go-kart built for a three-day racing league. We designed the chassis in CAD, verified it under static and impact loads in ANSYS, fabricated it, and changed it between races, including an engine swap on day two.',
       img('gokart-cad', 'CAD model of the FireBall 2.0 go-kart', pre, sizes='(min-width:1160px) 1080px, 100vw', eager=True),
       [
-       ('overview', 'At a glance', kpis([('1st ×2', 'National-level Mechtrix Go-Kart race — 2079 and 2080'), ('85 km/h', 'Top speed after the 150 cc engine upgrade'),
+       ('overview', 'At a glance', kpis([('1st ×2', 'National-level Mechtrix Go-Kart race, 2079 and 2080'), ('85 km/h', 'Top speed after the 150 cc engine upgrade'),
                                           ('2.91', 'Factor of safety under static load'), ('15 kg', 'Roll-cage mass (AISI 1018)'), ('4', 'Load cases simulated in ANSYS'), ('15°', 'Range of adjustable steering geometry')])),
-       ('design', 'Design & specifications', '<p>The goal was a kart that outperforms standard designs while costing less, using affordable materials chosen from the FEA results.</p>' + specs2
+       ('design', 'Design & specifications', '<p>We chose low-cost materials and sized the tubes from the FEA results.</p>' + specs2
           + figure('gokart-007-005', 'Chassis model prepared for analysis.', pre, 'Fig. 1')),
        ('analysis', 'Finite element analysis', '<p>We simulated four load cases on the chassis: static loading, frontal impact, rear impact and side impact. Impact forces came from the impulse–momentum equation (5 g for front/rear at 60 km/h, 2.5 g for side at 30 km/h over 0.2 s). Every case kept the factor of safety above 1, so the design was cleared for fabrication.</p>' + spec
           + figure('gokart-009-008', 'Equivalent stress plot from the ANSYS impact analysis.', pre, 'Fig. 2')),
-       ('build', 'Fabrication & racing', '<p>The chassis was fabricated in-house. During the league the kart started with a 100 cc Splendor engine for baseline performance, then switched to a 150 cc TVS Apache engine on the second day — which meant modifying the engine mounts mid-event. Adjustable steering geometry and chain-tension adjustment let us tune handling and reliability between runs.</p>'
+       ('build', 'Fabrication & racing', '<p>The chassis was fabricated in-house. During the league the kart started with a 100 cc Splendor engine for baseline performance, then switched to a 150 cc TVS Apache engine on the second day, which meant changing the engine mounts during the event. Adjustable steering geometry and chain-tension adjustment let us tune handling and reliability between runs.</p>'
           + gallery([('gokart-004-002', 'FireBall 2.0 assembled'), ('gokart-004-003', 'Chassis during fabrication'), ('gokart-007-005', 'Chassis CAD'), ('gokart-009-008', 'ANSYS stress result')], pre)),
        ('results', 'Results', bullets(['<b>1st place</b> at the Mechtrix 2080 national-level Go-Kart race with FireBall 2.0, reaching <b>85 km/h</b>.',
                                         '<b>1st place</b> the year before (Mechtrix 2079) with a chassis built around a 180 cc Bajaj Pulsar engine (75 km/h).',
@@ -712,8 +712,8 @@ def cases():
             dict(name='Na₂SO₄', plain='Sodium sulfate', type='Neutral', C=122, A=50, ESR=10.02),
             dict(name='NaCl', plain='Sodium chloride', type='Neutral', C=30, A=12, ESR=25.63),
             dict(name='NaHCO₃', plain='Sodium bicarbonate', type='Weak base', C=12, A=5, ESR=15.32)]
-    data = {'metrics': {'A': {'unit': 'µF/cm²', 'note': 'Areal capacitance — higher is better. Acidic electrolytes and NaOH store the most charge.'},
-                        'ESR': {'unit': 'Ω', 'note': 'Equivalent series resistance at 100 kHz — lower is better. H₂SO₄ has by far the lowest internal resistance.'}},
+    data = {'metrics': {'A': {'unit': 'µF/cm²', 'note': 'Areal capacitance (higher is better). Acidic electrolytes and NaOH store the most charge.'},
+                        'ESR': {'unit': 'Ω', 'note': 'Equivalent series resistance at 100 kHz (lower is better). H₂SO₄ has by far the lowest internal resistance.'}},
             'rows': rows}
     table = ''.join(f'<tr><td>{r["name"]}</td><td>{r["type"]}</td><td class="num">{r["C"]}</td><td class="num">{r["A"]}</td><td class="num">{r["ESR"]}</td></tr>' for r in rows)
     chart = f'''<div class="chart-card" data-chart>
@@ -728,11 +728,11 @@ def cases():
     case_page(p,
       [('Context', 'Independent research study'), ('Team', 'Solo project'),
        ('My role', 'Laser optimisation, fabrication, testing &amp; analysis'), ('Equipment', 'GCC Mercury III 60 W CO₂ laser, LCR meter')],
-      'Laser-induced graphene (LIG) can be written directly onto polymer film with a CO₂ laser — no chemicals, no clean room. I fabricated LIG supercapacitors on polyimide tape and compared how six aqueous electrolytes change their capacitance and internal resistance.',
+      'Laser-induced graphene (LIG) can be written directly onto polymer film with a CO₂ laser, without chemical processing. I fabricated LIG supercapacitors on polyimide tape and compared how six aqueous electrolytes change their capacitance and internal resistance.',
       img('lig-fabricated', 'LIG supercapacitor electrodes fabricated on polyimide tape', pre, sizes='(min-width:1160px) 1080px, 100vw', eager=True),
       [
        ('overview', 'At a glance', kpis([('129 µF/cm²', 'Highest areal capacitance (1 M HCl)'), ('1.35 Ω', 'Lowest ESR (1 M H₂SO₄)'), ('6', 'Electrolytes compared: acidic, basic, neutral'),
-                                          ('60 W', 'CO₂ laser used to write the graphene'), ('150 µm', 'Polyimide substrate (3 laminated layers)'), ('0', 'Chemical treatments needed')])),
+                                          ('60 W', 'CO₂ laser used to write the graphene'), ('150 µm', 'Polyimide substrate (3 laminated layers)'), ('100 kHz', 'ESR measurement frequency')])),
        ('method', 'Method', bullets(['<b>Substrate:</b> 50 µm polyimide tape laminated in three layers (150 µm).',
                                       '<b>Laser optimisation:</b> power, speed and defocus tuned on a GCC Mercury III 60 W CO₂ laser, checking surface morphology at 30× magnification for porosity and uniformity without damaging the substrate.',
                                       '<b>Electrodes:</b> interdigitated patterns designed in SolidWorks and CorelDRAW and laser-written into porous, conductive graphene.',
@@ -741,9 +741,9 @@ def cases():
           + gallery([('lig-008-003', 'GCC Mercury III CO₂ laser'), ('lig-009-005', 'Laser parameter settings'), ('lig-006-001', 'LIG surface under magnification'),
                      ('lig-010-007', 'Fabricated electrode sets'), ('lig-012-008', 'Measuring a device'), ('lig-013-009', 'Electrical test set-up')], pre)),
        ('results', 'Results', '<p>Use the toggle to switch between capacitance and ESR. Hover a bar for its exact value.</p>' + chart
-          + '<p>Acidic electrolytes (HCl, H₂SO₄) gave the highest capacitance with low ESR — consistent with the high ionic conductivity and small hydrated size of H⁺ ions, which penetrate the porous LIG network. Neutral salts and the weak base NaHCO₃ stored far less charge and had higher resistance.</p>'),
+          + '<p>Acidic electrolytes (HCl, H₂SO₄) gave the highest capacitance with low ESR, consistent with the high ionic conductivity and small hydrated size of H⁺ ions, which penetrate the porous LIG network. Neutral salts and the weak base NaHCO₃ stored far less charge and had higher resistance.</p>'),
        ('takeaways', 'Takeaways & next steps', bullets(['Electrolyte choice changes capacitance by more than an order of magnitude on identical electrodes.',
-                                      'Laser parameters directly control conductivity, mechanical stability and porosity — and therefore performance.',
+                                      'Laser parameters directly control conductivity, mechanical stability and porosity, and therefore performance.',
                                       'Limitations: only 1 M aqueous electrolytes, one laser system and a fixed device geometry; long-term cycling was not tested.',
                                       'Recommended next steps: other concentrations and mixed electrolytes, non-aqueous and ionic-liquid electrolytes for a wider voltage window, long-term cycling, other laser settings, and larger or flexible/wearable devices.'])),
        ('role', 'My contribution', role_box(['Optimised the laser parameters for producing graphene.', 'Fabricated LIG electrodes on polyimide tape.',
@@ -758,26 +758,26 @@ def cases():
       'An automatic gate designed to take up as little space as possible. Its interlocking fins fold vertically into the pillars, and a mirrored weight-balance mechanism means the drive only has to overcome friction.',
       loop_video('gate-loop', 'gate-loop-poster', 'Animation of the fin gate opening and closing', pre),
       [
-       ('overview', 'At a glance', kpis([('2nd runner-up', 'BE-level 3D Design Hackathon'), ('4 × 5', 'Symmetric wings, five fin panels each'), ('≈ 0', 'Net lifting force — the motor overcomes only friction'),
+       ('overview', 'At a glance', kpis([('2nd runner-up', 'BE-level 3D Design Hackathon'), ('4 × 5', 'Symmetric wings, five fin panels each'), ('≈ 0', 'Net lifting force: the motor overcomes only friction'),
                                           ('90°', 'Panel rotation from closed to open'), ('2', 'Hinges per panel for lateral rigidity'), ('1–2', 'Actuators: motor, linear, hydraulic or pneumatic')])),
        ('structure', 'Structure', '<p>The gate has four wings and is symmetric both horizontally and vertically. Each wing is made of five square-tube panels that rotate about a single shaft, supported by two bushes 13 cm apart for lateral rigidity.</p>'
           + figure('gate-015-023', 'Front view of the closed gate.', pre, 'Fig. 1')),
-       ('mechanisms', 'Mechanisms', bullets(['<b>Interlocking:</b> tubes are bent out of plane so neighbouring panels cross over each other — adding strength without adding thickness.',
+       ('mechanisms', 'Mechanisms', bullets(['<b>Interlocking:</b> tubes are bent out of plane so neighbouring panels cross over each other, which adds strength without adding thickness.',
                                               '<b>Linkage:</b> connects all panels so they move uniformly and smoothly while opening and closing.',
                                               '<b>Two-hinge design:</b> increases lateral rigidity compared with a single hinge, with no extra space except around the shaft.',
                                               '<b>Weight balance:</b> the upper and lower fins mirror each other and are tied by a chain-and-pulley, so their weights cancel during rotation.',
                                               '<b>Drive &amp; lock:</b> one or two actuators; an electronic lock holds the folded panels; motor disengagement allows manual use.'])
           + gallery([('gate-008-012', 'Interlocking panels'), ('gate-012-019', 'Panels folding about the shaft'), ('gate-010-015', 'Two-hinge detail'),
                      ('gate-017-025', 'Motor and gear drive'), ('gate-014-022', 'Alternative fin pattern'), ('gate-022-028', 'Isometric view')], pre)),
-       ('role', 'My contribution', role_box(['Designed the automatic fin gate — its structure, interlocking panels and weight-balanced mechanism — in SolidWorks.',
-                                             'Explored design alternatives for robustness, efficiency and ease of manufacture and maintenance.',
+       ('role', 'My contribution', role_box(['Designed the gate structure, interlocking panels and weight-balanced mechanism in SolidWorks.',
+                                             'Compared alternative fin patterns and drive options for ease of manufacture and maintenance.',
                                              'Presented the design at the Mechtrix 2080 BE-level 3D Design Hackathon, winning 2nd runner-up.'])),
       ], 'gate-015-023', ' narrow')
 
 # ---------------------------------------------------------------- CV page
 def cv():
     pre = ''
-    out = head('Résumé — Sanjeev Lamichhane, Mechanical Engineer', 'Résumé of Sanjeev Lamichhane: M.S. Mechanical Engineering student and graduate research assistant at the University of Dayton; machine design, FEA, fabrication and materials research.', 'cv.html', pre,
+    out = head('Résumé | Sanjeev Lamichhane, Mechanical Engineer', 'Résumé of Sanjeev Lamichhane: M.S. Mechanical Engineering student and graduate research assistant at the University of Dayton; machine design, FEA, fabrication and materials research.', 'cv.html', pre,
                jsonld={"@context": "https://schema.org", **PERSON})
     out += header(pre)
     out += f'''<main id="main" class="cv">
@@ -788,42 +788,42 @@ def cv():
   <div class="cv-actions"><button class="btn btn-primary btn-sm" type="button" onclick="window.print()">{ic('printer')}Print / save as PDF</button><a class="btn btn-ghost btn-sm" href="files/Sanjeev_Lamichhane_CV.pdf" target="_blank" rel="noopener">{ic('download')}Download PDF</a></div>
 
   <h2>Education</h2>
-  <div class="cv-item"><div class="row"><b>M.S. Mechanical Engineering — University of Dayton, Ohio, USA</b><span class="when">Aug 2026 – Present</span></div></div>
-  <div class="cv-item"><div class="row"><b>B.E. Mechanical Engineering — Pulchowk Campus, IOE, Tribhuvan University</b><span class="when">2019 – 2024</span></div>
+  <div class="cv-item"><div class="row"><b>M.S. Mechanical Engineering, University of Dayton, Ohio, USA</b><span class="when">Aug 2026 – Present</span></div></div>
+  <div class="cv-item"><div class="row"><b>B.E. Mechanical Engineering, Pulchowk Campus, IOE, Tribhuvan University</b><span class="when">2019 – 2024</span></div>
     <ul><li>Aggregate 75.44%. Thesis: design and fabrication of a manufacturing machine for bamboo panel production (supervisor: Assoc. Prof. Dr. Shree Raj Shakya).</li></ul></div>
-  <div class="cv-item"><div class="row"><b>Higher Secondary (10+2), Science — SOS Hermann Gmeiner School, Bhaktapur</b><span class="when">2017 – 2019</span></div></div>
+  <div class="cv-item"><div class="row"><b>Higher Secondary (10+2), Science, SOS Hermann Gmeiner School, Bhaktapur</b><span class="when">2017 – 2019</span></div></div>
 
   <h2>Experience</h2>
-  <div class="cv-item"><div class="row"><b>Graduate Research Assistant — University of Dayton</b><span class="when">Aug 2026 – Present</span></div>
+  <div class="cv-item"><div class="row"><b>Graduate Research Assistant, University of Dayton</b><span class="when">Aug 2026 – Present</span></div>
     <ul><li>Research assistantship alongside M.S. studies in Mechanical Engineering.</li></ul></div>
-  <div class="cv-item"><div class="row"><b>Technical Assistant, Design &amp; Fabrication — Fablab Nepal</b><span class="when">Apr 2025 – Apr 2026</span></div>
+  <div class="cv-item"><div class="row"><b>Technical Assistant, Design &amp; Fabrication, Fablab Nepal</b><span class="when">Apr 2025 – Apr 2026</span></div>
     <ul><li>CAD design and modelling in SolidWorks, Vectric Aspire, CorelDRAW and slicers.</li>
         <li>Design for and operation of CNC laser, 3-axis CNC router, 3D printers, vinyl cutter and PCB milling.</li>
         <li>Designed and built an injection molding machine (SolidWorks design, shop drawings, CNC fabrication, electrical integration).</li>
-        <li>Conducted hands-on training for teachers and students in 3D printing, laser cutting and basic electronics.</li></ul></div>
-  <div class="cv-item"><div class="row"><b>Mechanical Engineer — Multiscope Solution Pvt. Ltd.</b><span class="when">Jun 2024 – Apr 2025</span></div>
+        <li>Trained teachers and students in 3D printing, laser cutting and basic electronics.</li></ul></div>
+  <div class="cv-item"><div class="row"><b>Mechanical Engineer, Multiscope Solution Pvt. Ltd.</b><span class="when">Jun 2024 – Apr 2025</span></div>
     <ul><li>Mechanical engineer on AEPC/WECS-supported sustainable energy projects.</li>
         <li>Developed Municipal Energy Plans for the transition from traditional fuels to modern, efficient energy; energy modelling and GHG projections.</li>
         <li>Performed energy audits and contributed to the national Energy Audit Guidelines (2024).</li></ul></div>
-  <div class="cv-item"><div class="row"><b>Design &amp; Modelling Intern — Ropeway Nepal</b><span class="when">Oct – Dec 2023</span></div>
+  <div class="cv-item"><div class="row"><b>Design &amp; Modelling Intern, Ropeway Nepal</b><span class="when">Oct – Dec 2023</span></div>
     <ul><li>3D modelling of a ropeway gondola and chassis; design of the driving mechanism.</li></ul></div>
 
   <h2>Selected projects</h2>
-  <div class="cv-item"><div class="row"><b><a class="link" href="projects/bamboo-panel-machine.html">Bamboo Panel Manufacturing Machine</a> — B.E. thesis</b><span class="when">2023 – 2024</span></div>
-    <ul><li>Converted a bottle jack into a press with a custom curved cam–follower; structural and thermal FEA in ANSYS; UTM compression testing — 45.97 MPa peak stress (urea formaldehyde).</li></ul></div>
+  <div class="cv-item"><div class="row"><b><a class="link" href="projects/bamboo-panel-machine.html">Bamboo Panel Manufacturing Machine</a>, B.E. thesis</b><span class="when">2023 – 2024</span></div>
+    <ul><li>Converted a bottle jack into a press with a custom curved cam–follower; structural and thermal FEA in ANSYS; UTM compression testing: 45.97 MPa peak stress (urea formaldehyde).</li></ul></div>
   <div class="cv-item"><div class="row"><b><a class="link" href="projects/go-kart.html">FireBall 2.0 Go-Kart</a></b><span class="when">2023 – 2024</span></div>
     <ul><li>Chassis for a 150 cc engine (85 km/h); static and impact FEA in ANSYS; adjustable camber and chain tension. 1st place, Mechtrix 2079 and 2080.</li></ul></div>
   <div class="cv-item"><div class="row"><b><a class="link" href="projects/lig-supercapacitor.html">Laser-Induced Graphene Supercapacitors</a></b><span class="when">2025</span></div>
-    <ul><li>Optimised CO₂-laser parameters; fabricated LIG electrodes on polyimide; compared six electrolytes — 129 µF/cm² (HCl), 1.35 Ω ESR (H₂SO₄).</li></ul></div>
-  <div class="cv-item"><div class="row"><b><a class="link" href="projects/injection-molding-machine.html">Injection Molding Machine</a> — Fablab Nepal</b><span class="when">2025</span></div></div>
-  <div class="cv-item"><div class="row"><b><a class="link" href="projects/fin-gate.html">Automatic Fin Gate</a> — 2nd runner-up, 3D Design Hackathon</b><span class="when">2024</span></div></div>
-  <div class="cv-item"><div class="row"><b>SuffoSafe — automatic bathroom smoke evacuation system</b></div></div>
+    <ul><li>Optimised CO₂-laser parameters; fabricated LIG electrodes on polyimide; compared six electrolytes: 129 µF/cm² (HCl), 1.35 Ω ESR (H₂SO₄).</li></ul></div>
+  <div class="cv-item"><div class="row"><b><a class="link" href="projects/injection-molding-machine.html">Injection Molding Machine</a>, Fablab Nepal</b><span class="when">2025</span></div></div>
+  <div class="cv-item"><div class="row"><b><a class="link" href="projects/fin-gate.html">Automatic Fin Gate</a>, 2nd runner-up, 3D Design Hackathon</b><span class="when">2024</span></div></div>
+  <div class="cv-item"><div class="row"><b>SuffoSafe, automatic bathroom smoke evacuation system</b></div></div>
 
   <h2>Honours &amp; awards</h2>
   <div class="cv-item"><ul style="margin-left:18px">
-    <li>1st place, national-level Go-Kart race — Mechtrix 2080, SOMAES, IOE Pulchowk</li>
-    <li>1st place, national-level Go-Kart race — Mechtrix 2079, SOMAES, IOE Pulchowk</li>
-    <li>2nd runner-up, BE-level 3D Design Hackathon (automatic gate) — Mechtrix 2080</li></ul></div>
+    <li>1st place, national-level Go-Kart race, Mechtrix 2080, SOMAES, IOE Pulchowk</li>
+    <li>1st place, national-level Go-Kart race, Mechtrix 2079, SOMAES, IOE Pulchowk</li>
+    <li>2nd runner-up, BE-level 3D Design Hackathon (automatic gate), Mechtrix 2080</li></ul></div>
 
   <h2>Skills</h2>
   <div class="cv-item"><ul style="margin-left:18px">
@@ -837,17 +837,17 @@ def cv():
 
 # ---------------------------------------------------------------- 404, redirect, robots, sitemap, llms
 def misc():
-    out = head('Page not found — Sanjeev Lamichhane', 'This page does not exist.', '404.html', '/')
+    out = head('Page not found | Sanjeev Lamichhane', 'This page does not exist.', '404.html', '/')
     out = out.replace('<link rel="canonical" href="https://sanjeevlamichhane.com.np/404.html">', '<meta name="robots" content="noindex">')
     out += header('/')
-    out += f'''<main id="main" class="nf"><div><span class="eyebrow">Error 404</span><h1>Out of tolerance.</h1>
-<p class="lead muted" style="max-width:520px;margin:16px auto 28px">The page you’re looking for doesn’t exist or has moved.</p>
+    out += f'''<main id="main" class="nf"><div><span class="eyebrow">Error 404</span><h1>Page not found</h1>
+<p class="lead muted" style="max-width:520px;margin:16px auto 28px">This page does not exist or has moved.</p>
 <a class="btn btn-primary" href="/">{ic('arrow-left')}Back to home</a></div></main>'''
     out += footer('/')
     open(R + '/404.html', 'w').write(out)
 
     redir = f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Injection Molding Machine — moved</title>
+<html lang="en"><head><meta charset="utf-8"><title>Injection Molding Machine (moved)</title>
 <link rel="canonical" href="{SITE}/projects/injection-molding-machine.html">
 <meta http-equiv="refresh" content="0; url=../projects/injection-molding-machine.html">
 <meta name="robots" content="noindex"></head>
@@ -885,7 +885,7 @@ Contact: {EMAIL} · LinkedIn: {LINKEDIN}
 
 ## Pages
 - [Home]({SITE}/)
-- [Résumé]({SITE}/cv.html) — PDF: {SITE}/files/Sanjeev_Lamichhane_CV.pdf
+- [Résumé]({SITE}/cv.html) (PDF: {SITE}/files/Sanjeev_Lamichhane_CV.pdf)
 '''
     open(R + '/llms.txt', 'w').write(llms)
 

@@ -1,4 +1,4 @@
-/* Sanjeev Lamichhane — portfolio interactions. No dependencies. */
+/* Sanjeev Lamichhane portfolio interactions. No dependencies. */
 (function () {
   "use strict";
   var doc = document.documentElement;
@@ -175,7 +175,7 @@
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.success !== false }; }); })
         .then(function (res) {
           if (!res.ok) throw new Error();
-          status.className = "form-status ok"; status.textContent = "Thank you — your message has been sent. I'll reply soon.";
+          status.className = "form-status ok"; status.textContent = "Message sent. Thank you.";
           form.reset();
         })
         .catch(function () {
