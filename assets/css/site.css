@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sanjeev Lamichhane — portfolio
+   Sanjeev Lamichhane portfolio
    Hand-written CSS, no frameworks. Light + dark themes.
    ========================================================================== */
 
@@ -10,17 +10,18 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Space Grotesk";
+  src: url("../fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
   font-display: swap;
 }
 @font-face {
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces-italic.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 100.5%;
+  ascent-override: 97.9%;
+  descent-override: 29.1%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -53,7 +54,7 @@
   --radius-sm: 8px;
   --maxw: 1160px;
   --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --font-display: "Space Grotesk", "Space Grotesk Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
@@ -103,8 +104,9 @@ a { color: inherit; text-decoration: none; }
 p a, .tl-item li a, .prose li a, .cv li a, .link { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 p a:hover, .tl-item li a:hover, .prose li a:hover, .cv li a:hover, .link:hover { color: var(--accent); }
 h1, h2, h3, h4 { color: var(--ink); margin: 0; font-weight: 600; line-height: 1.15; }
-h1, h2 { font-family: var(--font-serif); letter-spacing: -0.02em; font-variation-settings: "opsz" 96; }
-h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--font-display); }
+h1, h2 { letter-spacing: -0.03em; font-weight: 700; }
+h3 { font-size: 1.2rem; letter-spacing: -0.015em; }
 p { margin: 0 0 1em; }
 ul { margin: 0; padding: 0; }
 ::selection { background: var(--accent); color: #fff; }
@@ -133,7 +135,7 @@ ul { margin: 0; padding: 0; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; color: var(--ink); letter-spacing: -0.01em; }
 .brand-mark {
   width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
-  background: var(--accent); color: var(--on-accent); font-family: var(--font-serif); font-size: 15px; font-weight: 600; letter-spacing: 0.02em;
+  background: var(--accent); color: var(--on-accent); font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: 0.02em;
 }
 .brand-name { font-size: 15.5px; }
 .nav-links { display: none; align-items: center; gap: 4px; list-style: none; }
@@ -196,7 +198,7 @@ ul { margin: 0; padding: 0; }
 .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
 .lead { font-size: 1.15rem; line-height: 1.7; color: var(--ink-2); }
 .muted { color: var(--muted); }
-.serif-italic { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+.name-accent { font-weight: 700; }
 
 /* ---------- Sections ---------- */
 .section { padding: 96px 0; position: relative; }
@@ -230,8 +232,8 @@ ul { margin: 0; padding: 0; }
 }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 0 rgba(31, 157, 85, 0.5); animation: pulse 2.4s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(31, 157, 85, 0.45); } 70% { box-shadow: 0 0 0 9px rgba(31, 157, 85, 0); } 100% { box-shadow: 0 0 0 0 rgba(31, 157, 85, 0); } }
-.hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); margin: 22px 0 10px; line-height: 1.02; }
-.hero h1 .serif-italic { color: var(--accent); display: block; }
+.hero h1 { font-size: clamp(2.7rem, 6.6vw, 4.9rem); margin: 22px 0 10px; line-height: 0.98; letter-spacing: -0.045em; }
+.hero h1 .name-accent { color: var(--accent); display: block; }
 .hero-role { font-size: clamp(1.05rem, 1.8vw, 1.22rem); font-weight: 500; color: var(--ink); margin-bottom: 18px; }
 .hero-role span { color: var(--muted); font-weight: 400; }
 .hero .lead { max-width: 600px; margin-bottom: 30px; }
@@ -261,7 +263,7 @@ ul { margin: 0; padding: 0; }
 .stats { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-top: 56px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 @media (min-width: 860px) { .stats { grid-template-columns: repeat(4, 1fr); margin-top: 72px; } }
 .stat { background: var(--surface); padding: 22px 22px 20px; }
-.stat-num { font-family: var(--font-serif); font-size: clamp(1.8rem, 3.4vw, 2.4rem); font-weight: 600; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.stat-num { font-family: var(--font-display); font-size: clamp(1.8rem, 3.4vw, 2.4rem); font-weight: 600; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .stat-num small { font-family: var(--font-sans); font-size: 0.45em; font-weight: 600; color: var(--muted); margin-left: 4px; letter-spacing: 0; }
 .stat-label { margin-top: 8px; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
 
@@ -269,7 +271,7 @@ ul { margin: 0; padding: 0; }
 .about-grid { display: grid; gap: 40px; }
 @media (min-width: 960px) { .about-grid { grid-template-columns: 1.35fr 0.9fr; gap: 64px; } }
 .about-text p { font-size: 1.08rem; }
-.pullquote { margin: 32px 0 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--accent); font-family: var(--font-serif); font-style: italic; font-size: 1.3rem; line-height: 1.5; color: var(--ink); }
+.pullquote { margin: 32px 0 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--accent); font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); }
 .pullquote cite { display: block; margin-top: 8px; font-family: var(--font-sans); font-style: normal; font-size: 13.5px; color: var(--muted); }
 .facts { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 24px; align-self: start; }
 .section-alt .facts { background: var(--bg); }
@@ -347,7 +349,7 @@ ul { margin: 0; padding: 0; }
 .card-foot .pdf svg { width: 15px; height: 15px; }
 
 .more-work { margin-top: 56px; }
-.more-work h3 { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 20px; }
+.more-work h3 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 20px; }
 .mini-list { display: grid; gap: 12px; list-style: none; }
 @media (min-width: 760px) { .mini-list { grid-template-columns: repeat(2, 1fr); } }
 .mini { padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
@@ -358,7 +360,7 @@ ul { margin: 0; padding: 0; }
 /* ---------- Timeline ---------- */
 .tl-wrap { display: grid; gap: 56px; }
 @media (min-width: 960px) { .tl-wrap { grid-template-columns: 1.3fr 1fr; gap: 64px; } }
-.tl-title { display: flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 26px; }
+.tl-title { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 26px; }
 .tl-title svg { width: 22px; height: 22px; color: var(--accent); }
 .timeline { list-style: none; position: relative; }
 .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: var(--line-strong); }
@@ -504,7 +506,7 @@ a.contact-line:hover > svg { transform: translateX(3px); color: var(--accent); }
 .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 8px 0 24px; }
 @media (min-width: 720px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
 .kpi { padding: 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
-.kpi b { display: block; font-family: var(--font-serif); font-size: 1.7rem; font-weight: 600; color: var(--ink); line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.kpi b { display: block; font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--ink); line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .kpi span { display: block; margin-top: 6px; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
 .spec { width: 100%; border-collapse: collapse; margin: 8px 0 24px; font-size: 15px; }
 .spec th, .spec td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }

@@ -5,7 +5,7 @@ import json, math, os, html, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sanjeevlamichhane.com.np'
 M = json.load(open(os.path.join(R, '_tools', 'image-manifest.json')))
-VERSION = '20261217e'
+VERSION = '20261218a'
 EMAIL = 'sanjeevlamichhanenew@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275'
 UPDATED = 'December 2026'
@@ -154,7 +154,7 @@ def head(title, desc, path, pre='', og_image='assets/img/og-card.jpg', extra='',
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{pre}assets/img/apple-touch-icon.png">
 <link rel="preload" href="{pre}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{pre}assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{pre}assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}assets/css/site.css?v={VERSION}">
 <script>(function(){{try{{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5HFN8SMMJV"></script>
@@ -324,7 +324,7 @@ def home():
     <div class="hero-grid">
       <div>
         <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Seeking PhD positions &amp; engineering roles</span>
-        <h1 id="hero-title">Sanjeev <span class="serif-italic">Lamichhane</span></h1>
+        <h1 id="hero-title">Sanjeev <span class="name-accent">Lamichhane</span></h1>
         <p class="hero-role">Mechanical Engineer <span>· M.S. student &amp; Graduate Research Assistant, University of Dayton</span></p>
         <p class="lead">I design machines, check them in ANSYS and build them. Past work includes a hot press for bamboo panels, a go-kart that won two national races, and graphene supercapacitors made with a CO₂ laser.</p>
         <div class="hero-ctas">
@@ -891,7 +891,7 @@ Contact: {EMAIL} · LinkedIn: {LINKEDIN}
 '''
     open(R + '/llms.txt', 'w').write(llms)
 
-    fav = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a66c2"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="600" fill="#ffffff">SL</text><rect x="14" y="48" width="36" height="3" rx="1.5" fill="#ffffff" opacity=".7"/></svg>'
+    fav = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a66c2"/><text x="32" y="42" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" letter-spacing="-1" fill="#ffffff">SL</text><rect x="14" y="48" width="36" height="3" rx="1.5" fill="#ffffff" opacity=".7"/></svg>'
     open(R + '/favicon.svg', 'w').write(fav)
 
 if __name__ == '__main__':
