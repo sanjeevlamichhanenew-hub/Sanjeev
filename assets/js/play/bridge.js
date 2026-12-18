@@ -164,7 +164,7 @@ PG.register("bridge", function (api) {
   function fail(why) { if (sim.fall || phase !== "test") return; sim.fall = { vy: 0, rot: 0 }; sim.why = why; sim.end = sim.t + 1.4; }
   function enter(ax, from, nb) {
     var N = sim.N, A = N[from], Bn = N[nb.to];
-    if (Math.abs(Bn.y - A.y) / Math.max(1, Bn.x - A.x) > 0.75) return fail("The road is too steep for the truck.");
+    if (Math.abs(Bn.y - A.y) / Math.max(1, Bn.x - A.x) > 0.75) return fail(sim.broke ? "A member gave way and the deck dropped under the truck." : "The road is too steep for the truck.");
     ax.on = nb.beam; ax.from = from; ax.to = nb.to;
   }
   function advance(ax, dx) {

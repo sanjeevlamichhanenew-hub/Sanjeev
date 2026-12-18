@@ -5,7 +5,7 @@ import json, math, os, html, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sanjeevlamichhane.com.np'
 M = json.load(open(os.path.join(R, '_tools', 'image-manifest.json')))
-VERSION = '20261218f'
+VERSION = '20261218g'
 EMAIL = 'sanjeevlamichhanenew@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275'
 UPDATED = 'December 2026'
@@ -373,7 +373,7 @@ GAMES = [
       max=36, pitch='Balance the fin so the motor only fights friction. Expert levels have you design a spring counterbalance.'),
  dict(id='slide', title='Workshop Slide Puzzle', kind='Classic', art='slide', time='3 min', proj=('injection-molding-machine', 'Injection Molding Machine'),
       pitch='Slide the tiles to rebuild a photo from the workshop.'),
- dict(id='quiz', title="Engineer's Quiz", kind='Quiz', art='quiz', time='4 tiers', proj=('lig-supercapacitor', 'LIG Supercapacitors'),
+ dict(id='quiz', title="Engineer's Quiz", kind='Quiz', art='quiz', time='12 levels', proj=('lig-supercapacitor', 'LIG Supercapacitors'),
       max=36, pitch='Heat pumps, solar, thermodynamics and machine design, from concept questions up to calculations.'),
 ]
 

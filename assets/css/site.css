@@ -1107,3 +1107,13 @@ html[data-theme="dark"] .lv-tier-stars { color: #ffc94d; }
 .br-seg label + label span { border-left: 1px solid var(--line-strong); }
 .br-seg input:checked + span { background: var(--accent); color: var(--on-accent, #fff); }
 .br-seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -3px; }
+/* quiz v2: timer and typed answers */
+.qz-time { height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.qz-time span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #14935a, #f5b700); border-radius: 6px; }
+.qz-time span.low { background: #e0444b; }
+.qz-type { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); }
+.qz-in { flex: 1 1 140px; min-width: 0; min-height: 46px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface-2); color: var(--ink); font: 600 18px var(--font-mono); }
+.qz-in:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.qz-unit { font: 600 15px var(--font-mono); color: var(--muted); }
+.qz-type.right { border-color: #17804b; background: color-mix(in srgb, #17804b 12%, var(--surface)); }
+.qz-type.wrong { border-color: #c23b3b; background: color-mix(in srgb, #c23b3b 10%, var(--surface)); }

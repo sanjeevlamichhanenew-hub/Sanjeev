@@ -1,4 +1,4 @@
-/* Engineer's Quiz: ten questions on energy systems, thermodynamics, fluids, materials and machine design, plus a few ideas behind my projects. */
+/* Engineer's Quiz: four tiers, from concept questions on energy, thermodynamics, fluids and machine design to typed-in calculations from real energy audits. */
 PG.register("quiz", function (api) {
   "use strict";
   /* a[0] is the right answer; options are shuffled when shown. Project questions teach the general idea behind a project, and their facts come from the case studies on this site. */
@@ -184,61 +184,226 @@ PG.register("quiz", function (api) {
     { c: "m", q: "Bend a paper clip back and forth and it gets harder to bend at that spot before it snaps. Why?", a: ["Dislocations pile up and tangle (work hardening)", "The metal heats up and expands at the bend", "Bending squeezes out tiny air bubbles inside", "The bend cools quickly and hardens like quenching"],
       why: "Plastic bending creates and moves dislocations, the defects that let metals deform. As they pile up and tangle, more force is needed to move them, until the metal runs out of ductility and cracks." }
   ];
-  var MODES = { mix: "Mixed", e: "Energy", f: "Fundamentals" }, ROUND = 10;
-  var TAGS = { p: "From my projects", e: "Energy systems", t: "Thermo and fluids", m: "Mechanics and design" };
-  /* how many questions of each kind a round draws */
-  var MIX = { mix: { p: 2, e: 3, t: 3, m: 2 }, e: { e: 10 }, f: { t: 5, m: 5 } };
-  var NEXT = { mix: "e", e: "f", f: "mix" }, NEXT_LABEL = { mix: "Try the mixed quiz", e: "Try the energy quiz", f: "Try fundamentals" };
-  var mode = MODES[api.save("mode")] ? api.save("mode") : "mix", round = [], qi = 0, score = 0, streak = 0, bestStreak = 0, answered = false, running = false, order = [];
+  /* ---------- calculation questions (Very hard: pick the number; Expert: type it) ----------
+     Each generator draws fresh numbers, so a level never repeats exactly. MC distractors are the classic slips. */
+  function rnd(a, b, s) { s = s || 1; return Math.round((a + Math.random() * (b - a)) / s) * s; }
+  function sig(x, n) { n = n || 3; if (!isFinite(x)) return "?"; if (x === 0) return "0"; var d = Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(x)))); var v = (+x.toFixed(Math.min(d, 6))); return v.toLocaleString("en-US", { maximumFractionDigits: Math.min(d, 6) }); }
+  var CP = 4.186, KW_TON = 3.517, HP = 0.7457;
+  var GEN = {
+    /* ===== heat pumps and refrigeration ===== */
+    carnot: function () { var th = rnd(35, 55, 5), tc = rnd(-10, 10, 5), T = th + 273.15, d = th - tc, v = T / d;
+      return { q: "Supply water at " + th + " \u00b0C, outdoor air at " + tc + " \u00b0C. What is the Carnot (ideal) heating COP?", v: v, u: "", d: [th / d, (tc + 273.15) / d, T / (tc + 273.15)],
+        why: "COP = T_hot / (T_hot \u2212 T_cold) in kelvin: " + sig(T, 4) + " / " + d + " = " + sig(v) + ". Real units reach about half of this." }; },
+    hpPower: function () { var q = rnd(6, 16, 1), c = rnd(2.6, 4.4, 0.1), v = q / c;
+      return { q: "A heat pump delivers " + q + " kW of heat at a COP of " + c.toFixed(1) + ". How much electric power does it draw?", v: v, u: "kW", d: [q * c, q / (c - 1), q / (c + 1)],
+        why: "COP = heat out / work in, so W = " + q + " / " + c.toFixed(1) + " = " + sig(v) + " kW. The other " + sig(q - v) + " kW comes from the outdoor air." }; },
+    copHC: function () { var c = rnd(2.5, 4.5, 0.1), v = c + 1;
+      return { q: "A heat pump cycle has a cooling COP of " + c.toFixed(1) + ". Ignoring losses, what is its heating COP on the same cycle?", v: v, u: "", d: [c - 1, c, c * 2],
+        why: "Heat rejected = heat absorbed + work, so COP_h = COP_c + 1 = " + sig(v) + "." }; },
+    cond: function () { var qe = rnd(8, 30, 1), w = rnd(2, 8, 0.5), v = qe + w;
+      return { q: "An evaporator absorbs " + qe + " kW and the compressor draws " + w + " kW. How much heat must the condenser reject?", v: v, u: "kW", d: [qe - w, qe, qe * w / 4],
+        why: "Energy balance on the cycle: Q_cond = Q_evap + W = " + qe + " + " + w + " = " + sig(v) + " kW." }; },
+    tons: function () { var n = rnd(20, 200, 10), c = rnd(3, 6, 0.1), v = n * KW_TON / c;
+      return { q: "A " + n + " ton chiller runs at full load with a COP of " + c.toFixed(1) + ". What is its electric input?", v: v, u: "kW", d: [n / c, n * KW_TON * c, n * KW_TON], 
+        why: "1 ton of refrigeration = 3.517 kW. Cooling = " + sig(n * KW_TON) + " kW, so W = " + sig(n * KW_TON) + " / " + c.toFixed(1) + " = " + sig(v) + " kW." }; },
+    secondLaw: function () { var th = rnd(40, 55, 5), tc = rnd(-5, 10, 5), cc = (th + 273.15) / (th - tc), c = rnd(2.4, 4.2, 0.1), v = c / cc * 100;
+      return { q: "A heat pump measures COP " + c.toFixed(1) + " heating " + th + " \u00b0C water from " + tc + " \u00b0C air. What is its second-law efficiency?", v: v, u: "%", d: [c / (th / (th - tc)) * 100, c / ((tc + 273.15) / (th - tc)) * 100, (cc - c) / cc * 100],
+        why: "Carnot COP = " + sig(th + 273.15, 4) + " / " + (th - tc) + " = " + sig(cc) + ". \u03b7_II = " + c.toFixed(1) + " / " + sig(cc) + " = " + sig(v) + "%." }; },
+    seasonCost: function () { var e = rnd(8000, 20000, 500), s = rnd(2.8, 4.0, 0.1), p = rnd(0.12, 0.24, 0.01), v = e / s * p;
+      return { q: "A house needs " + e.toLocaleString("en-US") + " kWh of heat a year. A heat pump with a seasonal COP of " + s.toFixed(1) + " supplies it at $" + p.toFixed(2) + "/kWh. Annual running cost?", v: v, u: "$", pre: true, d: [e * s * p, e * p, e / s * p / 3.412],
+        why: "Electricity = " + e.toLocaleString("en-US") + " / " + s.toFixed(1) + " = " + sig(e / s) + " kWh, times $" + p.toFixed(2) + " = $" + sig(v) + "." }; },
+    /* ===== solar and buildings ===== */
+    pvPower: function () { var a = rnd(10, 40, 1), g = rnd(600, 1000, 50), e = rnd(17, 22, 0.5), v = g * a * e / 100 / 1000;
+      return { q: "A " + a + " m\u00b2 PV array with " + e + "% efficient modules sees " + g + " W/m\u00b2. What is its DC output?", v: v, u: "kW", d: [g * a / 1000, g * e / 100 / a, v * 10],
+        why: "P = G \u00d7 A \u00d7 \u03b7 = " + g + " \u00d7 " + a + " \u00d7 " + (e / 100).toFixed(3) + " = " + sig(v * 1000) + " W." }; },
+    pvYear: function () { var k = rnd(4, 12, 0.5), h = rnd(3.5, 5.5, 0.1), pr = rnd(0.75, 0.85, 0.01), v = k * h * 365 * pr;
+      return { q: "A " + k + " kWp system gets " + h.toFixed(1) + " peak sun hours a day with a performance ratio of " + pr.toFixed(2) + ". Yearly energy?", v: v, u: "kWh", d: [k * h * 365, k * h * pr * 30, k * h * pr],
+        why: "E = kWp \u00d7 PSH \u00d7 365 \u00d7 PR = " + k + " \u00d7 " + h.toFixed(1) + " \u00d7 365 \u00d7 " + pr.toFixed(2) + " = " + sig(v, 4) + " kWh." }; },
+    wallLoss: function () { var u = rnd(0.2, 0.6, 0.05), a = rnd(60, 200, 10), dt = rnd(20, 35, 1), v = u * a * dt;
+      return { q: "A wall of " + a + " m\u00b2 has U = " + u.toFixed(2) + " W/m\u00b2K. Inside 21 \u00b0C, outside " + (21 - dt) + " \u00b0C. Heat loss?", v: v, u: "W", d: [u * dt / a * 1000, a * dt / u, u * a * dt / 1000],
+        why: "Q = U \u00d7 A \u00d7 \u0394T = " + u.toFixed(2) + " \u00d7 " + a + " \u00d7 " + dt + " = " + sig(v) + " W." }; },
+    layers: function () { var r1 = rnd(0.5, 2.5, 0.1), r2 = rnd(1, 4, 0.1), rs = 0.17, v = 1 / (r1 + r2 + rs);
+      return { q: "A wall has layers of R " + r1.toFixed(1) + " and R " + r2.toFixed(1) + " m\u00b2K/W, plus 0.17 for the two air films. What is its U-value?", v: v, u: "W/m\u00b2K", d: [1 / r1 + 1 / r2 + 1 / rs, r1 + r2 + rs, 1 / (r1 + r2)],
+        why: "Resistances in series add: R = " + sig(r1 + r2 + rs) + ", so U = 1/R = " + sig(v) + " W/m\u00b2K." }; },
+    tank: function () { var vl = rnd(150, 300, 10), t1 = rnd(10, 15, 1), t2 = rnd(50, 60, 5), v = vl * CP * (t2 - t1) / 3600;
+      return { q: "How much energy heats a " + vl + " L solar storage tank from " + t1 + " \u00b0C to " + t2 + " \u00b0C?", v: v, u: "kWh", d: [vl * CP * (t2 - t1) / 1000, vl * (t2 - t1) / 3600, v * 3.6],
+        why: "Q = m c \u0394T = " + vl + " \u00d7 4.186 \u00d7 " + (t2 - t1) + " = " + sig(vl * CP * (t2 - t1), 4) + " kJ = " + sig(v) + " kWh (divide kJ by 3600)." }; },
+    infil: function () { var vol = rnd(300, 900, 50), ach = rnd(0.3, 1.0, 0.1), dt = rnd(15, 30, 1), vd = vol * ach / 3600, v = 1.2 * 1.005 * vd * dt * 1000;
+      return { q: "A " + vol + " m\u00b3 building leaks " + ach.toFixed(1) + " air changes per hour with " + dt + " K between inside and out. Sensible heat loss?", v: v, u: "W", d: [1.2 * 1.005 * vol * ach * dt, v / 1.2, 1.005 * vol * ach * dt / 60],
+        why: "Flow = " + vol + " \u00d7 " + ach.toFixed(1) + " / 3600 = " + sig(vd) + " m\u00b3/s. Q = \u03c1 c_p V\u0307 \u0394T = 1.2 \u00d7 1005 \u00d7 " + sig(vd) + " \u00d7 " + dt + " = " + sig(v) + " W." }; },
+    payback: function () { var c = rnd(12000, 30000, 1000), inc = rnd(20, 30, 10) / 100, s = rnd(1200, 2600, 100), v = c * (1 - inc) / s;
+      return { q: "A solar system costs $" + c.toLocaleString("en-US") + " with a " + Math.round(inc * 100) + "% tax credit and saves $" + s.toLocaleString("en-US") + " a year. Simple payback?", v: v, u: "years", d: [c / s, c * (1 + inc) / s, c * inc / s],
+        why: "Net cost = " + c.toLocaleString("en-US") + " \u00d7 " + (1 - inc).toFixed(2) + " = $" + sig(c * (1 - inc), 4) + ". Payback = " + sig(c * (1 - inc), 4) + " / " + s + " = " + sig(v) + " years." }; },
+    /* ===== thermo, fluids and machines ===== */
+    pump: function () { var q = rnd(10, 60, 5), h = rnd(15, 60, 5), e = rnd(60, 80, 5), v = 1000 * 9.81 * q / 1000 * h / (e / 100) / 1000;
+      return { q: "A pump moves " + q + " L/s against " + h + " m of head at " + e + "% efficiency. Shaft power?", v: v, u: "kW", d: [v * e / 100, v * (e / 100) * (e / 100), q * h / (e / 100) / 1000],
+        why: "P = \u03c1 g Q H / \u03b7 = 1000 \u00d7 9.81 \u00d7 " + (q / 1000) + " \u00d7 " + h + " / " + (e / 100).toFixed(2) + " = " + sig(v) + " kW." }; },
+    velocity: function () { var q = rnd(2, 20, 1), d = [50, 65, 80, 100][rnd(0, 3)], a = Math.PI * Math.pow(d / 1000, 2) / 4, v = q / 1000 / a;
+      return { q: "Water flows at " + q + " L/s through a " + d + " mm pipe. Mean velocity?", v: v, u: "m/s", d: [v / 4, q / 1000 / (Math.PI * d / 1000), v * 1000 / d / 10],
+        why: "A = \u03c0d\u00b2/4 = " + sig(a * 1e4) + " cm\u00b2, so v = Q/A = " + (q / 1000) + " / " + sig(a) + " = " + sig(v) + " m/s." }; },
+    torque: function () { var p = rnd(5, 75, 5), n = [960, 1450, 1750, 2900][rnd(0, 3)], v = p * 1000 / (2 * Math.PI * n / 60);
+      return { q: "A motor delivers " + p + " kW at " + n + " rpm. Shaft torque?", v: v, u: "N\u00b7m", d: [p * 1000 / n, p / (2 * Math.PI * n / 60), p * 1000 * 60 / n],
+        why: "T = P / \u03c9, with \u03c9 = 2\u03c0N/60 = " + sig(2 * Math.PI * n / 60) + " rad/s. T = " + p * 1000 + " / " + sig(2 * Math.PI * n / 60) + " = " + sig(v) + " N\u00b7m." }; },
+    beam: function () { var f = rnd(5, 40, 5), l = rnd(2, 8, 1), v = f * l / 4;
+      return { q: "A simply supported beam spans " + l + " m with a " + f + " kN point load at midspan. Maximum bending moment?", v: v, u: "kN\u00b7m", d: [f * l / 8, f * l / 2, f * l],
+        why: "Each support takes F/2, and the moment peaks at midspan: (F/2)(L/2) = FL/4 = " + sig(v) + " kN\u00b7m. FL/8 is the answer for the same load spread evenly." }; },
+    rodStress: function () { var f = rnd(10, 80, 5), d = rnd(12, 30, 2), v = f * 1000 / (Math.PI * d * d / 4);
+      return { q: "A " + d + " mm diameter rod carries " + f + " kN in tension. Normal stress?", v: v, u: "MPa", d: [f * 1000 / (Math.PI * d * d), f * 1000 / (Math.PI * d), v / 1000],
+        why: "\u03c3 = F/A = " + f * 1000 + " N / " + sig(Math.PI * d * d / 4) + " mm\u00b2 = " + sig(v) + " MPa (N/mm\u00b2 = MPa)." }; },
+    isen: function () { var t1 = rnd(15, 30, 5), r = rnd(4, 10, 1), T2 = (t1 + 273.15) * Math.pow(r, 0.4 / 1.4), v = T2 - 273.15;
+      return { q: "Air at " + t1 + " \u00b0C is compressed isentropically by a pressure ratio of " + r + " (k = 1.4). Outlet temperature?", v: v, u: "\u00b0C", d: [t1 * Math.pow(r, 0.4 / 1.4), (t1 + 273.15) * r - 273.15, (t1 + 273.15) * Math.pow(r, 1 / 1.4) - 273.15],
+        why: "T\u2082 = T\u2081 (P\u2082/P\u2081)^((k\u22121)/k) in kelvin: " + sig(t1 + 273.15, 4) + " \u00d7 " + r + "^0.286 = " + sig(T2, 4) + " K = " + sig(v) + " \u00b0C. This is why compressors need aftercoolers." }; },
+    /* ===== Expert: typed answers, industrial and design calculations ===== */
+    xLoad: function () { var ua = rnd(200, 450, 10), td = rnd(-20, -5, 1), v = ua * (21 - td) / 1000;
+      return { q: "A house has a total heat loss coefficient UA of " + ua + " W/K. Design outdoor temperature is " + td + " \u00b0C and indoors is 21 \u00b0C. Design heat load?", v: v, u: "kW",
+        why: "Q = UA \u00d7 \u0394T = " + ua + " \u00d7 " + (21 - td) + " = " + sig(v * 1000, 4) + " W = " + sig(v) + " kW." }; },
+    xHpDesign: function () { var q = rnd(8, 16, 1), th = rnd(35, 50, 5), tc = rnd(-15, -5, 5), e2 = rnd(0.45, 0.55, 0.05), cop = e2 * (th + 273.15) / (th - tc), v = q / cop;
+      return { q: "At design conditions a heat pump must deliver " + q + " kW with " + th + " \u00b0C supply water and " + tc + " \u00b0C outdoor air. Its second-law efficiency is " + e2.toFixed(2) + ". Electric input?", v: v, u: "kW",
+        why: "Carnot COP = " + sig(th + 273.15, 4) + " / " + (th - tc) + " = " + sig((th + 273.15) / (th - tc)) + ". Real COP = " + e2.toFixed(2) + " \u00d7 that = " + sig(cop) + ". W = " + q + " / " + sig(cop) + " = " + sig(v) + " kW." }; },
+    xDegree: function () { var ua = rnd(200, 400, 10), hdd = rnd(2500, 3500, 100), s = rnd(2.8, 3.6, 0.1), heat = ua * hdd * 24 / 1000, v = heat / s;
+      return { q: "UA is " + ua + " W/K and the site has " + hdd.toLocaleString("en-US") + " heating degree days (\u00b0C\u00b7day). With a seasonal COP of " + s.toFixed(1) + ", how much electricity does heating use in a year?", v: v, u: "kWh",
+        why: "Heat = UA \u00d7 HDD \u00d7 24 h = " + ua + " \u00d7 " + hdd + " \u00d7 24 / 1000 = " + sig(heat, 4) + " kWh. Electricity = " + sig(heat, 4) + " / " + s.toFixed(1) + " = " + sig(v, 4) + " kWh." }; },
+    xMdot: function () { var q = rnd(5, 15, 1), h1 = rnd(395, 420, 1), h4 = rnd(240, 265, 1), v = q / (h1 - h4) * 1000;
+      return { q: "An R-410A evaporator must absorb " + q + " kW. Refrigerant enters the evaporator at h\u2084 = " + h4 + " kJ/kg and leaves at h\u2081 = " + h1 + " kJ/kg. Mass flow?", v: v, u: "g/s",
+        why: "\u1e41 = Q / (h\u2081 \u2212 h\u2084) = " + q + " / " + (h1 - h4) + " = " + sig(v / 1000) + " kg/s = " + sig(v) + " g/s." }; },
+    xBore: function () { var q = rnd(6, 12, 1), cop = rnd(3.5, 4.5, 0.1), w = rnd(40, 60, 5), ex = q * (1 - 1 / cop) * 1000, v = ex / w;
+      return { q: "A ground-source heat pump delivers " + q + " kW at COP " + cop.toFixed(1) + ". The ground gives " + w + " W per metre of borehole. Borehole length?", v: v, u: "m",
+        why: "Heat taken from the ground = Q(1 \u2212 1/COP) = " + q + " \u00d7 " + sig(1 - 1 / cop) + " = " + sig(ex / 1000) + " kW. Length = " + sig(ex, 4) + " / " + w + " = " + sig(v) + " m." }; },
+    xKwp: function () { var e = rnd(6000, 14000, 500), h = rnd(3.8, 5.2, 0.1), pr = rnd(0.76, 0.84, 0.01), v = e / (h * 365 * pr);
+      return { q: "A home uses " + e.toLocaleString("en-US") + " kWh a year. The site gets " + h.toFixed(1) + " peak sun hours a day and the performance ratio is " + pr.toFixed(2) + ". What array size covers it?", v: v, u: "kWp",
+        why: "kWp = E / (PSH \u00d7 365 \u00d7 PR) = " + e + " / (" + h.toFixed(1) + " \u00d7 365 \u00d7 " + pr.toFixed(2) + ") = " + sig(v) + " kWp." }; },
+    xCell: function () { var ta = rnd(20, 38, 1), g = rnd(700, 1000, 50), noct = rnd(43, 47, 1), p = [350, 400, 430][rnd(0, 2)], tc = ta + (noct - 20) / 800 * g, v = p * (g / 1000) * (1 - 0.004 * (tc - 25));
+      return { q: "A " + p + " W module (\u03b3 = \u22120.40%/K, NOCT " + noct + " \u00b0C) sits in " + ta + " \u00b0C air under " + g + " W/m\u00b2. Estimate its output.", v: v, u: "W",
+        why: "Cell temp = T_a + (NOCT \u2212 20)/800 \u00d7 G = " + sig(tc) + " \u00b0C. P = " + p + " \u00d7 " + (g / 1000).toFixed(2) + " \u00d7 (1 \u2212 0.004 \u00d7 " + sig(tc - 25) + ") = " + sig(v) + " W." }; },
+    xColl: function () { var e0 = rnd(0.72, 0.8, 0.01), a1 = rnd(3.5, 5, 0.1), tm = rnd(40, 70, 5), ta = rnd(5, 25, 5), g = rnd(600, 1000, 50), ar = rnd(2, 6, 0.5), eta = e0 - a1 * (tm - ta) / g, v = eta * g * ar;
+      return { q: "A flat-plate collector has \u03b7\u2080 = " + e0.toFixed(2) + " and a\u2081 = " + a1.toFixed(1) + " W/m\u00b2K. Mean fluid " + tm + " \u00b0C, air " + ta + " \u00b0C, sun " + g + " W/m\u00b2, area " + ar + " m\u00b2. Useful heat?", v: v, u: "W",
+        why: "\u03b7 = \u03b7\u2080 \u2212 a\u2081(T_m \u2212 T_a)/G = " + sig(eta) + ". Q = \u03b7 G A = " + sig(eta) + " \u00d7 " + g + " \u00d7 " + ar + " = " + sig(v) + " W." }; },
+    xLcoe: function () { var cap = rnd(12000, 24000, 1000), i = rnd(4, 8, 1) / 100, n = 25, om = rnd(100, 250, 25), e = rnd(8000, 14000, 500), crf = i * Math.pow(1 + i, n) / (Math.pow(1 + i, n) - 1), v = (cap * crf + om) / e * 100;
+      return { q: "A PV system costs $" + cap.toLocaleString("en-US") + ", lasts 25 years at a " + Math.round(i * 100) + "% discount rate, costs $" + om + " a year to run and makes " + e.toLocaleString("en-US") + " kWh a year. Levelized cost of energy?", v: v, u: "\u00a2/kWh",
+        why: "CRF = i(1+i)\u207f / ((1+i)\u207f \u2212 1) = " + sig(crf) + ". LCOE = (" + cap + " \u00d7 " + sig(crf) + " + " + om + ") / " + e + " = " + sig(v) + " \u00a2/kWh." }; },
+    xMotor: function () { var hp = [25, 40, 50, 75, 100][rnd(0, 4)], lf = rnd(0.6, 0.85, 0.05), hr = rnd(4000, 8000, 500), e1 = rnd(88, 91, 0.5), e2 = rnd(94, 96, 0.2), v = hp * HP * lf * hr * (100 / e1 - 100 / e2);
+      return { q: "A " + hp + " hp motor runs " + hr.toLocaleString("en-US") + " h/yr at " + Math.round(lf * 100) + "% load. Replacing a " + e1 + "% efficient motor with a " + e2.toFixed(1) + "% one saves how much energy a year?", v: v, u: "kWh",
+        why: "kWh saved = hp \u00d7 0.746 \u00d7 LF \u00d7 hours \u00d7 (1/\u03b7_old \u2212 1/\u03b7_new) = " + hp + " \u00d7 0.746 \u00d7 " + lf.toFixed(2) + " \u00d7 " + hr + " \u00d7 " + sig(100 / e1 - 100 / e2) + " = " + sig(v, 4) + " kWh." }; },
+    xLeak: function () { var cfm = rnd(20, 120, 5), sp = rnd(18, 24, 0.5), hr = rnd(4000, 8760, 10), v = cfm * sp / 100 * hr;
+      return { q: "An ultrasonic survey finds " + cfm + " cfm of compressed air leaks. The plant's compressors need " + sp + " kW per 100 cfm and run " + hr.toLocaleString("en-US") + " h/yr. Energy wasted?", v: v, u: "kWh",
+        why: "Leak power = " + cfm + " \u00d7 " + sp + " / 100 = " + sig(cfm * sp / 100) + " kW. Times " + hr + " h = " + sig(v, 4) + " kWh a year." }; },
+    xBoiler: function () { var f = rnd(4000, 15000, 500), e1 = rnd(74, 80, 1), e2 = rnd(83, 88, 1), v = f * (1 - e1 / e2);
+      return { q: "A boiler burns " + f.toLocaleString("en-US") + " MMBtu of gas a year at " + e1 + "% combustion efficiency. Tuning the air-fuel ratio lifts it to " + e2 + "%. Fuel saved?", v: v, u: "MMBtu",
+        why: "Same heat out, so fuel scales as 1/\u03b7: saved = F(1 \u2212 \u03b7\u2081/\u03b7\u2082) = " + f + " \u00d7 (1 \u2212 " + e1 + "/" + e2 + ") = " + sig(v, 4) + " MMBtu." }; },
+    xFan: function () { var p = rnd(15, 75, 5), s = rnd(60, 85, 5), hr = rnd(3000, 6000, 500), v = p * (1 - Math.pow(s / 100, 3)) * hr;
+      return { q: "A " + p + " kW fan runs " + hr.toLocaleString("en-US") + " h/yr. A VFD lets it run at " + s + "% speed instead of throttling at full speed. Energy saved (ideal affinity laws)?", v: v, u: "kWh",
+        why: "Fan power scales with speed cubed: " + (s / 100).toFixed(2) + "\u00b3 = " + sig(Math.pow(s / 100, 3)) + ". Saved = " + p + " \u00d7 (1 \u2212 " + sig(Math.pow(s / 100, 3)) + ") \u00d7 " + hr + " = " + sig(v, 4) + " kWh." }; },
+    xLight: function () { var n = rnd(60, 300, 10), w1 = [128, 112, 96][rnd(0, 2)], w2 = rnd(28, 50, 2), hr = rnd(3000, 6000, 250), p = rnd(0.08, 0.14, 0.01), v = n * (w1 - w2) / 1000 * hr * p;
+      return { q: n + " fluorescent fixtures at " + w1 + " W each are swapped for " + w2 + " W LED fixtures. They burn " + hr.toLocaleString("en-US") + " h/yr at $" + p.toFixed(2) + "/kWh. Annual savings?", v: v, u: "$", pre: true,
+        why: "\u0394P = " + n + " \u00d7 (" + w1 + " \u2212 " + w2 + ") = " + sig(n * (w1 - w2) / 1000, 4) + " kW. Savings = \u0394P \u00d7 hours \u00d7 price = $" + sig(v, 4) + "." }; }
+  };
+  var CALC = {
+    v1: ["carnot", "hpPower", "copHC", "cond", "tons", "secondLaw", "seasonCost"],
+    v2: ["pvPower", "pvYear", "wallLoss", "layers", "tank", "infil", "payback"],
+    v3: ["pump", "velocity", "torque", "beam", "rodStress", "isen"],
+    x1: ["xLoad", "xHpDesign", "xDegree", "xMdot", "xBore"],
+    x2: ["xKwp", "xCell", "xColl", "xLcoe", "pvYear"],
+    x3: ["xMotor", "xLeak", "xBoiler", "xFan", "xLight"]
+  };
+  function money(q, x) { return q.pre ? "$" + sig(x) : sig(x) + (q.u ? " " + q.u : ""); }
+  /* make a multiple-choice question from a generator, with distinct options */
+  function mcq(name) {
+    var g = GEN[name](), opts = [money(g, g.v)], vals = [g.v];
+    g.d.forEach(function (x, k) {
+      var y = Math.abs(x), tries = 0;
+      while ((!isFinite(y) || y <= 0 || vals.some(function (u) { return Math.abs(u - y) / Math.max(u, y) < 0.04; })) && tries < 8) { y = (isFinite(y) && y > 0 ? y : g.v) * [1.3, 0.75, 1.6, 0.6][(k + tries) % 4]; tries++; }
+      vals.push(y); opts.push(money(g, y));
+    });
+    return { c: "calc", q: g.q, a: opts, why: g.why, gen: name, v: g.v };
+  }
+  function typed(name) { var g = GEN[name](); return { c: "calc", typed: true, q: g.q, v: g.v, u: g.u, pre: g.pre, why: g.why, gen: name }; }
+  var TAGS = { p: "From my projects", e: "Energy systems", t: "Thermo and fluids", m: "Mechanics and design", calc: "Calculation" };
+  var TIME = 20;
+  var LEVELS = [
+    { key: "e1", name: "Energy systems", draw: { e: 8 }, note: "Heat pumps, solar, buildings and industrial efficiency." },
+    { key: "e2", name: "Thermo and fluids", draw: { t: 8 }, note: "The ideas under every energy system: cycles, entropy, flow and heat transfer." },
+    { key: "e3", name: "Mechanics and design", draw: { m: 8 }, note: "Materials, stress, fatigue, vibration and machine design." },
+    { key: "h1", name: "Energy, against the clock", draw: { e: 10 }, timed: true, note: "Ten energy questions, " + TIME + " seconds each." },
+    { key: "h2", name: "Fundamentals, against the clock", draw: { t: 5, m: 5 }, timed: true, note: "Thermo, fluids and mechanics, " + TIME + " seconds each." },
+    { key: "h3", name: "Mixed, against the clock", draw: { p: 2, e: 3, t: 3, m: 2 }, timed: true, note: "Everything, including the ideas behind my projects, " + TIME + " seconds each." },
+    { key: "v1", name: "Heat pump numbers", calc: 6, note: "Six calculations on COP, chillers and running costs. Pick the right number: the wrong ones are the classic slips." },
+    { key: "v2", name: "Solar and building numbers", calc: 6, note: "PV output, U-values, storage tanks, infiltration and payback." },
+    { key: "v3", name: "Machine and fluid numbers", calc: 6, note: "Pumps, pipes, shafts, beams, rods and compressors." },
+    { key: "x1", name: "Heat pump design", calc: 5, typed: true, note: "Size a heat pump from heat load to borehole. Type each answer; within 2% counts." },
+    { key: "x2", name: "Solar design", calc: 5, typed: true, note: "Array sizing, hot-cell derating, collector efficiency and levelized cost. Within 2% counts." },
+    { key: "x3", name: "Industrial energy audit", calc: 5, typed: true, note: "The calculations behind real assessment recommendations: motors, air leaks, boilers, fans and lighting. Within 2% counts." }
+  ];
+  var T = api.track({ seq: false, tiers: [
+    { name: "Easy", note: "Concept questions, one topic at a time.", need: 1, levels: LEVELS.slice(0, 3) },
+    { name: "Hard", note: "Mixed topics against the clock.", need: 1, levels: LEVELS.slice(3, 6) },
+    { name: "Very hard", note: "Real calculations, multiple choice.", need: 1, levels: LEVELS.slice(6, 9) },
+    { name: "Expert", note: "Type the number. No options to lean on.", levels: LEVELS.slice(9) }
+  ] });
+  function totalStars() { return T.levels.reduce(function (a, l) { return a + T.stars(l.i); }, 0); }
+  function starsFor(s, n) { var f = s / n; return f >= 1 ? 3 : f >= 0.8 ? 2 : f >= 0.6 ? 1 : 0; }
+  /* carry over best scores from the old three-mode quiz */
+  (function () {
+    if (api.save("migrated")) return;
+    var be = api.save("best-e"), bf = api.save("best-f");
+    if (be != null && starsFor(be, 10)) T.record(0, starsFor(be, 10));
+    if (bf != null && starsFor(bf, 10)) { T.record(1, starsFor(bf, 10)); T.record(2, starsFor(bf, 10)); }
+    api.save("migrated", 1);
+  })();
+
+  var li = T.resume(), lv = LEVELS[li], round = [], qi = 0, score = 0, streak = 0, bestStreak = 0, answered = false, running = false, order = [], left = TIME;
   var root = document.createElement("div"); root.className = "dom-game qz";
   api.view.appendChild(root);
-  var card, optBtns = [], fb, nextBtn;
+  var card, optBtns = [], fb, nextBtn, timeBar;
 
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function pick(c, k) { return shuffle(BANK.filter(function (q) { return q.c === c; })).slice(0, k); }
   function makeRound() {
-    var r = [], want = MIX[mode];
-    Object.keys(want).forEach(function (c) { r = r.concat(pick(c, want[c])); });
+    if (lv.calc) { var gens = shuffle(CALC[lv.key].slice()), r2 = []; for (var i = 0; i < lv.calc; i++) r2.push(lv.typed ? typed(gens[i % gens.length]) : mcq(gens[i % gens.length])); return r2; }
+    var r = [];
+    Object.keys(lv.draw).forEach(function (c) { r = r.concat(pick(c, lv.draw[c])); });
     return shuffle(r);
   }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
   function show() {
-    var Q = round[qi]; answered = false;
+    var Q = round[qi]; answered = false; left = TIME;
     order = shuffle([0, 1, 2, 3]);
     root.innerHTML = "";
     card = document.createElement("div"); card.className = "qz-card";
-    var tag = TAGS[Q.c];
-    card.innerHTML = '<div class="qz-top"><span class="qz-tag">' + tag + '</span><span class="qz-count">Question ' + (qi + 1) + " of " + round.length + "</span></div>" +
+    card.innerHTML = '<div class="qz-top"><span class="qz-tag">' + TAGS[Q.c] + '</span><span class="qz-count">' + T.label(li) + " \u00b7 Question " + (qi + 1) + " of " + round.length + "</span></div>" +
       '<div class="qz-bar" aria-hidden="true"><span style="width:' + (qi / round.length * 100) + '%"></span></div>' +
+      (lv.timed ? '<div class="qz-time" aria-hidden="true"><span></span></div>' : "") +
       '<h3 class="qz-q" id="qz-q" tabindex="-1">' + esc(Q.q) + "</h3>";
-    var list = document.createElement("div"); list.className = "qz-opts"; list.setAttribute("role", "group"); list.setAttribute("aria-labelledby", "qz-q");
-    optBtns = order.map(function (oi, k) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "qz-opt";
-      b.innerHTML = '<span class="qz-key" aria-hidden="true">' + (k + 1) + "</span><span>" + esc(Q.a[oi]) + "</span>";
-      b.addEventListener("click", function () { answer(k); });
-      list.appendChild(b); return b;
-    });
-    card.appendChild(list);
+    timeBar = card.querySelector(".qz-time span");
+    if (Q.typed) {
+      var f = document.createElement("form"); f.className = "qz-type"; f.setAttribute("autocomplete", "off");
+      f.innerHTML = '<label class="sr-only" for="qz-in">Your answer</label>' + (Q.pre ? '<span class="qz-unit">$</span>' : "") +
+        '<input id="qz-in" class="qz-in" type="text" inputmode="decimal" enterkeyhint="done" placeholder="Your answer">' +
+        (Q.u && !Q.pre ? '<span class="qz-unit">' + esc(Q.u) + "</span>" : "") + '<button class="btn btn-primary btn-sm" type="submit">Check</button>';
+      f.addEventListener("submit", function (e) { e.preventDefault(); answerTyped(f.querySelector("#qz-in").value); });
+      card.appendChild(f); optBtns = [];
+    } else {
+      var list = document.createElement("div"); list.className = "qz-opts"; list.setAttribute("role", "group"); list.setAttribute("aria-labelledby", "qz-q");
+      optBtns = order.map(function (oi, k) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "qz-opt";
+        b.innerHTML = '<span class="qz-key" aria-hidden="true">' + (k + 1) + "</span><span>" + esc(Q.a[oi]) + "</span>";
+        b.addEventListener("click", function () { answer(k); });
+        list.appendChild(b); return b;
+      });
+      card.appendChild(list);
+    }
     fb = document.createElement("div"); fb.className = "qz-fb"; fb.setAttribute("role", "status"); fb.setAttribute("aria-live", "polite");
     card.appendChild(fb);
     root.appendChild(card);
     root.scrollTop = 0;
     hud();
-    var h = card.querySelector(".qz-q"); if (h) h.focus({ preventScroll: true });
+    var h = Q.typed ? card.querySelector("#qz-in") : card.querySelector(".qz-q"); if (h) h.focus({ preventScroll: true });
   }
-  function answer(k) {
-    if (!running || answered) return;
-    answered = true;
-    var Q = round[qi], ok = order[k] === 0;
-    if (ok) { score++; streak++; bestStreak = Math.max(bestStreak, streak); } else streak = 0;
-    optBtns.forEach(function (b, i) {
-      b.disabled = true;
-      if (order[i] === 0) { b.classList.add("right"); b.insertAdjacentHTML("beforeend", '<span class="qz-mark">\u2713<span class="sr-only"> correct answer</span></span>'); }
-      else if (i === k) { b.classList.add("wrong"); b.insertAdjacentHTML("beforeend", '<span class="qz-mark">\u2717<span class="sr-only"> your answer</span></span>'); }
-    });
+  function result(ok, rightText, timeUp) {
+    var Q = round[qi];
+    if (ok) { score++; streak++; bestStreak = Math.max(bestStreak, streak); api.sfx(streak >= 3 ? "win" : "good"); } else { streak = 0; api.sfx("bad"); api.buzz(40); }
     var last = qi === round.length - 1;
-    fb.innerHTML = '<p class="qz-res ' + (ok ? "ok" : "no") + '">' + (ok ? (streak >= 3 ? "Correct, " + streak + " in a row." : "Correct.") : "Not quite. The answer is " + esc(Q.a[0]) + ".") + "</p>" +
+    fb.innerHTML = '<p class="qz-res ' + (ok ? "ok" : "no") + '">' + (ok ? (streak >= 3 ? "Correct, " + streak + " in a row." : "Correct.") : (timeUp ? "Time's up. " : "Not quite. ") + "The answer is " + esc(rightText) + ".") + "</p>" +
       "<p>" + esc(Q.why) + (Q.proj ? ' <a href="' + Q.proj + '">Read about the ' + esc(Q.pl) + "</a>." : "") + "</p>";
     nextBtn = document.createElement("button"); nextBtn.type = "button"; nextBtn.className = "btn btn-primary btn-sm qz-next";
     nextBtn.textContent = last ? "See my score" : "Next question";
@@ -248,64 +413,86 @@ PG.register("quiz", function (api) {
     hud();
     setTimeout(function () { if (nextBtn && document.body.contains(nextBtn)) nextBtn.focus({ preventScroll: true }); if (fb.scrollIntoView && root.scrollHeight > root.clientHeight) fb.scrollIntoView({ block: "nearest" }); }, 30);
   }
+  function answer(k) {
+    if (!running || answered || round[qi].typed) return;
+    answered = true;
+    var Q = round[qi], ok = k >= 0 && order[k] === 0;
+    optBtns.forEach(function (b, i) {
+      b.disabled = true;
+      if (order[i] === 0) { b.classList.add("right"); b.insertAdjacentHTML("beforeend", '<span class="qz-mark">\u2713<span class="sr-only"> correct answer</span></span>'); }
+      else if (i === k) { b.classList.add("wrong"); b.insertAdjacentHTML("beforeend", '<span class="qz-mark">\u2717<span class="sr-only"> your answer</span></span>'); }
+    });
+    result(ok, Q.a[0], k < 0);
+  }
+  function parseNum(s) { s = String(s).replace(/[$,\s]/g, "").replace(/\u2212/g, "-"); if (!/^-?\d*\.?\d+(e-?\d+)?$/i.test(s)) return NaN; return parseFloat(s); }
+  function answerTyped(raw) {
+    if (!running || answered) return;
+    var Q = round[qi], x = parseNum(raw);
+    if (!isFinite(x)) { api.say("Type a number, like 12.5"); var inp = card.querySelector("#qz-in"); if (inp) inp.focus(); return; }
+    answered = true;
+    var ok = Math.abs(x - Q.v) <= 0.02 * Math.abs(Q.v);
+    var f = card.querySelector(".qz-type"); f.classList.add(ok ? "right" : "wrong"); [].forEach.call(f.querySelectorAll("input,button"), function (n) { n.disabled = true; });
+    result(ok, money(Q, Q.v));
+  }
   function next() {
     if (!answered) return;
     if (qi < round.length - 1) { qi++; show(); } else finish();
   }
   function finish() {
-    running = false;
-    var n = round.length, key = "best-" + mode, prev = api.save(key), rec = prev == null || score > prev;
-    if (rec) api.save(key, score);
-    api.best.set(score, score + "/" + n + " correct", "max");
-    var msg = score === n ? "Full marks. You think like an engineer." :
-      score >= 8 ? "Great work. You know your enthalpy from your entropy." :
-      score >= 5 ? "Solid. A few of these trip up working engineers too." :
-      "A good start. The explanations are worth a read, these ideas come up everywhere.";
+    running = false; root.innerHTML = "";
+    var n = round.length, s = starsFor(score, n), need = Math.ceil(0.6 * n - 1e-9);
+    var rec = s ? T.record(li, s) : null, nx = T.next(li);
+    if (s) api.best.set(totalStars(), "\u2605 " + totalStars(), "max");
     api.say("Quiz finished. " + score + " out of " + n + ".");
-    api.overlay("<h3>" + MODES[mode] + " quiz done</h3><p class='big'>" + score + " / " + n + "</p><p>" + msg + "</p><p>Longest streak: " + bestStreak + "." +
-      (prev != null ? (rec && score > prev ? " New best for this quiz." : " Best: " + prev + " / " + n + ".") : "") + "</p>",
-      [{ label: "Play again", primary: true, onClick: function () { begin(); } },
-       { label: NEXT_LABEL[NEXT[mode]], onClick: function () { setMode(NEXT[mode]); } },
-       { label: "See my projects", href: "index.html#projects" }]);
-  }
-  function begin() {
-    api.clearOverlay(); round = makeRound(); qi = 0; score = 0; streak = 0; bestStreak = 0; running = true; show();
-  }
-  function setMode(m) { mode = m; api.save("mode", m); setButtons(); begin(); }
-  function setButtons() {
-    Object.keys(MODES).forEach(function (m) {
-      var b = document.getElementById("qz-" + m);
-      if (b) { b.className = "btn btn-sm " + (m === mode ? "btn-primary" : "btn-ghost"); b.setAttribute("aria-pressed", String(m === mode)); }
+    var msg = score === n ? "Full marks." : s ? "Passed." : "Not passed yet. You need " + need + " of " + n + ".";
+    api.finish({
+      title: s ? lv.name + ": " + score + " / " + n : "So close: " + score + " / " + n, stars: s || null, rec: rec, level: lv.name, score: score + " / " + n,
+      html: "<p>" + msg + " Longest streak: " + bestStreak + ".</p>",
+      near: s && s < 3 ? (s === 2 ? "Get every one right for 3 stars." : "Get " + Math.ceil(0.8 * n - 1e-9) + " right for 2 stars.") : "",
+      next: s && nx >= 0 ? function () { load(nx, true); } : null, retry: function () { load(li, false); begin(); }, levels: showMap,
+      extra: [{ label: "See my projects", href: "index.html#projects" }]
     });
   }
+  function begin() { api.clearOverlay(); round = makeRound(); qi = 0; score = 0; streak = 0; bestStreak = 0; running = true; show(); }
+  function load(i, intro) {
+    li = i; lv = LEVELS[i]; running = false; round = []; qi = 0; score = 0; streak = 0; root.innerHTML = ""; hud();
+    if (intro !== false) api.overlay("<h3>" + T.label(i) + ": " + lv.name + "</h3><p>" + lv.note + "</p><p>" +
+      (lv.calc ? lv.calc : lv.draw ? Object.keys(lv.draw).reduce(function (a, k) { return a + lv.draw[k]; }, 0) : 0) + " questions. Pass with 60%, 3 stars for all correct.</p>",
+      [{ label: "Start", primary: true, onClick: begin }, { label: "Levels", onClick: showMap }]);
+  }
+  function showMap() { running = false; T.map(li, function (i) { load(i, true); }); }
   function hud() {
-    api.hud("<span>Question <b>" + Math.min(qi + 1, round.length) + "/" + round.length + "</b></span><span>Score <b>" + score + "</b></span><span>Streak <b>" + streak + "</b></span>");
+    api.hud("<span><b>" + T.label(li) + "</b></span><span>Question <b>" + Math.min(qi + 1, round.length || 1) + "/" + (round.length || "\u2013") + "</b></span><span>Score <b>" + score + "</b></span><span>Streak <b>" + streak + "</b></span>");
   }
 
   api.on(root, "keydown", function (e) {
     if (e.target && e.target.tagName === "A") return;
+    if (e.target && e.target.tagName === "INPUT") return;
     if (!answered && /^[1-4]$/.test(e.key)) { e.preventDefault(); answer(+e.key - 1); }
     else if (answered && e.key === "Enter" && e.target !== nextBtn) { e.preventDefault(); next(); }
   });
 
-  api.info("<p>Pick one of four answers. After each question you see the right answer and a short explanation. On a keyboard, press <kbd>1</kbd> to <kbd>4</kbd> to answer and <kbd>Enter</kbd> for the next question.</p><p>Mixed rounds have three questions on energy systems, three on thermodynamics and fluids, two on mechanics and design, and two on the ideas behind my projects. Energy rounds cover heat pumps, solar and industrial efficiency. Fundamentals rounds cover thermodynamics, fluids, heat transfer, materials, machine design and vibration. Questions and answer order change every round.</p>");
+  api.info("<p><b>Easy:</b> concept questions on one topic. <b>Hard:</b> mixed topics with " + TIME + " seconds per question. <b>Very hard:</b> real calculations, pick the right number. The wrong options are the usual slips, like forgetting kelvin or an efficiency. <b>Expert:</b> type the number, within 2%.</p>" +
+    "<p>Every answer comes with a worked explanation. Numbers change every round. On a keyboard, press <kbd>1</kbd> to <kbd>4</kbd> to answer and <kbd>Enter</kbd> for the next question.</p>");
   api.controls([
-    { id: "qz-mix", label: "Mixed", onClick: function () { setMode("mix"); } },
-    { id: "qz-e", label: "Energy", onClick: function () { setMode("e"); } },
-    { id: "qz-f", label: "Fundamentals", onClick: function () { setMode("f"); } },
-    { label: "Restart", onClick: function () { begin(); } }
+    { label: "Levels", onClick: showMap },
+    { label: "Restart", onClick: function () { load(li, false); begin(); } }
   ]);
   return {
     start: function () {
-      setButtons();
-      round = makeRound(); qi = 0; hud();
-      api.overlay("<h3>Engineer's Quiz</h3><p>Ten questions on the ideas engineers lean on every day: heat pumps and solar, thermodynamics, fluids, materials and machine design, plus a few from my own projects.</p><p>Each answer comes with a short explanation.</p>",
-        [{ label: "Start", primary: true, onClick: begin }]);
+      load(li, true);
+      api.loop(function (dt) {
+        if (!running || answered || !lv.timed) return;
+        left -= dt; if (timeBar) { timeBar.style.width = Math.max(0, left / TIME * 100) + "%"; timeBar.classList.toggle("low", left < 5); }
+        if (left <= 0) answer(-1);
+      });
     },
+    stop: function () { running = false; },
     debug: {
-      state: function () { return { mode: mode, qi: qi, score: score, streak: streak, answered: answered, running: running, n: round.length, correctKey: order.indexOf(0) }; },
+      levels: LEVELS, track: T, gen: GEN, calc: CALC, mcq: mcq, typed: typed, load: load, begin: begin, round: function () { return round; },
+      state: function () { return { li: li, qi: qi, score: score, streak: streak, answered: answered, running: running, n: round.length, correctKey: order.indexOf(0), left: left }; },
       bank: function () { return BANK; },
-      answer: answer, next: next
+      answer: answer, answerTyped: answerTyped, next: next
     }
   };
 });

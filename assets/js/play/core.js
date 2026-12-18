@@ -174,7 +174,7 @@
     $$(".stage-msg", view).forEach(function (n) { n.remove(); });
     var o = document.createElement("div"); o.className = "stage-msg" + (cls ? " " + cls : "");
     o.innerHTML = '<div class="stage-msg-in" role="dialog" aria-modal="false">' + html + '<div class="stage-msg-btns"></div></div>';
-    var bb = $(".stage-msg-btns", o);
+    var bb = o.firstChild.lastElementChild; /* the overlay's own button row, not one inside html */
     (buttons || []).forEach(function (b, i) {
       var n = document.createElement(b.href ? "a" : "button");
       n.className = "btn btn-sm " + (b.primary ? "btn-primary" : "btn-ghost"); n.textContent = b.label;
@@ -198,19 +198,19 @@
       '<label>Message<textarea name="message" rows="3" maxlength="1500" required></textarea></label>' +
       '<p class="pg-form-status" role="status" aria-live="polite"></p>' +
       '<div class="stage-msg-btns"><button class="btn btn-sm btn-primary" type="submit">Send</button><button class="btn btn-sm btn-ghost" type="button" data-back>Back</button></div></form>', [], "wide");
-    var f = $("form", o), st = $(".pg-form-status", o), back = ctx && ctx.back;
-    setTimeout(function () { (f.name.value ? f.message : f.name).focus({ preventScroll: true }); }, 30);
+    var f = $("form", o), fn = $("[name=name]", f), fe = $("[name=email]", f), fm = $("[name=message]", f), fb = $("[name=botcheck]", f), st = $(".pg-form-status", o), back = ctx && ctx.back;
+    setTimeout(function () { (fn.value ? fm : fn).focus({ preventScroll: true }); }, 30);
     $("[data-back]", o).addEventListener("click", function () { o.remove(); if (back) back(); });
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (f.botcheck.checked) return;
-      var msg = f.message.value.trim(), em = f.email.value.trim();
-      if (!msg) { st.className = "pg-form-status err"; st.textContent = "Please write a short message."; f.message.focus(); return; }
-      if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { st.className = "pg-form-status err"; st.textContent = "That email address doesn't look right."; f.email.focus(); return; }
-      if (f.name.value.trim()) SL.store("pg:name", f.name.value.trim().slice(0, 40));
+      if (fb.checked) return;
+      var msg = fm.value.trim(), em = fe.value.trim();
+      if (!msg) { st.className = "pg-form-status err"; st.textContent = "Please write a short message."; fm.focus(); return; }
+      if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { st.className = "pg-form-status err"; st.textContent = "That email address doesn't look right."; fe.focus(); return; }
+      if (fn.value.trim()) SL.store("pg:name", fn.value.trim().slice(0, 40));
       var fd = new FormData();
       fd.append("access_key", key || ""); fd.append("subject", "Playground: " + (g.title || "game") + " message");
-      fd.append("from_name", "Portfolio playground"); fd.append("name", f.name.value.trim() || "Anonymous player");
+      fd.append("from_name", "Portfolio playground"); fd.append("name", fn.value.trim() || "Anonymous player");
       if (em) fd.append("email", em);
       fd.append("message", msg); fd.append("game", g.title || curId || "");
       if (ctx && ctx.level) fd.append("level", ctx.level);
