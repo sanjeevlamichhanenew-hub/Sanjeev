@@ -9,7 +9,8 @@ PG.register("slide", function (api) {
     { src: "puzzle-gate", label: "Fin gate, front view closed", proj: "projects/fin-gate.html" }
   ];
   var n = api.save("n") || 3, pi = api.save("photo") || 0, nums = !!api.save("nums");
-  var pos, blank, moves = 0, t0 = 0, elapsed = 0, running = false, solved = false;
+  var pos, blank, moves = 0, elapsed = 0, running = false, solved = false;
+  var started = false;
   var root = document.createElement("div"); root.className = "dom-game sp";
   api.view.appendChild(root);
   var board, tiles = [], caption;
@@ -46,11 +47,12 @@ PG.register("slide", function (api) {
     for (var k = 0; k < n * n; k++) {
       var t = document.createElement(k === blank ? "div" : "button");
       t.className = "sp-tile" + (k === blank ? " sp-gap" : "");
-      if (k !== blank) {
+      t.style.backgroundImage = "url(" + img(pi) + ")";
+      t.style.backgroundSize = n * 100 + "% " + n * 100 + "%";
+      t.style.backgroundPosition = (k % n) / (n - 1) * 100 + "% " + Math.floor(k / n) / (n - 1) * 100 + "%";
+      if (k === blank) t.setAttribute("aria-hidden", "true");
+      else {
         t.type = "button"; t.tabIndex = -1;
-        t.style.backgroundImage = "url(" + img(pi) + ")";
-        t.style.backgroundSize = n * 100 + "% " + n * 100 + "%";
-        t.style.backgroundPosition = (k % n) / (n - 1) * 100 + "% " + Math.floor(k / n) / (n - 1) * 100 + "%";
         t.innerHTML = "<span>" + (k + 1) + "</span>";
         (function (k) { t.addEventListener("click", function () { press(k); }); })(k);
       }
@@ -79,8 +81,9 @@ PG.register("slide", function (api) {
     var g = pos[blank], c = pos[k], gr = Math.floor(g / n), gc = g % n, cr = Math.floor(c / n), cc = c % n;
     if (gr !== cr && gc !== cc) return;
     var step = gr === cr ? (cc > gc ? 1 : -1) : (cr > gr ? n : -n);
+    if (c === g) return;
     while (pos[blank] !== c) { var next = pos[blank] + step; var t = tileAt(next); pos[t] = pos[blank]; pos[blank] = next; moves++; }
-    place(); check();
+    started = true; place(); check();
   }
   function slide(dir) { /* dir: the direction a tile moves into the gap */
     var g = pos[blank], r = Math.floor(g / n), c = g % n, from = -1;
@@ -90,8 +93,9 @@ PG.register("slide", function (api) {
   }
   function check() {
     if (!isSolved()) return;
-    running = false; solved = true; root.querySelector(".sp-board").classList.add("done");
+    running = false; solved = true; board.classList.add("done"); hud();
     var secs = elapsed;
+    api.say("Solved in " + moves + " moves.");
     var key = "m" + n + "-" + pi, prev = api.save(key), rec = prev == null || moves < prev;
     if (rec) api.save(key, moves);
     api.best.set(n * 10000 - moves, n + "\u00d7" + n + " in " + moves + " moves", "max");
@@ -103,7 +107,7 @@ PG.register("slide", function (api) {
     }, 700);
   }
   function start() {
-    api.clearOverlay(); solved = false; moves = 0; elapsed = 0; shuffle(); build(); running = true;
+    api.clearOverlay(); solved = false; started = false; moves = 0; elapsed = 0; shuffle(); build(); running = true;
     board.focus({ preventScroll: true });
   }
   function setN(v) { n = v; api.save("n", n); start(); setButtons(); }
@@ -136,12 +140,13 @@ PG.register("slide", function (api) {
   return {
     start: function () {
       setButtons(); start();
-      api.loop(function (dt) { if (running) elapsed += dt; hud(); });
+      /* the clock starts with the first move and stops while a message covers the board */
+      api.loop(function (dt) { if (running && started && !api.view.querySelector(".stage-msg")) elapsed += dt; if (running) hud(); });
     },
     stop: function () { if (ro) ro.disconnect(); },
     debug: {
       state: function () { return { n: n, moves: moves, solved: solved, pos: pos.slice(), blank: blank }; },
-      /* undo the shuffle with a breadth-first search on small boards (tests only) */
+      /* put every tile home (tests only) */
       solveTo: function () { pos = []; for (var k = 0; k < n * n; k++) pos.push(k); place(); check(); },
       press: press, slide: slide
     }
