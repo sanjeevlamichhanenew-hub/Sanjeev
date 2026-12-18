@@ -5,7 +5,7 @@ import json, math, os, html, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sanjeevlamichhane.com.np'
 M = json.load(open(os.path.join(R, '_tools', 'image-manifest.json')))
-VERSION = '20261218e'
+VERSION = '20261218f'
 EMAIL = 'sanjeevlamichhanenew@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275'
 UPDATED = 'December 2026'
@@ -29,6 +29,8 @@ P = {
  'pin': '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
  'copy': '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
  'send': '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+ 'sound': '<path d="M11 5L6 9H2v6h4l5 4z"/><path class="snd-on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="snd-off" d="M16 9l6 6M22 9l-6 6"/>',
+ 'chat': '<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/>',
  'cog': '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
  'leaf': '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/>',
  'battery': '<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M7 10l-2 2h4l-2 2"/>',
@@ -357,22 +359,22 @@ def art(kind):
     return ''
 
 GAMES = [
- dict(id='gear-train', title='Gear Train', kind='Puzzle', art='gears', time='3 min', proj=('go-kart', 'FireBall 2.0 drivetrain'),
-      pitch='Place gears to link the motor to the output at the target speed and direction.'),
+ dict(id='gear-train', title='Gear Train', kind='Puzzle', art='gears', time='16 levels', proj=('go-kart', 'FireBall 2.0 drivetrain'),
+      max=48, pitch='Link the motor to the output at the right speed. Expert levels have you design compound and planetary gearboxes.'),
  dict(id='kart', title='Kart Time Trial', kind='Arcade', art='kart', time='2 min', proj=('go-kart', 'FireBall 2.0 Go-Kart'),
       pitch='Drive the FireBall 2.0 around the track and beat your best lap.'),
  dict(id='hot-press', title='Hot Press', kind='Timing', art='press', time='1 min', proj=('bamboo-panel-machine', 'Bamboo Panel Machine'),
       pitch='Build pressure and heat, then release in the green zone to press a strong panel.'),
- dict(id='bridge', title='Bridge Builder', kind='Construction', art='bridge', time='5 min', proj=('go-kart', 'Chassis FEA'),
-      pitch='Place beams within budget, then send a truck across. Members change colour with stress.'),
+ dict(id='bridge', title='Bridge Builder', kind='Construction', art='bridge', time='13 levels', proj=('go-kart', 'Chassis FEA'),
+      max=39, pitch='Build within budget and send a truck across. Expert levels ask you to solve the truss by hand.'),
  dict(id='pipes', title='Hydraulic Pipes', kind='Puzzle', art='pipes', time='2 min', proj=('bamboo-panel-machine', 'Bottle-jack press'),
       pitch='Rotate pipe sections to route oil from the pump to the press cylinder.'),
- dict(id='balance', title='Fin Gate Balance', kind='Physics', art='balance', time='2 min', proj=('fin-gate', 'Automatic Fin Gate'),
-      pitch='Hang counterweights so the fin balances and the motor only fights friction.'),
+ dict(id='balance', title='Fin Gate Balance', kind='Physics', art='balance', time='12 levels', proj=('fin-gate', 'Automatic Fin Gate'),
+      max=36, pitch='Balance the fin so the motor only fights friction. Expert levels have you design a spring counterbalance.'),
  dict(id='slide', title='Workshop Slide Puzzle', kind='Classic', art='slide', time='3 min', proj=('injection-molding-machine', 'Injection Molding Machine'),
       pitch='Slide the tiles to rebuild a photo from the workshop.'),
- dict(id='quiz', title="Engineer's Quiz", kind='Quiz', art='quiz', time='3 min', proj=('lig-supercapacitor', 'LIG Supercapacitors'),
-      pitch='Ten questions on heat pumps, solar, thermodynamics and machine design, each with a short explanation.'),
+ dict(id='quiz', title="Engineer's Quiz", kind='Quiz', art='quiz', time='4 tiers', proj=('lig-supercapacitor', 'LIG Supercapacitors'),
+      max=36, pitch='Heat pumps, solar, thermodynamics and machine design, from concept questions up to calculations.'),
 ]
 
 TOUR = [
@@ -969,7 +971,7 @@ def playground():
       <article class="game-card reveal" id="{g['id']}">
         <button class="game-open" type="button" data-game="{g['id']}" aria-label="Play {e(g['title'])}"><span class="teaser-art">{art(g['art'])}</span></button>
         <div class="game-body">
-          <div class="game-meta"><span>{g['kind']}</span><span>{g['time']}</span><span class="game-best" data-best="{g['id']}"></span></div>
+          <div class="game-meta"><span>{g['kind']}</span><span>{g['time']}</span><span class="game-best" data-best="{g['id']}"></span><span class="game-stars" data-stars="{g['id']}" hidden></span></div>
           <h2 class="game-title">{e(g['title'])}</h2>
           <p>{e(g['pitch'])}</p>
           <div class="game-foot"><button class="btn btn-primary btn-sm" type="button" data-game="{g['id']}">{ic('play')}Play</button>
@@ -981,8 +983,12 @@ def playground():
   <div class="container">
     <span class="eyebrow">{ic('gamepad')}Playground</span>
     <h1>Engineering <span class="name-accent">mini-games</span></h1>
-    <p class="lead">Eight small games built on my real projects: gears, a go-kart, a bamboo hot press, bridges, hydraulics and more. Each game loads only when you open it, and your best scores stay in this browser.</p>
-    <div class="pg-chips"><span>{ic('star')}Best scores saved</span><span>{ic('gamepad')}Keyboard and touch</span><span>{ic('hex')}Hidden bolts: find all 8 {bolt('b7', 'bolt-inline')}</span></div>
+    <p class="lead">Eight small games built on my real projects: gears, a go-kart, a bamboo hot press, bridges, hydraulics and more. Levels run from Easy to Expert, and the Expert ones take real engineering.</p>
+    <div class="pg-progress" aria-live="polite">
+      <div class="pg-rank"><small>Your rank</small><b><span data-player></span><span data-rank>Intern</span></b></div>
+      <div class="pg-meter"><span class="pg-bar"><i data-rank-bar></i></span><small><span data-total>0</span> stars · <span data-next-rank></span></small></div>
+    </div>
+    <div class="pg-chips"><span>{ic('star')}Stars unlock harder levels</span><span>{ic('gamepad')}Keyboard and touch</span><span>{ic('hex')}Hidden bolts: find all 8 {bolt('b7', 'bolt-inline')}</span></div>
   </div>
 </section>
 <section class="section pg-list" aria-label="Games">
@@ -993,22 +999,24 @@ def playground():
   </div>
 </section>
 </main>
-<dialog class="stage" id="stage" aria-labelledby="stage-title">
+<dialog class="stage" id="stage" aria-labelledby="stage-title" data-form-key="8a277211-f30a-4a33-b478-68cca48d47ff">
   <div class="stage-in">
     <div class="stage-head">
       <div><span class="stage-kind" id="stage-kind"></span><h2 id="stage-title">Game</h2></div>
       <div class="stage-hud" id="stage-hud" aria-live="polite"></div>
+      <button class="icon-btn stage-snd" id="stage-sound" type="button" aria-pressed="false" aria-label="Sound off. Turn sound on">{ic('sound')}</button>
       <button class="icon-btn stage-x" type="button" data-close aria-label="Close game">{ic('x')}</button>
     </div>
     <div class="stage-view" id="stage-view"></div>
     <div class="stage-bar">
       <div class="stage-ctrl" id="stage-ctrl"></div>
       <details class="stage-help" id="stage-help"><summary>How to play</summary><div id="stage-info"></div></details>
+      <button class="stage-hi" id="stage-hi" type="button">{ic('chat')}Say hi</button>
       <a class="stage-proj" id="stage-proj" href="index.html">See the real project {ic('arrow')}</a>
     </div>
   </div>
 </dialog>
-<script type="application/json" id="games-data">{json.dumps([dict(id=g['id'], title=g['title'], kind=g['kind'], proj=f"projects/{g['proj'][0]}.html", label=g['proj'][1]) for g in GAMES], ensure_ascii=False)}</script>
+<script type="application/json" id="games-data">{json.dumps([dict(id=g['id'], title=g['title'], kind=g['kind'], proj=f"projects/{g['proj'][0]}.html", label=g['proj'][1], max=g.get('max', 0)) for g in GAMES], ensure_ascii=False)}</script>
 '''
     out += footer(pre, sheet='2 OF 2', title='PLAYGROUND')
     out = out.replace('</body>', f'<script src="assets/js/play/core.js?v={VERSION}" defer></script>\n</body>')
