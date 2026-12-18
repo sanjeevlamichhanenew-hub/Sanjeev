@@ -231,7 +231,8 @@ PG.register("bridge", function (api) {
       var rec = T.record(li, stars); api.best.set(totalStars(), "\u2605 " + totalStars(), "max");
       api.finish({ title: "The bridge held", stars: stars, rec: rec, level: lv.name, score: "$" + spent,
         html: "<p>Cost <b>$" + spent.toLocaleString("en-US") + "</b> of $" + lv.budget.toLocaleString("en-US") + ". The most loaded member reached <b>" + Math.round(Math.min(1, sim.peak) * 100) + "%</b> of its limit" +
-          (sim.broke ? ", and " + sim.broke + " member" + (sim.broke > 1 ? "s" : "") + " broke on the way." : ".") + "</p>",
+          (sim.broke ? ", and " + sim.broke + " member" + (sim.broke > 1 ? "s" : "") + " broke on the way." : ".") +
+          (prev != null && spent >= prev ? " Your best here: $" + prev.toLocaleString("en-US") + "." : "") + "</p>", newBest: prev != null && spent < prev,
         near: stars < 3 ? "Build it for $" + Math.floor(lv.budget * 0.75).toLocaleString("en-US") + " or less for 3 stars." : "",
         next: nx >= 0 ? function () { load(nx, true); } : null,
         retry: stopTest, levels: showMap,

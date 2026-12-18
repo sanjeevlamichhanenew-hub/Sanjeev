@@ -123,7 +123,7 @@ PG.register("pipes", function (api) {
     var used = LEVELS[li].t - left, last = li === LEVELS.length - 1;
     var prev = api.save("t" + li), rec = prev == null || used < prev; if (rec) api.save("t" + li, +used.toFixed(1));
     var un = api.save("unlocked") || 0; if (li + 1 > un) api.save("unlocked", li + 1);
-    api.best.set(li + 1, "Level " + (li + 1) + "/" + LEVELS.length, "max");
+    api.best.set(li + 1, "Reached level " + (li + 1), "max");
     setTimeout(function () {
       api.overlay("<h3>Press cylinder extended</h3><p class='big'>" + used.toFixed(1) + " s</p><p>" + moves + " turns." + (rec && prev != null ? " New best for this level." : prev != null ? " Best: " + prev.toFixed(1) + " s." : "") + "</p>" +
         (last ? "<p>That is the whole circuit. The real bamboo press turns a bottle jack into a press with a curved cam follower, and a thermal analysis kept its hydraulic fluid below 65 \u00b0C.</p>" : ""),

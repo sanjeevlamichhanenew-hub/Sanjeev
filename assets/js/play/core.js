@@ -35,14 +35,15 @@
   function playerName() { return SL.store("pg:name") || ""; }
 
   function paint() {
-    $$("[data-best]").forEach(function (n) { var t = bestText(n.getAttribute("data-best")); n.textContent = t; n.hidden = !t; });
+    /* personal bests only; star games show their stars, never the maximum possible */
+    $$("[data-best]").forEach(function (n) { var id = n.getAttribute("data-best"), t = bestText(id); if (byId[id] && byId[id].max && /\u2605/.test(t)) t = ""; n.textContent = t; n.hidden = !t; });
     $$("[data-stars]").forEach(function (n) {
       var g = byId[n.getAttribute("data-stars")]; if (!g || !g.max) { n.hidden = true; return; }
-      var s = gameStars(g.id); n.textContent = "\u2605 " + s + "/" + g.max; n.hidden = false;
+      var s = gameStars(g.id); n.textContent = "\u2605 " + s; n.hidden = !s;
     });
     var tot = totalStars(), nr = nextRank(tot), nm = playerName();
     $$("[data-rank]").forEach(function (n) { n.textContent = rankOf(tot); });
-    $$("[data-total]").forEach(function (n) { n.textContent = tot + " / " + maxStars(); });
+    $$("[data-total]").forEach(function (n) { n.textContent = tot; });
     $$("[data-next-rank]").forEach(function (n) { n.textContent = nr ? (nr[0] - tot) + " more to " + nr[1] : "Top rank reached"; });
     $$("[data-player]").forEach(function (n) { n.textContent = nm ? nm + ", " : ""; });
     $$("[data-rank-bar]").forEach(function (n) {
@@ -79,7 +80,10 @@
     star: function (i) { tone(880 * Math.pow(1.26, i || 0), 0, 0.22, "sine", 0.5); tone(1760 * Math.pow(1.26, i || 0), 0, 0.12, "sine", 0.18); },
     win: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.09, 0.22, "triangle", 0.45); }); },
     unlock: function () { [784, 988, 1175, 1568].forEach(function (f, i) { tone(f, i * 0.07, 0.3, "sine", 0.4); }); tone(2093, 0.3, 0.5, "sine", 0.2); },
-    tick: function () { tone(1400, 0, 0.025, "square", 0.08); }
+    tick: function () { tone(1400, 0, 0.025, "square", 0.08); },
+    /* a bright chime that climbs with each step of a combo */
+    combo: function (n) { var f = 523 * Math.pow(1.122, Math.min(n || 0, 14)); tone(f, 0, 0.12, "triangle", 0.4); tone(f * 1.5, 0.05, 0.16, "sine", 0.3); },
+    pop: function () { tone(300, 0, 0.08, "sine", 0.5, 900); }
   };
   function sfx(name, arg) { if (!snd.on || !SFX[name]) return; if (!audio()) return; try { SFX[name](arg); } catch (e) {} }
   function buzz(p) { if (isTouch && !reduceMotion && navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} }
@@ -138,6 +142,22 @@
     fxRun();
   }
   function shake() { if (reduceMotion) return; view.classList.remove("shake"); void view.offsetWidth; view.classList.add("shake"); setTimeout(function () { view.classList.remove("shake"); }, 420); }
+
+  /* ---------- callouts: big words that pop over the game for a moment ("Great!", "Perfect!") ---------- */
+  var callEl = null, callT = 0;
+  function callout(text, kind) {
+    if (callEl && callEl.parentNode) callEl.remove();
+    clearTimeout(callT);
+    var n = document.createElement("div"); n.className = "pg-call " + (kind || "good"); n.setAttribute("aria-hidden", "true");
+    n.textContent = text; view.appendChild(n); callEl = n;
+    callT = setTimeout(function () { if (n.parentNode) n.remove(); }, 1100);
+  }
+  /* a quick bump of the game board, for a satisfying hit */
+  function pop() {
+    if (reduceMotion) return;
+    var cv = view.querySelector(".stage-canvas, .qz, .pg-board"); if (!cv) return;
+    cv.classList.remove("pg-pop"); void cv.offsetWidth; cv.classList.add("pg-pop");
+  }
 
   /* ---------- colours for games: brighter "toy blueprint" set, follows light, dark, blueprint and gold modes ---------- */
   function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue("--" + n).trim(); }
@@ -278,7 +298,7 @@
       },
       save: function (k, v) { if (v === undefined) return jget("pg:" + id + ":" + k); jset("pg:" + id + ":" + k, v); },
       say: function (m) { SL.say(m); },
-      sfx: sfx, buzz: buzz, shake: shake, confetti: confetti,
+      sfx: sfx, buzz: buzz, shake: shake, confetti: confetti, callout: callout, pop: pop,
       burst: function (x, y, o) { burst(x, y, o); },
       /* canvas with a fixed logical size that scales to fit the stage */
       canvas: function (W, H) {
@@ -378,7 +398,7 @@
               var open = T.tierOpen(ti), got = 0, max = t.levels.length * 3;
               L.forEach(function (l) { if (l.tier === ti) got += T.stars(l.i); });
               h += '<section class="lv-tier' + (open ? "" : " locked") + (ti === 3 ? " expert" : "") + '"><div class="lv-tier-head"><b>' + esc(t.name || TIERS[ti]) + '</b>' +
-                (ti === 3 ? '<span class="lv-badge">For engineers</span>' : "") + '<span class="lv-tier-stars">\u2605 ' + got + "/" + max + "</span></div>" +
+                (ti === 3 ? '<span class="lv-badge">For engineers</span>' : "") + '<span class="lv-tier-stars">\u2605 ' + got + "</span></div>" +
                 (t.note ? '<p class="lv-note">' + esc(t.note) + "</p>" : "") +
                 (open ? "" : '<p class="lv-lock">Finish ' + esc(def.tiers[ti - 1].name || TIERS[ti - 1]) + (def.tiers[ti - 1].need && def.tiers[ti - 1].need < def.tiers[ti - 1].levels.length ? " (" + def.tiers[ti - 1].need + " level" + (def.tiers[ti - 1].need > 1 ? "s" : "") + ")" : "") + " to unlock</p>") + '<div class="lv-grid">';
               L.forEach(function (l) {
@@ -406,13 +426,15 @@
          next, retry, levels, extra: [{label, href|onClick}], level, score } */
       finish: function (o) {
         var won = o.stars != null && o.stars > 0, rec = o.rec || {}, nm = playerName(), h = "";
-        h += '<h3>' + esc(o.title || (won ? "Level complete" : "Not quite")) + (won && nm ? '<span class="pg-nm">Nice work, ' + esc(nm) + "</span>" : "") + "</h3>";
+        h += '<h3>' + esc(o.title || (won ? "Level complete" : "Not quite")) + (nm && (won || o.count) ? '<span class="pg-nm">' + (won ? "Nice work, " : "Good run, ") + esc(nm) + "</span>" : "") + "</h3>";
         if (o.stars != null) {
           h += '<p class="pg-stars" aria-label="' + o.stars + ' of 3 stars">';
           for (var i = 0; i < 3; i++) h += '<span class="' + (i < o.stars ? "on" : "") + '" style="--d:' + (0.15 + i * 0.22) + 's">\u2605</span>';
           h += "</p>";
           if (rec.better && rec.prev) h += '<p class="pg-tag">New best for this level</p>';
         }
+        if (o.count != null) h += '<p class="pg-count"><b data-to="' + (+o.count || 0) + '">0</b> ' + esc(o.countLabel || "") + "</p>";
+        if (o.newBest) h += '<p class="pg-tag best">New personal best!</p>';
         if (o.near) h += '<p class="pg-near">' + o.near + "</p>";
         if (o.html) h += o.html;
         if (rec.newTier) h += '<p class="pg-unlock">Unlocked: <b>' + esc(rec.newTier) + "</b> levels</p>";
@@ -437,13 +459,24 @@
           var kept = el; el.remove();
           sayHi({ level: o.level, score: o.score, back: function () { view.appendChild(kept); } });
         });
+        /* the score counts up, which feels better than it just appearing */
+        var cn = $(".pg-count b", el);
+        if (cn) {
+          var to = +cn.getAttribute("data-to"), t0 = 0, dur = Math.min(1.2, 0.4 + to / 400);
+          if (reduceMotion || !to) cn.textContent = to;
+          else requestAnimationFrame(function step(t) {
+            if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1000 / dur), e2 = 1 - Math.pow(1 - k, 3);
+            cn.textContent = Math.round(to * e2); if (k < 1) requestAnimationFrame(step); else if (o.newBest) { sfx("unlock"); confetti(60); }
+          });
+        }
         /* juice */
         if (won) {
           sfx("win"); buzz([18, 40, 18]);
           for (var s2 = 0; s2 < o.stars; s2++) (function (k) { setTimeout(function () { sfx("star", k); }, 250 + k * 220); })(s2);
           if (o.stars === 3 || rec.newTier || rec.rankUp) setTimeout(function () { confetti(rec.newTier || rec.rankUp ? 140 : 90); }, 300);
           if (rec.newTier || rec.rankUp) setTimeout(function () { sfx("unlock"); }, 950);
-        } else { sfx("fail"); buzz(60); shake(); }
+        } else if (o.count) { sfx("good"); } /* a run that scored something ends on a warm note, not a buzzer */
+        else { sfx("fail"); buzz(40); }
         return el;
       },
       dispose: function () {

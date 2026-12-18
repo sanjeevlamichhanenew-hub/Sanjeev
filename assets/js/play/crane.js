@@ -6,12 +6,12 @@ PG.register("crane", function (api) {
   var vw = api.view.clientWidth || 600, vh = api.view.clientHeight || 640;
   var H = 660, W = Math.round(Math.max(420, Math.min(900, H * (vw - 20) / Math.max(240, vh - 20))));
   var c = api.canvas(W, H), ctx = c.ctx;
-  var BW = 112, BH = 40, BASEW = BW + 44, GROUND = H - 56, RAIL = 62, CABLE = 128, G = 1700, PERF = 7, LIVES = 3;
+  var BW = 112, BH = 40, BASEW = BW + 44, GROUND = H - 56, RAIL = 62, CABLE = 128, G = 1700, PERF = 13, LIVES = 3;
   var COLS = ["#ff6b4a", "#ffb02e", "#2fb4ff", "#3ccf7a", "#a374ff", "#ff5fa8", "#18c7b8"];
   var MODES = [
-    { key: "calm", name: "Calm", amp: 0.3, speed: 1.2, wind: 0, stars: [5, 15, 30], note: "Gentle swing. Learn the timing." },
-    { key: "windy", name: "Windy", amp: 0.33, speed: 1.4, wind: 70, stars: [5, 12, 22], note: "Wind pushes the swing and the falling box." },
-    { key: "storm", name: "Storm", amp: 0.36, speed: 1.65, wind: 125, stars: [4, 10, 18], note: "Faster crane, strong gusts and rain." }
+    { key: "calm", name: "Calm", amp: 0.3, speed: 1.2, wind: 0, perf: 14, stars: [5, 15, 30], note: "Gentle swing. Learn the timing." },
+    { key: "windy", name: "Windy", amp: 0.33, speed: 1.4, wind: 70, perf: 10, stars: [5, 12, 22], note: "Wind pushes the swing and the falling box." },
+    { key: "storm", name: "Storm", amp: 0.36, speed: 1.65, wind: 125, perf: 7, stars: [4, 10, 18], note: "Faster crane, strong gusts and rain." }
   ];
   var T = api.track({ seq: true, tiers: MODES.map(function (m) { return { name: m.name, need: 1, note: m.note, levels: [{ key: m.key, name: m.name + " skies" }] }; }) });
   var li = T.resume(), M = MODES[li];
@@ -67,7 +67,7 @@ PG.register("crane", function (api) {
   var tPh2 = 0, st, stack, box, fall, debris, floats, lives, combo, bestCombo, perfects, camY, tPh, th, om, tx, txv, wind, windT, gustDir, flash, tip, tipT, wob, danger, shownTips, lastDrop, overAt, colI;
   shownTips = api.save("tips") || {};
   function newRound() {
-    M = MODES[li];
+    M = MODES[li]; PERF = M.perf || 7;
     stack = [{ x: W / 2, w: BASEW, col: -1 }];
     debris = []; floats = []; lives = LIVES; combo = 0; bestCombo = 0; perfects = 0; camY = 0; tPh = 0; th = 0; om = 0;
     tx = W / 2; txv = 0; wind = 0; windT = 0; gustDir = 1; flash = 0; tip = ""; tipT = 0; wob = 0; danger = 0; overAt = 0; colI = (Math.random() * COLS.length) | 0;
@@ -114,13 +114,17 @@ PG.register("crane", function (api) {
   }
   function land(x) {
     var top = stack[stack.length - 1], d = x - top.x, half = top.w / 2;
+    PERF = M.perf || 7;
     if (Math.abs(d) <= PERF) {
       x = top.x; combo++; perfects++; bestCombo = Math.max(bestCombo, combo);
-      api.sfx("star", Math.min(combo - 1, 6)); api.buzz(12);
+      api.sfx("combo", combo); api.buzz(12);
+      if (combo === 3) api.callout("Great!", "great"); else if (combo === 5) api.callout("Perfect streak!", "perfect"); else if (combo >= 8 && combo % 4 === 0) api.callout("Unstoppable!", "epic");
+      if (combo % 5 === 0 && lives < LIVES) { lives++; floats.push({ x: W / 2, wy: topY() + 110, t: 0, txt: "+1 life", col: "#ff8fa3", big: true, scr: true }); api.sfx("unlock"); }
       floats.push({ x: x, wy: topY() + BH + 6, t: 0, txt: combo > 1 ? "Perfect \u00d7" + combo : "Perfect!", col: "#fff36b", big: combo >= 3 });
       burstAt(x, topY() + BH, { n: 18 + combo * 4, colors: ["#fff36b", "#ffffff", COLS[fall.col]], speed: 240 });
     } else if (Math.abs(d) <= half) {
       combo = 0; api.sfx("place");
+      floats.push({ x: x, wy: topY() + BH + 6, t: 0, txt: Math.abs(d) <= BW * 0.22 ? "Great" : "Good", col: "#ffffff", big: false });
       burstAt(x, topY(), { n: 10, colors: ["#e9e2d3", "#cfc6b4"], speed: 140, dots: true });
     } else {
       /* off the edge: it tips and falls */
@@ -135,7 +139,8 @@ PG.register("crane", function (api) {
     if (f > 0) { collapse(f); return; }
     if (danger > 0.6) tipOnce("lean", "Leaning! Drop on the other side to balance it");
     var n = floors(), s = M.stars;
-    for (var k = 0; k < 3; k++) if (n === s[k]) { floats.push({ x: W / 2, wy: topY() + 70, t: 0, txt: "\u2605 " + (k + 1) + " star" + (k ? "s" : ""), col: "#ffd34d", big: true, scr: true }); api.sfx("unlock"); if (k === 2) api.confetti(80); }
+    if (n % 5 === 0 && s.indexOf(n) < 0) { api.callout(n + " floors!", n >= 20 ? "epic" : "great"); api.pop(); api.confetti(30); api.sfx("win"); }
+    for (var k = 0; k < 3; k++) if (n === s[k]) { api.pop(); floats.push({ x: W / 2, wy: topY() + 70, t: 0, txt: "\u2605 " + (k + 1) + " star" + (k ? "s" : ""), col: "#ffd34d", big: true, scr: true }); api.sfx("unlock"); if (k === 2) api.confetti(80); }
     afterDrop();
   }
   function afterDrop() { hud(); if (lives <= 0) return over("Out of lives"); spawn(false); st = "hang"; }
@@ -160,8 +165,9 @@ PG.register("crane", function (api) {
     api.best.set(n, n + " floors", "max");
     api.say(lastDrop + ". " + n + " floors.");
     api.finish({
-      title: stars ? n + " floors!" : lastDrop, stars: stars || null, rec: rec, level: M.name, score: n + " floors",
-      html: "<p>" + (stars ? lastDrop + ". " : "") + "Perfect drops: " + perfects + ". Best combo: " + bestCombo + "." + (n > prevBest && prevBest ? " New best for " + M.name + "." : "") + "</p>",
+      title: stars ? (stars === 3 ? "Sky high!" : "Great tower!") : (n >= s[0] - 2 && n ? "So close!" : "Nice try!"), stars: stars || null, rec: rec, level: M.name, score: n + " floors",
+      count: n, countLabel: n === 1 ? "floor" : "floors", newBest: n > prevBest && prevBest > 0,
+      html: "<p>" + lastDrop + ". Perfect drops: " + perfects + ". Best combo: " + bestCombo + "." + (n <= prevBest ? " Your best in " + M.name + ": " + prevBest + " floors." : "") + "</p>",
       near: stars < 3 ? (s[stars] - n) + " more floor" + (s[stars] - n === 1 ? "" : "s") + " for " + (stars ? "the next star" : "your first star") + "." : "",
       next: stars && nx >= 0 ? function () { li = nx; newRound(); } : null,
       retry: newRound,

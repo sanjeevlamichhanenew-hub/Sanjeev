@@ -1137,3 +1137,19 @@ html[data-theme="dark"] .lv-tier-stars { color: #ffc94d; }
 @keyframes dr-fly { 0%, 100% { transform: translateY(-14px); } 50% { transform: translateY(16px); } }
 .art .dr-pipes { animation: dr-scroll 2.2s linear infinite; }
 @keyframes dr-scroll { from { transform: translateX(0); } to { transform: translateX(-44px); } }
+.art .gm-drop { animation: gm-drop 2.4s cubic-bezier(.5, 0, .7, 1) infinite; }
+@keyframes gm-drop { 0% { transform: translateY(-30px); opacity: 0; } 15% { opacity: 1; } 45%, 100% { transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) { .art .gm-drop { animation: none; } }
+/* big callouts and board pop */
+.pg-call { position: absolute; left: 50%; top: 30%; z-index: 4; pointer-events: none; transform: translate(-50%, -50%); font: 800 clamp(30px, 7vw, 54px)/1 var(--font-display, system-ui), system-ui, sans-serif; letter-spacing: -0.02em; white-space: nowrap; color: #fff; -webkit-text-stroke: 2px rgba(20, 25, 50, .55); paint-order: stroke fill; text-shadow: 0 4px 0 rgba(20, 25, 50, .25), 0 10px 24px rgba(0, 0, 0, .25); animation: pg-call 1.05s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+.pg-call.good { color: #6ff0a8; }
+.pg-call.great { color: #7fd3ff; }
+.pg-call.perfect { color: #ffe14d; }
+.pg-call.epic { background: linear-gradient(90deg, #ff6b4a, #ffd34d, #6ff0a8, #7fd3ff, #c58cff); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 0; text-shadow: none; filter: drop-shadow(0 4px 0 rgba(20, 25, 50, .35)); }
+@keyframes pg-call { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-6deg); } 18% { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(2deg); } 30% { transform: translate(-50%, -50%) scale(1) rotate(0); } 75% { opacity: 1; transform: translate(-50%, -60%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -80%) scale(.95); } }
+.pg-pop { animation: pg-bump .22s ease-out; }
+@keyframes pg-bump { 40% { transform: scale(1.025); } }
+.pg-count { margin: 4px 0 2px; font-size: 15px; color: var(--muted); }
+.pg-count b { display: inline-block; min-width: 2ch; font: 800 40px/1.1 var(--font-display, system-ui), system-ui, sans-serif; color: var(--ink); letter-spacing: -0.03em; }
+.pg-tag.best { color: #d98a00; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .pg-call { animation: none; opacity: 0; } .pg-pop { animation: none; } }

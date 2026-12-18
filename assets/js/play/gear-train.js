@@ -103,7 +103,7 @@ PG.register("gear-train", function (api) {
     if (intro) {
       var tgt = lv.type === "puz" ? lv.target.rpm + " rpm, " + (lv.target.dir > 0 ? "clockwise" : "counter-clockwise") : lv.target + " : 1";
       api.overlay("<h3>" + (lv.gold ? "Secret level" : T.label(li)) + ": " + lv.name + "</h3><p>" + lv.note + "</p><p><b>Target: " + tgt + "</b></p>" +
-        (lv.type === "puz" ? "<p>Best possible: " + st.par + " move" + (st.par === 1 ? "" : "s") + ".</p>" : ""),
+        (lv.type === "puz" && api.save("mv-" + lv.key) ? "<p>Your best here: " + api.save("mv-" + lv.key) + " moves.</p>" : ""),
         [{ label: "Start", primary: true, onClick: function () { c.cv.focus({ preventScroll: true }); } }, { label: "Levels", onClick: showMap }]);
     }
   }
@@ -166,15 +166,17 @@ PG.register("gear-train", function (api) {
       setTimeout(win, 750);
     }
   }
-  function puzStars() { return st.moves <= st.par ? 3 : st.moves <= st.par + 2 ? 2 : 1; }
+  /* realistic targets: a spare move still earns 3 stars */
+  function puzStars() { return st.moves <= st.par + 1 ? 3 : st.moves <= st.par + 3 ? 2 : 1; }
   function win() {
     if (!won) return;
     var g = st.gears, s = puzStars(), rec = lv.gold ? {} : T.record(li, s), nx = lv.gold ? -1 : T.next(li);
+    var pb = api.save("mv-" + lv.key), nb = pb != null && st.moves < pb; if (pb == null || st.moves < pb) api.save("mv-" + lv.key, st.moves);
     api.best.set(T.levels.reduce(function (a, l) { return a + T.stars(l.i); }, 0), "\u2605 " + T.levels.reduce(function (a, l) { return a + T.stars(l.i); }, 0), "max");
     api.finish({
       title: lv.gold ? "Golden ring solved" : T.label(li) + " complete", stars: s, rec: rec, level: lv.name, score: s + " stars",
-      html: "<p>" + MOTOR_RPM + " rpm \u00d7 " + g[0] + "T / " + g[st.outIdx] + "T = <b>" + lv.target.rpm + " rpm</b>, " + (lv.target.dir > 0 ? "clockwise" : "counter-clockwise") + ".</p><p>Moves: <b>" + st.moves + "</b>, best possible " + st.par + ".</p>",
-      near: s < 3 ? "Solve it in " + st.par + " move" + (st.par === 1 ? "" : "s") + " for 3 stars." : "",
+      html: "<p>" + MOTOR_RPM + " rpm \u00d7 " + g[0] + "T / " + g[st.outIdx] + "T = <b>" + lv.target.rpm + " rpm</b>, " + (lv.target.dir > 0 ? "clockwise" : "counter-clockwise") + ".</p><p>Moves: <b>" + st.moves + "</b>" + (pb != null && !nb ? ". Your best: " + pb + "." : ".") + "</p>", newBest: nb,
+      near: s < 3 ? "Solve it in " + (st.par + 1) + " moves or fewer for 3 stars." : "",
       next: nx >= 0 ? function () { load(nx, true); } : null,
       retry: function () { load(li, true); }, levels: showMap
     });
@@ -340,7 +342,7 @@ PG.register("gear-train", function (api) {
     ctx.textAlign = "right";
     if (r.jam) { ctx.fillStyle = P.bad; ctx.fillText("Jammed: two paths drive one gear in opposite directions", W - 16, BOARD - 16); }
     else if (r.coll) { ctx.fillStyle = P.bad; ctx.fillText("Collision: red gears overlap", W - 16, BOARD - 16); }
-    else { ctx.fillStyle = P.muted; ctx.font = "500 12px ui-monospace, monospace"; ctx.fillText("Moves " + st.moves + "  \u00b7  best " + st.par, W - 16, BOARD - 16); }
+    else { ctx.fillStyle = P.muted; ctx.font = "500 12px ui-monospace, monospace"; ctx.fillText("Moves " + st.moves + (api.save("mv-" + lv.key) != null ? "  \u00b7  your best " + api.save("mv-" + lv.key) : ""), W - 16, BOARD - 16); }
     /* tray */
     tray.forEach(function (t, i) {
       var sc = Math.min(1, 36 / R(t.n)), p = gearPath(t.n, R(t.n), M), hue = HUES[i];

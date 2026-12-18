@@ -5,7 +5,7 @@ import json, math, os, html, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sanjeevlamichhane.com.np'
 M = json.load(open(os.path.join(R, '_tools', 'image-manifest.json')))
-VERSION = '20261218h'
+VERSION = '20261218i'
 EMAIL = 'sanjeevlamichhanenew@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275'
 UPDATED = 'December 2026'
@@ -374,6 +374,20 @@ def art(kind):
                 '<rect x="101" y="46" width="9" height="8" fill="#e0a45a" stroke="none"/></g>'
                 '<g class="dr-fly"><rect x="34" y="47" width="22" height="9" rx="4" fill="#ff5a3c" stroke="none"/><path d="M28 45h34" stroke="#2c3a4a" stroke-width="2"/>'
                 '<ellipse cx="29" cy="43" rx="7" ry="1.6" fill="#fff" stroke="none"/><ellipse cx="61" cy="43" rx="7" ry="1.6" fill="#fff" stroke="none"/></g></svg>')
+    if kind == 'merge':
+        def gear(cx, cy, r, col, n, lab):
+            import math
+            pts = []
+            for i in range(n * 2):
+                a = i / (n * 2) * 2 * math.pi
+                rr = r if i % 2 == 0 else r * 0.8
+                pts.append(f'{cx + rr * math.cos(a):.1f},{cy + rr * math.sin(a):.1f}')
+            return (f'<polygon points="{" ".join(pts)}" fill="{col}" stroke="none"/><circle cx="{cx}" cy="{cy}" r="{r*0.45:.1f}" fill="#fff" opacity=".35" stroke="none"/>'
+                    f'<text x="{cx}" y="{cy+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#13243a" stroke="none">{lab}</text>')
+        return ('<svg class="art fun" viewBox="0 0 160 100" aria-hidden="true"><rect x="0" y="0" width="160" height="100" fill="#1b2a4a" stroke="none"/>'
+                + gear(42, 78, 15, '#2fb4ff', 10, 2) + gear(74, 78, 15, '#2fb4ff', 10, 2) + gear(106, 78, 15, '#3ccf7a', 10, 3)
+                + gear(74, 48, 15, '#ffb02e', 12, 4)
+                + '<g class="gm-drop">' + gear(106, 30, 15, '#3ccf7a', 10, 3) + '</g></svg>')
     return ''
 
 GAMES = [
@@ -381,6 +395,8 @@ GAMES = [
       max=9, pitch='Tap to drop the swinging box. Stack it high, keep it straight.'),
  dict(id='drone', title='Drone Dash', kind='Quick game', art='drone', time='30 sec', proj=None, fun=True,
       max=9, pitch='Hold to fly up, let go to drop. Grab parcels, dodge the pipes.'),
+ dict(id='gear-merge', title='Gear Merge', kind='Quick game', art='merge', time='2 min', proj=None, fun=True,
+      max=9, pitch='Tap to drop a gear. Match two to make a bigger one and set off chains.'),
  dict(id='gear-train', title='Gear Train', kind='Puzzle', art='gears', time='16 levels', proj=('go-kart', 'FireBall 2.0 drivetrain'),
       max=48, pitch='Link the motor to the output at the right speed. Expert levels have you design compound and planetary gearboxes.'),
  dict(id='kart', title='Kart Time Trial', kind='Arcade', art='kart', time='2 min', proj=('go-kart', 'FireBall 2.0 Go-Kart'),
@@ -419,7 +435,7 @@ def play_teaser():
 <section class="section play-band" id="play" aria-labelledby="play-title">
   <div class="container">
     <div class="section-head reveal"><span class="eyebrow">{ic('gamepad')}Playground</span><h2 id="play-title">Play with the engineering</h2>
-      <p>Two quick games anyone can play in 30 seconds, and eight built on my real projects.</p></div>
+      <p>Three quick games anyone can play right away, and eight built on my real projects.</p></div>
     <div class="teasers">{cards}</div>
     <a class="btn btn-light reveal" href="playground.html">See all 10 games {ic('arrow')}</a>
   </div>
@@ -982,7 +998,7 @@ def playground():
              "gamePlatform": "Web browser", "url": f"{SITE}/playground.html#{g['id']}", "author": {"@id": SITE + "/#person"}}} for i, g in enumerate(GAMES)]},
         PERSON]}
     out = head('Playground: engineering mini-games | Sanjeev Lamichhane',
-               'Ten browser games by Sanjeev Lamichhane: two quick games anyone can play, plus eight built on real engineering projects, from a gear train puzzle to a bridge builder.',
+               'Eleven browser games by Sanjeev Lamichhane: three quick games anyone can play, plus eight built on real engineering projects, from a gear train puzzle to a bridge builder.',
                'playground.html', pre, og_image='assets/img/og-playground.jpg', jsonld=ld)
     out += header(pre, page='playground')
     def card(g):
@@ -1006,7 +1022,7 @@ def playground():
   <div class="container">
     <span class="eyebrow">{ic('gamepad')}Playground</span>
     <h1>Engineering <span class="name-accent">mini-games</span></h1>
-    <p class="lead">Ten small games. Start with a quick one, no engineering needed. The rest come from my real projects, and their Expert levels take real engineering.</p>
+    <p class="lead">Eleven small games. Start with a quick one, no engineering needed. The rest come from my real projects, and their Expert levels take real engineering.</p>
     <div class="pg-progress" aria-live="polite">
       <div class="pg-rank"><small>Your rank</small><b><span data-player></span><span data-rank>Intern</span></b></div>
       <div class="pg-meter"><span class="pg-bar"><i data-rank-bar></i></span><small><span data-total>0</span> stars · <span data-next-rank></span></small></div>
@@ -1099,7 +1115,7 @@ Contact: {EMAIL} · LinkedIn: {LINKEDIN}
 ## Pages
 - [Home]({SITE}/)
 - [Résumé]({SITE}/cv.html) (PDF: {SITE}/files/Sanjeev_Lamichhane_CV.pdf)
-- [Playground]({SITE}/playground.html): ten browser mini-games: two quick games for anyone (Crane Stack, Drone Dash) and eight based on the projects above (gear train puzzle, go-kart time trial, bamboo hot press, bridge builder, hydraulic pipes, fin gate balance, slide puzzle, engineering quiz).
+- [Playground]({SITE}/playground.html): eleven browser mini-games: three quick games for anyone (Crane Stack, Drone Dash, Gear Merge) and eight based on the projects above (gear train puzzle, go-kart time trial, bamboo hot press, bridge builder, hydraulic pipes, fin gate balance, slide puzzle, engineering quiz).
 '''
     open(R + '/llms.txt', 'w').write(llms)
 

@@ -340,7 +340,9 @@ PG.register("quiz", function (api) {
     { name: "Expert", note: "Type the number. No options to lean on.", levels: LEVELS.slice(9) }
   ] });
   function totalStars() { return T.levels.reduce(function (a, l) { return a + T.stars(l.i); }, 0); }
-  function starsFor(s, n) { var f = s / n; return f >= 1 ? 3 : f >= 0.8 ? 2 : f >= 0.6 ? 1 : 0; }
+  /* realistic targets: 3 stars allows a slip on longer rounds, and half right already passes */
+  function starsFor(s, n) { var f = s / n + 1e-9; return f >= 0.83 ? 3 : f >= 0.66 ? 2 : f >= 0.5 ? 1 : 0; }
+  function needFor(k, n) { return Math.ceil([0.5, 0.66, 0.83][k] * n - 1e-9); }
   /* carry over best scores from the old three-mode quiz */
   (function () {
     if (api.save("migrated")) return;
@@ -401,7 +403,9 @@ PG.register("quiz", function (api) {
   }
   function result(ok, rightText, timeUp) {
     var Q = round[qi];
-    if (ok) { score++; streak++; bestStreak = Math.max(bestStreak, streak); api.sfx(streak >= 3 ? "win" : "good"); } else { streak = 0; api.sfx("bad"); api.buzz(40); }
+    if (ok) { score++; streak++; bestStreak = Math.max(bestStreak, streak); api.sfx(streak >= 2 ? "combo" : "good", streak);
+      if (streak === 3) api.callout("Great!", "great"); else if (streak === 5) api.callout("On fire!", "perfect"); else if (streak >= 8 && streak % 4 === 0) api.callout("Genius!", "epic");
+      if (streak >= 3) api.pop(); } else { streak = 0; api.sfx("bad"); api.buzz(40); }
     var last = qi === round.length - 1;
     fb.innerHTML = '<p class="qz-res ' + (ok ? "ok" : "no") + '">' + (ok ? (streak >= 3 ? "Correct, " + streak + " in a row." : "Correct.") : (timeUp ? "Time's up. " : "Not quite. ") + "The answer is " + esc(rightText) + ".") + "</p>" +
       "<p>" + esc(Q.why) + (Q.proj ? ' <a href="' + Q.proj + '">Read about the ' + esc(Q.pl) + "</a>." : "") + "</p>";
@@ -440,15 +444,18 @@ PG.register("quiz", function (api) {
   }
   function finish() {
     running = false; root.innerHTML = "";
-    var n = round.length, s = starsFor(score, n), need = Math.ceil(0.6 * n - 1e-9);
+    var n = round.length, s = starsFor(score, n), need = needFor(0, n);
+    var pb = api.save("qb-" + lv.key); if (pb == null || score > pb) api.save("qb-" + lv.key, score);
     var rec = s ? T.record(li, s) : null, nx = T.next(li);
     if (s) api.best.set(totalStars(), "\u2605 " + totalStars(), "max");
     api.say("Quiz finished. " + score + " out of " + n + ".");
-    var msg = score === n ? "Full marks." : s ? "Passed." : "Not passed yet. You need " + need + " of " + n + ".";
+    var msg = score === n ? "Full marks." : s ? "Passed." : "You need " + need + " of " + n + " to pass.";
+    if (pb != null && score <= pb) msg += " Your best here: " + pb + " of " + n + ".";
     api.finish({
-      title: s ? lv.name + ": " + score + " / " + n : "So close: " + score + " / " + n, stars: s || null, rec: rec, level: lv.name, score: score + " / " + n,
+      title: s ? (s === 3 ? "Brilliant!" : "Well done!") : (score >= need - 1 ? "So close!" : "Good effort!"), stars: s || null, rec: rec, level: lv.name, score: score + " / " + n,
+      count: score, countLabel: "of " + n + " right", newBest: pb != null && score > pb,
       html: "<p>" + msg + " Longest streak: " + bestStreak + ".</p>",
-      near: s && s < 3 ? (s === 2 ? "Get every one right for 3 stars." : "Get " + Math.ceil(0.8 * n - 1e-9) + " right for 2 stars.") : "",
+      near: s < 3 ? "Get " + needFor(s, n) + " right for " + (s ? (s + 1) + " stars." : "your first star.") : "",
       next: s && nx >= 0 ? function () { load(nx, true); } : null, retry: function () { load(li, false); begin(); }, levels: showMap,
       extra: [{ label: "See my projects", href: "index.html#projects" }]
     });
@@ -457,7 +464,7 @@ PG.register("quiz", function (api) {
   function load(i, intro) {
     li = i; lv = LEVELS[i]; running = false; round = []; qi = 0; score = 0; streak = 0; root.innerHTML = ""; hud();
     if (intro !== false) api.overlay("<h3>" + T.label(i) + ": " + lv.name + "</h3><p>" + lv.note + "</p><p>" +
-      (lv.calc ? lv.calc : lv.draw ? Object.keys(lv.draw).reduce(function (a, k) { return a + lv.draw[k]; }, 0) : 0) + " questions. Pass with 60%, 3 stars for all correct.</p>",
+      (lv.calc ? lv.calc : lv.draw ? Object.keys(lv.draw).reduce(function (a, k) { return a + lv.draw[k]; }, 0) : 0) + " questions. Half right passes. Most right gets 3 stars.</p>",
       [{ label: "Start", primary: true, onClick: begin }, { label: "Levels", onClick: showMap }]);
   }
   function showMap() { running = false; T.map(li, function (i) { load(i, true); }); }

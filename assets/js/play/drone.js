@@ -7,21 +7,22 @@ PG.register("drone", function (api) {
   var c = api.canvas(W, H), ctx = c.ctx;
   var CEIL = 46, FLOOR = H - 50, DX = Math.round(Math.min(W * 0.28, 200)), R = 15, PX_M = 36;
   var MODES = [
-    { key: "day", name: "Day shift", gap: 200, speed: 215, ramp: 2.2, gust: 0, dark: false, stars: [40, 150, 350], note: "Learn the feel. Hold to rise, let go to drop." },
-    { key: "gusty", name: "Gusty", gap: 195, speed: 225, ramp: 2.5, gust: 1, dark: false, stars: [40, 140, 320], note: "Wind gusts push the drone up or down. Watch for the arrows." },
-    { key: "night", name: "Night shift", gap: 190, speed: 235, ramp: 2.8, gust: 0.6, dark: true, stars: [35, 130, 300], note: "Lights out. Your lamp and the warning lights show the way." }
+    { key: "day", name: "Day shift", gap: 222, speed: 215, ramp: 2.2, gust: 0, shields: 3, magnet: 1, dark: false, stars: [40, 150, 350], note: "Learn the feel. Hold to rise, let go to drop." },
+    { key: "gusty", name: "Gusty", gap: 195, speed: 225, ramp: 2.5, gust: 1, shields: 2, magnet: 0.5, dark: false, stars: [40, 140, 320], note: "Wind gusts push the drone up or down. Watch for the arrows." },
+    { key: "night", name: "Night shift", gap: 190, speed: 235, ramp: 2.8, gust: 0.6, shields: 1, magnet: 0, dark: true, stars: [35, 130, 300], note: "Lights out. Your lamp and the warning lights show the way." }
   ];
   var T = api.track({ seq: true, tiers: MODES.map(function (m) { return { name: m.name, need: 1, note: m.note, levels: [{ key: m.key, name: m.name }] }; }) });
   var li = T.resume(), M = MODES[li];
   var PIPE = ["#ff7a2f", "#18b6a8", "#7a6cff", "#ff4f7b", "#2f9bff"];
 
   /* ---------- state ---------- */
-  var st, y, vy, hold, dist, speed, obs, nextAt, parcels, combo, bestCombo, bonus, closes, floats, puffs, gust, gustT, gustWarn, prop, tAll, lastGap, deadT, tip, tipT, shownTips, held, lampFlick;
+  var shield = 0, shieldsLeft = 0, inv = 0, mileNext = 100, st, y, vy, hold, dist, speed, obs, nextAt, parcels, combo, bestCombo, bonus, closes, floats, puffs, gust, gustT, gustWarn, prop, tAll, lastGap, deadT, tip, tipT, shownTips, held, lampFlick;
   shownTips = api.save("tips") || {};
   function newRound() {
     M = MODES[li];
     y = (CEIL + FLOOR) / 2; vy = 0; hold = false; dist = 0; speed = M.speed; obs = []; nextAt = W + 60; parcels = 0; combo = 0; bestCombo = 0; bonus = 0; closes = 0;
     floats = []; puffs = []; gust = 0; gustT = 3 + Math.random() * 2; gustWarn = 0; prop = 0; tAll = 0; lastGap = (CEIL + FLOOR) / 2; deadT = 0; held = 0; lampFlick = 0;
+    shield = 0; shieldsLeft = M.shields; inv = 0; mileNext = 100;
     starShown = [0, 0, 0]; st = "ready"; tip = api.save("played") ? "" : "Hold to fly up"; tipT = 99;
     api.clearOverlay(); hud();
   }
@@ -97,23 +98,28 @@ PG.register("drone", function (api) {
     for (var i = obs.length - 1; i >= 0; i--) { obs[i].x -= dx; if (obs[i].x < -260) obs.splice(i, 1); }
     nextAt -= dx; while (nextAt < W + 80) spawn();
     /* hits, near misses, parcels */
-    if (y - R < CEIL || y + R > FLOOR) { crash(); return; }
+    if (inv > 0) inv -= dt;
+    if (y - R < CEIL || y + R > FLOOR) { if (hit()) return; }
     for (i = 0; i < obs.length; i++) {
       var o = obs[i];
       if (o.k === "parcel") {
+        /* a gentle magnet: parcels drift toward the drone as it gets near */
+        if (!o.got && o.x > DX - 20 && o.x < DX + 110) o.y += (y - o.y) * Math.min(1, dt * 5 * M.magnet);
         if (!o.got && Math.hypot(o.x - DX, o.y - y) < R + 16) {
           o.got = true; combo++; parcels++; bestCombo = Math.max(bestCombo, combo);
           var p = 10 * mult(); bonus += p;
           floats.push({ x: DX + 20, y: y - 20, t: 0, txt: "+" + p + (mult() > 1 ? "  \u00d7" + mult() : ""), col: "#ffe14d" });
           c.burst(o.x, o.y, { n: 14 + combo * 2, colors: ["#ffe14d", "#ffb02e", "#ffffff"], speed: 220 });
-          api.sfx(combo > 1 ? "star" : "good", Math.min(combo - 1, 6)); api.buzz(10);
+          api.sfx(combo > 1 ? "combo" : "good", combo); api.buzz(10);
+          if (combo === 3) api.callout("Nice!", "good"); else if (combo === 5) api.callout("Great!", "great"); else if (combo === 8) api.callout("Awesome!", "perfect"); else if (combo >= 12 && combo % 4 === 0) api.callout("Legendary!", "epic");
+          if (combo % 5 === 0 && !shield && shieldsLeft > 0) { shield = 1; shieldsLeft--; floats.push({ x: DX, y: y - 44, t: 0, txt: "Shield on!", col: "#7ff0ff", big: true }); api.sfx("unlock"); api.pop(); }
           if (combo === 3) tipOnce("combo", "Combo! Keep grabbing parcels");
         } else if (!o.got && !o.miss && o.x < DX - 30) { o.miss = true; if (combo > 1) floats.push({ x: DX, y: y - 26, t: 0, txt: "Combo lost", col: "rgba(255,255,255,.8)" }); combo = 0; }
         continue;
       }
       if (o.x > DX + 260 || (o.k === "pipe" ? o.x + o.w : o.x + 220) < DX - 60) continue;
       var cl = clearance(o);
-      if (cl < 0) { crash(); return; }
+      if (cl < 0) { if (hit()) return; continue; }
       if (cl < o.clr) o.clr = cl;
       var right = o.k === "pipe" ? o.x + o.w : o.x + 40;
       if (!o.done && right < DX - R) {
@@ -123,7 +129,7 @@ PG.register("drone", function (api) {
     }
     var m = Math.floor(dist / PX_M), s = M.stars;
     for (var k = 0; k < 3; k++) if (!starShown[k] && score() >= s[k]) { starShown[k] = 1; floats.push({ x: W / 2, y: 130, t: 0, txt: "\u2605 " + (k + 1) + " star" + (k ? "s" : ""), col: "#ffd34d", big: true }); api.sfx("unlock"); if (k === 2) api.confetti(80); }
-    void m;
+    if (m >= mileNext) { api.callout(mileNext + " m!", mileNext >= 300 ? "epic" : "great"); api.sfx("win"); mileNext += 100; }
     stepFx(dt);
     hud();
   }
@@ -131,6 +137,13 @@ PG.register("drone", function (api) {
   function stepFx(dt) {
     for (var i = floats.length - 1; i >= 0; i--) { floats[i].t += dt; if (floats[i].t > 1.1) floats.splice(i, 1); }
     for (i = puffs.length - 1; i >= 0; i--) { var p = puffs[i]; p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.t > 0.45) puffs.splice(i, 1); }
+  }
+  /* returns true when the run ends; a shield or the moment after it saves the drone */
+  function hit() {
+    if (inv <= 0 && !shield) { crash(); return true; }
+    if (inv <= 0) { shield = 0; combo = 0; inv = 1.3; c.burst(DX, y, { n: 26, colors: ["#7ff0ff", "#ffffff"], speed: 260 }); api.sfx("pop"); api.buzz(30); api.callout("Saved!", "great"); }
+    if (y - R < CEIL) { y = CEIL + R + 1; vy = 0; } else if (y + R > FLOOR) { y = FLOOR - R - 1; vy = 0; }
+    return false;
   }
   function crash() {
     st = "dead"; deadT = 0; vy = -120; hold = false;
@@ -145,8 +158,9 @@ PG.register("drone", function (api) {
     api.best.set(sc, sc + " points", "max");
     api.say("Crashed. Score " + sc + ".");
     api.finish({
-      title: stars ? "Score " + sc + "!" : "Crashed at " + sc, stars: stars || null, rec: rec, level: M.name, score: sc + " points",
-      html: "<p>" + m + " m flown, " + parcels + " parcel" + (parcels === 1 ? "" : "s") + ", best combo " + bestCombo + (closes ? ", " + closes + " close call" + (closes === 1 ? "" : "s") : "") + "." + (sc > prev && prev ? " New best for " + M.name + "." : "") + "</p>",
+      title: stars ? (stars === 3 ? "Ace pilot!" : "Great flight!") : (sc >= s[0] - 10 ? "So close!" : "Nice try!"), stars: stars || null, rec: rec, level: M.name, score: sc + " points",
+      count: sc, countLabel: "points", newBest: sc > prev && prev > 0,
+      html: "<p>" + m + " m flown, " + parcels + " parcel" + (parcels === 1 ? "" : "s") + ", best combo " + bestCombo + (closes ? ", " + closes + " close call" + (closes === 1 ? "" : "s") : "") + "." + (sc <= prev ? " Your best in " + M.name + ": " + prev + " points." : "") + "</p>",
       near: stars < 3 ? (s[stars] - sc) + " more points for " + (stars ? "the next star" : "your first star") + "." : "",
       next: stars && nx >= 0 ? function () { li = nx; newRound(); } : null,
       retry: newRound,
@@ -276,6 +290,11 @@ PG.register("drone", function (api) {
     ctx.fillStyle = "#13243a"; ctx.beginPath(); ctx.arc(9, 1, 2, 0, 6.283); ctx.fill();
     ctx.fillStyle = "#e0a45a"; ctx.fillRect(-7, 11, 14, 10);
     ctx.fillStyle = "#ffe14d"; ctx.fillRect(-1, 11, 2, 10);
+    if (shield || inv > 0) {
+      ctx.globalAlpha = inv > 0 ? 0.25 + 0.25 * Math.sin(tAll * 30) : 0.55 + 0.15 * Math.sin(tAll * 6);
+      ctx.strokeStyle = "#7ff0ff"; ctx.lineWidth = 2.5; ctx.fillStyle = "rgba(127,240,255,.14)";
+      ctx.beginPath(); ctx.arc(0, 3, 34, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1;
+    }
     ctx.restore();
   }
   function hud() {
@@ -309,7 +328,7 @@ PG.register("drone", function (api) {
     stop: function () { hold = false; },
     debug: {
       W: W, H: H, track: T, modes: MODES, DX: DX,
-      state: function () { return { st: st, y: y, vy: vy, score: score(), dist: dist, combo: combo, parcels: parcels, li: li, obs: obs, hold: hold, tip: tip }; },
+      state: function () { return { shield: shield, inv: inv, st: st, y: y, vy: vy, score: score(), dist: dist, combo: combo, parcels: parcels, li: li, obs: obs, hold: hold, tip: tip }; },
       press: pressed, update: update, draw: draw, clearance: clearance, hookEnd: hookEnd,
       setLevel: function (i) { li = i; restart(); }, restart: restart, end: function () { st = "done"; showEnd(); }
     }

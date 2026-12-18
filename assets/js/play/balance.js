@@ -86,7 +86,7 @@ PG.register("balance", function (api) {
     Object.keys(dp).forEach(function (k) { if (+k.split("|")[0] === Tq && (bst == null || dp[k] < bst)) bst = dp[k]; });
     return bst;
   }
-  function hangStars(m, b) { return m <= b ? 3 : m <= b + 2 ? 2 : 1; }
+  function hangStars(m, b) { return m <= b + 1 ? 3 : m <= b + 4 ? 2 : 1; }
 
   /* carry over progress from the old single-track version */
   (function () {
@@ -130,11 +130,12 @@ PG.register("balance", function (api) {
   function done() {
     phase = "done";
     var m = mass(), stars = hangStars(m, best), rec = T.record(li, stars), nx = T.next(li);
+    var pb = api.save("kg-" + lv.key), nb = pb != null && m < pb; if (pb == null || m < pb) api.save("kg-" + lv.key, m);
     api.best.set(totalStars(), "\u2605 " + totalStars(), "max");
     api.finish({
       title: "Balanced", stars: stars, rec: rec, level: lv.name, score: m + " kg",
-      html: "<p>You used <b>" + m + " kg</b> of counterweight. The lightest solution uses <b>" + best + " kg</b>.</p>",
-      near: stars < 3 ? "Weights further from the hinge do more work. Try " + best + " kg for 3 stars." : "",
+      html: "<p>You used <b>" + m + " kg</b> of counterweight" + (pb != null && !nb ? ". Your best here: " + pb + " kg." : ".") + "</p>", newBest: nb,
+      near: stars < 3 ? "Weights further from the hinge do more work. Try " + (best + 1) + " kg or less for 3 stars." : "",
       next: nx >= 0 ? function () { load(nx, true); } : null, retry: function () { load(li, true); }, levels: showMap,
       extra: li === HANG.length - 1 ? [{ label: "See the fin gate", href: "projects/fin-gate.html" }] : null
     });
