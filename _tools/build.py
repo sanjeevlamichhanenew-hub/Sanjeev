@@ -5,7 +5,7 @@ import json, math, os, html, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sanjeevlamichhane.com.np'
 M = json.load(open(os.path.join(R, '_tools', 'image-manifest.json')))
-VERSION = '20261218b'
+VERSION = '20261218c'
 EMAIL = 'sanjeevlamichhanenew@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275'
 UPDATED = 'December 2026'
@@ -870,7 +870,7 @@ def cases():
       loop_video('gate-loop', 'gate-loop-poster', 'Animation of the fin gate opening and closing', pre),
       [
        ('overview', 'At a glance', kpis([('2nd runner-up', 'BE-level 3D Design Hackathon'), ('4 × 5', 'Symmetric wings, five fin panels each'), ('≈ 0', 'Net lifting force: the motor overcomes only friction'),
-                                          ('90°', 'Panel rotation from closed to open'), ('2', 'Hinges per panel for lateral rigidity'), ('1–2', 'Actuators: motor, linear, hydraulic or pneumatic')])),
+                                          ('90°', 'Outermost fin rotation from closed to open'), ('2', 'Hinges per panel for lateral rigidity'), ('1–2', 'Actuators: motor, linear, hydraulic or pneumatic')])),
        ('structure', 'Structure', '<p>The gate has four wings and is symmetric both horizontally and vertically. Each wing is made of five square-tube panels that rotate about a single shaft, supported by two bushes 13 cm apart for lateral rigidity.</p>'
           + figure('gate-015-023', 'Front view of the closed gate.', pre, 'Fig. 1')),
        ('mechanisms', 'Mechanisms', bullets(['<b>Interlocking:</b> tubes are bent out of plane so neighbouring panels cross over each other, which adds strength without adding thickness.',
