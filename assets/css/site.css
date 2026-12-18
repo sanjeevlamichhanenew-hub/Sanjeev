@@ -1093,3 +1093,17 @@ html[data-theme="dark"] .lv-tier-stars { color: #ffc94d; }
   .pg-bar i, .lv { transition: none; }
   .stage-msg.end .stage-msg-in, .pg-stars span.on, .stage-view.shake > * { animation: none; }
 }
+/* Bridge Builder statics answer bar */
+.br-ask { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: 10px 14px; max-width: calc(100% - 20px); border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-lg); font-size: 14px; }
+.br-ask-q { font-weight: 600; color: var(--ink); }
+.br-ask-n { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+.br-ask-in { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.br-ask-in input { width: 96px; padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); color: var(--ink); font: 600 15px var(--font-mono); }
+.br-ask-in input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.br-seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 9px; overflow: hidden; }
+.br-seg label { position: relative; cursor: pointer; }
+.br-seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.br-seg span { display: block; padding: 6px 12px; font-weight: 600; font-size: 13.5px; color: var(--ink-2); }
+.br-seg label + label span { border-left: 1px solid var(--line-strong); }
+.br-seg input:checked + span { background: var(--accent); color: var(--on-accent, #fff); }
+.br-seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -3px; }
