@@ -46,25 +46,60 @@
   onScroll();
   if (toTop) toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); });
 
-  /* Gears: meshing rotation driven by time + scroll; pointer nudges speed */
-  if (gears.length && !reduceMotion) {
-    var angle = 0, speed = 0.12, boost = 0, lastY = window.scrollY, visible = true;
-    var hero = $(".hero");
-    if ("IntersectionObserver" in window && hero) {
-      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) requestAnimationFrame(spin); }).observe(hero);
-    }
-    if (hero) hero.addEventListener("pointermove", function () { boost = Math.min(boost + 0.25, 3); });
-    var spin = function () {
-      if (!visible) return;
-      var y = window.scrollY; boost += Math.abs(y - lastY) * 0.02; lastY = y;
-      boost *= 0.94; angle += speed + boost;
+  /* Gears: meshing rotation driven by time + scroll; drag to spin with inertia */
+  var gearSvg = $(".gears");
+  if (gears.length && gearSvg) {
+    var angle = 0, idle = reduceMotion ? 0 : 0.12, boost = 0, vel = 0, lastY = window.scrollY, visible = true, running = false, drag = null;
+    var hero = $(".hero"), hint = $(".gear-hint");
+    var paint = function () {
       gears.forEach(function (g) {
         var r = parseFloat(g.getAttribute("data-ratio")) || 1;
         g.setAttribute("transform", "rotate(" + (angle * r).toFixed(2) + ")");
       });
+    };
+    var spin = function () {
+      if (!visible && !drag) { running = false; return; }
+      var y = window.scrollY;
+      if (!reduceMotion) { boost += Math.abs(y - lastY) * 0.02; }
+      lastY = y; boost *= 0.94;
+      if (!drag) { angle += idle + boost + vel; vel *= 0.955; if (Math.abs(vel) < 0.01) vel = 0; }
+      paint();
+      if (reduceMotion && !drag && !vel) { running = false; return; }
       requestAnimationFrame(spin);
     };
-    requestAnimationFrame(spin);
+    var kick = function () { if (!running) { running = true; requestAnimationFrame(spin); } };
+    if ("IntersectionObserver" in window && hero) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible && !reduceMotion) kick(); }).observe(hero);
+    }
+    if (hero && !reduceMotion) hero.addEventListener("pointermove", function () { boost = Math.min(boost + 0.25, 3); });
+    try { if (localStorage.getItem("gearsDragged") && hint) hint.classList.add("hide"); } catch (e) {}
+    var ang = function (ev) { return Math.atan2(ev.clientY - drag.cy, ev.clientX - drag.cx) * 180 / Math.PI; };
+    gearSvg.addEventListener("pointerdown", function (ev) {
+      var best = null, bestD = Infinity;
+      gears.forEach(function (g) {
+        var r = g.parentNode.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var d = Math.hypot(ev.clientX - cx, ev.clientY - cy) / (r.width / 2);
+        if (d < bestD) { bestD = d; best = { cx: cx, cy: cy, ratio: parseFloat(g.getAttribute("data-ratio")) || 1 }; }
+      });
+      if (!best || bestD > 1.15) return;
+      drag = best; drag.prev = ang(ev); drag.id = ev.pointerId; vel = 0;
+      gearSvg.classList.add("dragging");
+      try { gearSvg.setPointerCapture(ev.pointerId); } catch (e) {}
+      if (hint) hint.classList.add("hide");
+      try { localStorage.setItem("gearsDragged", "1"); } catch (e) {}
+      kick();
+    });
+    gearSvg.addEventListener("pointermove", function (ev) {
+      if (!drag || ev.pointerId !== drag.id) return;
+      var a = ang(ev), d = a - drag.prev;
+      if (d > 180) d -= 360; if (d < -180) d += 360;
+      drag.prev = a; angle += d / drag.ratio; vel = vel * 0.5 + (d / drag.ratio) * 0.5;
+      if (reduceMotion) paint();
+    });
+    var end = function () { if (!drag) return; drag = null; gearSvg.classList.remove("dragging"); if (reduceMotion) vel = 0; kick(); };
+    gearSvg.addEventListener("pointerup", end);
+    gearSvg.addEventListener("pointercancel", end);
+    kick();
   }
 
   /* ---------- Reveal on scroll + count-up ---------- */
@@ -131,21 +166,6 @@
       if (live) live.textContent = shown + " project" + (shown === 1 ? "" : "s") + " shown";
     });
   });
-
-  /* ---------- Autoplay looping media only while visible ---------- */
-  var loops = $$("video[data-loop]");
-  if (loops.length && "IntersectionObserver" in window && !reduceMotion) {
-    var vo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        var v = en.target;
-        if (en.isIntersecting) {
-          if (v.preload === "none") { v.preload = "auto"; }
-          var p = v.play(); if (p && p.catch) p.catch(function () {});
-        } else { v.pause(); }
-      });
-    }, { threshold: 0.25 });
-    loops.forEach(function (v) { vo.observe(v); });
-  }
 
   /* ---------- Toast + copy email ---------- */
   var toast = $(".toast");
@@ -256,6 +276,182 @@
     btns.forEach(function (b) { b.addEventListener("click", function () { render(b.getAttribute("data-metric")); }); });
     render(btns[0].getAttribute("data-metric"));
   });
+
+  /* ---------- Thumbnails: stop SVG motion if reduced motion is on ---------- */
+  if (reduceMotion) $$("svg.art").forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
+
+  /* ---------- Small helpers shared with the Playground ---------- */
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+  var BOLT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bh" d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><circle class="bc" cx="12" cy="12" r="3.6"/><path class="bs" d="M9.6 12h4.8"/></svg>';
+
+  /* ---------- Blueprint mode ---------- */
+  var bpBtn = $(".bp-toggle"), DIM_SEL = ".card, .stat, .interest, .skill-group, .kpi, .teaser, .game-card";
+  function dims() {
+    $$(DIM_SEL).forEach(function (n) {
+      var r = n.getBoundingClientRect();
+      if (!r.width) return;
+      n.classList.add("bpd");
+      if (getComputedStyle(n).position === "static") n.classList.add("bpd-rel");
+      n.setAttribute("data-w", Math.round(r.width) + " \u00d7 " + Math.round(r.height));
+    });
+  }
+  function setBp(on, quiet) {
+    if (on) doc.setAttribute("data-blueprint", ""); else doc.removeAttribute("data-blueprint");
+    store("bp", on ? "1" : "0");
+    if (bpBtn) { bpBtn.setAttribute("aria-pressed", on ? "true" : "false"); bpBtn.setAttribute("aria-label", on ? "Turn off blueprint mode" : "Turn on blueprint mode"); }
+    if (on) requestAnimationFrame(dims);
+    if (!quiet) say(on ? "Blueprint mode on. Look closely, something only shows up here." : "Blueprint mode off");
+  }
+  if (bpBtn) {
+    setBp(doc.hasAttribute("data-blueprint"), true);
+    bpBtn.addEventListener("click", function () { setBp(!doc.hasAttribute("data-blueprint")); });
+    var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (doc.hasAttribute("data-blueprint")) dims(); }, 200); });
+  }
+
+  /* ---------- Hidden bolts hunt ---------- */
+  var HINTS = { b1: "Near the gears on the home page", b2: "On one of the project cards", b3: "At the very bottom of a page", b4: "Inside the go-kart case study",
+    b5: "Where lost pages end up", b6: "On the résumé page", b7: "Somewhere in the Playground", b8: "Only visible on a blueprint" };
+  var IDS = Object.keys(HINTS), TOTAL = IDS.length;
+  var found = []; try { found = JSON.parse(store("bolts") || "[]") || []; } catch (e) { found = []; }
+  var chip = null, dlg = null;
+  function makeChip() {
+    if (chip) return;
+    chip = el("button", "bolt-chip");
+    chip.type = "button";
+    chip.addEventListener("click", openBoltDlg);
+    document.body.appendChild(chip);
+  }
+  function updChip(pop) {
+    if (!found.length) return;
+    makeChip();
+    chip.innerHTML = BOLT + "<span>" + found.length + " / " + TOTAL + " bolts</span>";
+    chip.setAttribute("aria-label", "Hidden bolts found: " + found.length + " of " + TOTAL + ". Open the list");
+    if (pop) { chip.classList.remove("pop"); void chip.offsetWidth; chip.classList.add("pop"); }
+  }
+  function certificate() {
+    var c = document.createElement("canvas"); c.width = 1200; c.height = 800;
+    var x = c.getContext("2d"), blue = "#0a66c2";
+    x.fillStyle = "#f4f2ee"; x.fillRect(0, 0, 1200, 800);
+    x.strokeStyle = blue; x.lineWidth = 10; x.strokeRect(30, 30, 1140, 740); x.lineWidth = 2; x.strokeRect(48, 48, 1104, 704);
+    x.fillStyle = blue; x.textAlign = "center";
+    x.font = "600 22px monospace"; x.fillText("SANJEEVLAMICHHANE.COM.NP", 600, 150);
+    x.fillStyle = "#1d2226"; x.font = "700 78px 'Space Grotesk', Arial, sans-serif"; x.fillText("Certified Explorer", 600, 300);
+    x.font = "400 30px Inter, Arial, sans-serif"; x.fillStyle = "#38434f";
+    x.fillText("Found all " + TOTAL + " hidden bolts on Sanjeev Lamichhane's portfolio.", 600, 380);
+    x.fillText("Sharp eyes are an engineering skill.", 600, 430);
+    x.font = "500 22px monospace"; x.fillText(new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }), 600, 620);
+    x.strokeStyle = blue; x.lineWidth = 4;
+    x.beginPath(); for (var k = 0; k < 6; k++) { var a = Math.PI / 3 * k - Math.PI / 6; x.lineTo(600 + 46 * Math.cos(a), 520 + 46 * Math.sin(a)); } x.closePath(); x.stroke();
+    x.beginPath(); x.arc(600, 520, 20, 0, Math.PI * 2); x.stroke();
+    var a2 = document.createElement("a"); a2.download = "certified-explorer.png"; a2.href = c.toDataURL("image/png"); a2.click();
+  }
+  function openBoltDlg() {
+    if (!dlg) {
+      dlg = el("dialog", "dlg");
+      dlg.setAttribute("aria-labelledby", "bolt-dlg-h");
+      document.body.appendChild(dlg);
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    }
+    var all = found.length >= TOTAL, gold = doc.hasAttribute("data-gold");
+    var list = IDS.map(function (id) {
+      var ok = found.indexOf(id) > -1;
+      return '<li class="' + (ok ? "ok" : "") + '"><span>' + (ok ? "\u2713" : "") + "</span>" + HINTS[id] + (ok ? " (found)" : "") + "</li>";
+    }).join("");
+    dlg.innerHTML = '<div class="dlg-in"><div class="dlg-head"><h2 id="bolt-dlg-h">Hidden bolts: ' + found.length + " of " + TOTAL + '</h2><button class="icon-btn" type="button" data-x aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>' +
+      '<div class="bolt-meter"><span style="width:' + (found.length / TOTAL * 100) + '%"></span></div>' +
+      '<ul class="bolt-list">' + list + "</ul>" +
+      (all ? '<div class="reward"><h3>All bolts found. Nice work.</h3><p>You unlocked Golden gear mode, a certificate and a secret level in the Gear Train game.</p><div class="btns">' +
+        '<button class="btn btn-primary btn-sm" type="button" data-gold>' + (gold ? "Turn off golden gear" : "Turn on golden gear") + '</button>' +
+        '<button class="btn btn-ghost btn-sm" type="button" data-cert>Download certificate</button></div></div>'
+        : '<p class="muted" style="font-size:14px;margin:0">Collect all ' + TOTAL + " to unlock a reward.</p>") + "</div>";
+    $("[data-x]", dlg).addEventListener("click", function () { dlg.close(); });
+    var gb = $("[data-gold]", dlg), cb = $("[data-cert]", dlg);
+    if (gb) gb.addEventListener("click", function () {
+      var on = !doc.hasAttribute("data-gold");
+      if (on) doc.setAttribute("data-gold", ""); else doc.removeAttribute("data-gold");
+      store("gold", on ? "1" : "0"); gb.textContent = on ? "Turn off golden gear" : "Turn on golden gear";
+    });
+    if (cb) cb.addEventListener("click", certificate);
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+  }
+  function collect(b) {
+    var id = b.getAttribute("data-bolt");
+    if (found.indexOf(id) === -1) { found.push(id); store("bolts", JSON.stringify(found)); }
+    b.classList.add("got");
+    setTimeout(function () { b.classList.add("gone"); }, 800);
+    updChip(true);
+    if (found.length >= TOTAL) { store("gearSecret", "1"); say("All " + TOTAL + " bolts found. Open the counter for your reward."); }
+    else say("Bolt " + found.length + " of " + TOTAL + " found. " + (TOTAL - found.length) + " to go.");
+  }
+  function wireBolts(root) {
+    $$("[data-bolt]", root).forEach(function (b) {
+      if (found.indexOf(b.getAttribute("data-bolt")) > -1) { b.classList.add("gone"); return; }
+      b.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); collect(b); });
+    });
+  }
+  wireBolts(document);
+  updChip(false);
+
+  /* ---------- 60-second tour ---------- */
+  var tourEl = $("#tour-data"), tourBtn = $("[data-tour-start]");
+  if (tourEl && tourBtn) {
+    var steps = JSON.parse(tourEl.textContent), ti = 0, ring = null, card = null, raf = 0, opener = null;
+    var place = function () {
+      if (!ring) return;
+      var t = $(steps[ti].sel); if (!t) return;
+      var r = t.getBoundingClientRect(), hh = header ? header.offsetHeight : 0, ch = card.offsetHeight;
+      var top = Math.max(r.top - 10, hh + 6), bot = Math.min(r.bottom + 10, window.innerHeight - ch - 30);
+      ring.style.left = Math.max(r.left - 10, 6) + "px";
+      ring.style.width = Math.min(r.width + 20, window.innerWidth - 12) + "px";
+      ring.style.top = top + "px";
+      ring.style.height = Math.max(bot - top, 40) + "px";
+      raf = requestAnimationFrame(place);
+    };
+    var show = function (i) {
+      ti = Math.max(0, Math.min(steps.length - 1, i));
+      var st = steps[ti], t = $(st.sel);
+      if (t) {
+        $$(".reveal", t).concat(t.classList.contains("reveal") ? [t] : []).forEach(function (n) { n.classList.add("in"); });
+        var hh = header ? header.offsetHeight : 0;
+        window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - hh - 24, behavior: reduceMotion ? "auto" : "smooth" });
+      }
+      var last = ti === steps.length - 1;
+      card.innerHTML = '<div class="tour-top"><span class="tour-step">Step ' + (ti + 1) + " of " + steps.length + '</span><button class="icon-btn tour-x" type="button" data-x aria-label="End tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>' +
+        '<div aria-live="polite"><h3>' + st.t + "</h3><p>" + st.d + "</p></div>" +
+        '<div class="tour-bar"><span style="width:' + ((ti + 1) / steps.length * 100) + '%"></span></div>' +
+        '<div class="tour-actions"><button class="btn btn-ghost btn-sm" type="button" data-prev' + (ti ? "" : " disabled") + ">Back</button>" +
+        (last ? '<div class="grp"><a class="btn btn-ghost btn-sm" href="playground.html">Playground</a><a class="btn btn-primary btn-sm" href="cv.html">Open résumé</a></div>'
+              : '<button class="btn btn-primary btn-sm" type="button" data-next>Next</button>') + "</div>";
+      $("[data-x]", card).addEventListener("click", stop);
+      $("[data-prev]", card).addEventListener("click", function () { show(ti - 1); });
+      var nx = $("[data-next]", card); if (nx) nx.addEventListener("click", function () { show(ti + 1); });
+      (nx || $(".btn-primary", card)).focus({ preventScroll: true });
+    };
+    var key = function (e) {
+      if (e.key === "Escape") stop();
+      else if (e.key === "ArrowRight" && ti < steps.length - 1) show(ti + 1);
+      else if (e.key === "ArrowLeft" && ti > 0) show(ti - 1);
+    };
+    var stop = function () {
+      cancelAnimationFrame(raf);
+      if (ring) ring.remove(); if (card) card.remove(); ring = card = null;
+      document.removeEventListener("keydown", key);
+      if (opener) opener.focus({ preventScroll: true });
+    };
+    tourBtn.addEventListener("click", function () {
+      if (ring) return;
+      opener = tourBtn;
+      ring = el("div", "tour-ring"); ring.setAttribute("aria-hidden", "true");
+      card = el("div", "tour-card"); card.setAttribute("role", "dialog"); card.setAttribute("aria-label", "Site tour");
+      document.body.appendChild(ring); document.body.appendChild(card);
+      document.addEventListener("keydown", key);
+      show(0); place();
+    });
+  }
+
+  /* expose a few helpers to the Playground script */
+  window.SL = { say: function (m) { say(m); }, store: store, el: el, wireBolts: wireBolts, reduceMotion: reduceMotion };
 
   /* ---------- Footer year ---------- */
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });

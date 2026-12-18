@@ -48,10 +48,26 @@ P = {
  'user': '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
  'printer': '<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
  'zoom': '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/>',
+ 'ruler': '<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+ 'gamepad': '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="18" cy="14" r=".9"/>',
+ 'route': '<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/>',
+ 'hex': '<path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><circle cx="12" cy="12" r="3.6"/>',
+ 'puzzle': '<path d="M9 3h4v2.5a1.5 1.5 0 0 0 3 0V3h4v6h-2.5a1.5 1.5 0 0 0 0 3H20v8h-6v-2.5a1.5 1.5 0 0 0-3 0V20H4v-7h2.5a1.5 1.5 0 0 0 0-3H4V3z"/>',
+ 'flag': '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ 'timer': '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
+ 'star': '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ 'pause': '<path d="M8 5v14M16 5v14"/>',
+ 'refresh': '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
 }
 def ic(name, cls=''):
     c = f' class="{cls}"' if cls else ''
     return f'<svg{c} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P[name]}</svg>'
+
+BOLT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bh" d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><circle class="bc" cx="12" cy="12" r="3.6"/><path class="bs" d="M9.6 12h4.8"/></svg>'
+
+def bolt(bid, cls=''):
+    c = f' {cls}' if cls else ''
+    return f'<button class="bolt{c}" type="button" data-bolt="{bid}" aria-label="Hidden bolt, collect it">{BOLT_SVG}</button>'
 
 # ---------------------------------------------------------------- images
 def srcset(name, pre):
@@ -156,17 +172,19 @@ def head(title, desc, path, pre='', og_image='assets/img/og-card.jpg', extra='',
 <link rel="preload" href="{pre}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}assets/css/site.css?v={VERSION}">
-<script>(function(){{try{{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}}})();</script>
+<script>(function(){{try{{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var d=document.documentElement;d.setAttribute("data-theme",t);if(localStorage.getItem("bp")==="1")d.setAttribute("data-blueprint","");if(localStorage.getItem("gold")==="1")d.setAttribute("data-gold","")}}catch(e){{}}}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5HFN8SMMJV"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-5HFN8SMMJV");</script>
 {ld}{extra}
 </head>
 '''
 
-def header(pre='', home=False):
+def header(pre='', home=False, page=''):
     base = '' if home else f'{pre}index.html'
-    links = ''.join(f'<li><a href="{base}#{i}">{t}</a></li>' for i, t in NAV)
-    mlinks = ''.join(f'<a href="{base}#{i}">{t}</a>' for i, t in NAV) + f'<a href="{pre}cv.html">Résumé / CV</a>'
+    cur = ' aria-current="page" class="active"' if page == 'playground' else ''
+    play = f'<a href="{pre}playground.html"{cur}>{ic("gamepad")}Playground</a>'
+    links = ''.join(f'<li><a href="{base}#{i}">{t}</a></li>' for i, t in NAV) + f'<li class="nav-play">{play}</li>'
+    mlinks = ''.join(f'<a href="{base}#{i}">{t}</a>' for i, t in NAV) + play + f'<a href="{pre}cv.html">Résumé / CV</a>'
     return f'''<body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span></span></div>
@@ -176,6 +194,7 @@ def header(pre='', home=False):
     <nav aria-label="Primary"><ul class="nav-links">{links}</ul></nav>
     <div class="nav-actions">
       <a class="btn btn-primary btn-sm nav-cv" href="{pre}cv.html">{ic('file')}Résumé</a>
+      <button class="icon-btn bp-toggle" type="button" aria-pressed="false" aria-label="Blueprint mode" title="Blueprint mode">{ic('ruler')}</button>
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">{ic('moon','i-moon')}{ic('sun','i-sun')}</button>
       <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">{ic('menu')}</button>
     </div>
@@ -200,6 +219,7 @@ def footer(pre='', sheet='1 OF 1', title='PORTFOLIO'):
         <li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="{pre}cv.html">Résumé / CV</a></li>
         <li><a href="{base}#contact">Contact form</a></li>
+        <li><a href="{pre}playground.html">Playground</a></li>
       </ul></div>
     </div>
     <div class="titleblock" aria-hidden="true">
@@ -209,7 +229,7 @@ def footer(pre='', sheet='1 OF 1', title='PORTFOLIO'):
       <div><small>Scale</small>1 : 1</div>
       <div><small>Sheet</small>{sheet}</div>
     </div>
-    <p class="muted" style="font-size:13.5px;margin:18px 0 0">© <span data-year>2026</span> Sanjeev Lamichhane · Last updated {UPDATED}</p>
+    <p class="muted foot-line">© <span data-year>2026</span> Sanjeev Lamichhane · Last updated {UPDATED}{bolt('b3', 'bolt-inline')}</p>
   </div>
 </footer>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">{ic('arrow-up')}</button>
@@ -262,7 +282,8 @@ def project_card(p):
     feat = ' feature' if p.get('feature') else ''
     if 'card_video' in p:
         v, poster = p['card_video']
-        media = f'<div class="card-media{p.get("media_cls","")}">{loop_video(v, poster, p["card_alt"])}<span class="card-badge">{ic("play")}Animation</span></div>'
+        hid = bolt('b2', 'bolt-card') if p['slug'] == 'fin-gate' else ''
+        media = f'<div class="card-media{p.get("media_cls","")}">{loop_video(v, poster, p["card_alt"])}<span class="card-badge">{ic("play")}Animation</span>{hid}</div>'
     else:
         media = f'<div class="card-media">{img(p["card_img"], p["card_alt"], sizes="(min-width:1080px) 540px, (min-width:760px) 50vw, 100vw")}</div>'
     tags = ''.join(f'<span class="tag">{e(t)}</span>' for t in p['tags'])
@@ -298,6 +319,89 @@ PERSON = {
 }
 
 # ---------------------------------------------------------------- HOME
+# ---------------------------------------------------------------- playground teaser art + games list
+def art(kind):
+    """Small animated SVG thumbnails for game cards (CSS/SMIL, no JS)."""
+    if kind == 'gears':
+        g1 = gear_path(14, 30, 7, 0); g2 = gear_path(9, 19.3, 7, 0)
+        return (f'<svg class="art" viewBox="0 0 160 100" aria-hidden="true"><g transform="translate(62,52)"><g class="sp sp-a"><path d="{g1}"/><circle r="8"/></g></g>'
+                f'<g transform="translate(113.5,52)"><g class="sp sp-b"><g transform="rotate(20)"><path d="{g2}"/><circle r="5"/></g></g></g>'
+                '<path class="ln" d="M8 52H152" stroke-dasharray="6 3 1 3"/></svg>')
+    if kind == 'kart':
+        trk = 'M30 20H130a30 30 0 0 1 0 60H30a30 30 0 0 1 0-60z'
+        return (f'<svg class="art" viewBox="0 0 160 100" aria-hidden="true"><path class="trk" d="{trk}"/>'
+                f'<path class="ln" d="{trk}" stroke-dasharray="4 6"/><path class="fin" d="M80 12v16"/>'
+                '<g><rect class="kart" x="-7" y="-4.5" width="14" height="9" rx="2.5"/><circle class="hd" cx="1" cy="0" r="2.6"/>'
+                f'<animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto" path="{trk}"/></g></svg>')
+    if kind == 'press':
+        return ('<svg class="art" viewBox="0 0 160 100" aria-hidden="true"><path class="ln" d="M40 12V90M120 12V90M30 90H130"/>'
+                '<g class="platen"><rect x="44" y="22" width="72" height="12" rx="2"/><path d="M80 8v14"/></g>'
+                '<rect class="panel" x="50" y="70" width="60" height="8" rx="1.5"/><rect x="44" y="78" width="72" height="12" rx="2"/>'
+                '<g transform="translate(142,40)"><circle r="12"/><path class="needle" d="M0 0L0 -9"/></g></svg>')
+    if kind == 'bridge':
+        return ('<svg class="art" viewBox="0 0 160 100" aria-hidden="true"><path class="ln" d="M6 70H40M120 70H154"/>'
+                '<path class="beam" d="M40 70L60 50L80 70L100 50L120 70M40 70H120M60 50H100"/><circle cx="40" cy="70" r="3"/><circle cx="120" cy="70" r="3"/>'
+                '<g class="truck"><rect x="14" y="59" width="18" height="9" rx="2"/></g></svg>')
+    if kind == 'pipes':
+        return ('<svg class="art" viewBox="0 0 160 100" aria-hidden="true"><rect class="ln" x="20" y="15" width="120" height="70" rx="4"/>'
+                '<path class="pipe" d="M20 50H60V30H100V70H140"/><path class="flow" d="M20 50H60V30H100V70H140"/></svg>')
+    if kind == 'balance':
+        return ('<svg class="art" viewBox="0 0 160 100" aria-hidden="true"><path class="ln" d="M80 30V90M60 90H100"/>'
+                '<g class="rock"><path d="M30 30H130"/><circle cx="80" cy="30" r="4"/><rect x="34" y="34" width="12" height="14" rx="2"/><rect x="112" y="34" width="12" height="14" rx="2"/></g></svg>')
+    if kind == 'slide':
+        cells = ''.join(f'<rect x="{31+c*34}" y="{8+r*29}" width="30" height="25" rx="3" class="{"tile" if (r, c) != (2, 2) else "gap"}"/>' for r in range(3) for c in range(3))
+        return f'<svg class="art" viewBox="0 0 160 100" aria-hidden="true">{cells}</svg>'
+    if kind == 'quiz':
+        return ('<svg class="art" viewBox="0 0 160 100" aria-hidden="true"><rect class="ln" x="30" y="16" width="100" height="68" rx="8"/>'
+                '<text x="80" y="64" text-anchor="middle" class="q">?</text></svg>')
+    return ''
+
+GAMES = [
+ dict(id='gear-train', title='Gear Train', kind='Puzzle', art='gears', time='3 min', proj=('go-kart', 'FireBall 2.0 drivetrain'),
+      pitch='Place gears to link the motor to the output at the target speed and direction.'),
+ dict(id='kart', title='Kart Time Trial', kind='Arcade', art='kart', time='2 min', proj=('go-kart', 'FireBall 2.0 Go-Kart'),
+      pitch='Drive the FireBall 2.0 around the track and beat your best lap.'),
+ dict(id='hot-press', title='Hot Press', kind='Timing', art='press', time='1 min', proj=('bamboo-panel-machine', 'Bamboo Panel Machine'),
+      pitch='Build pressure and heat, then release in the green zone to press a strong panel.'),
+ dict(id='bridge', title='Bridge Builder', kind='Construction', art='bridge', time='5 min', proj=('go-kart', 'Chassis FEA'),
+      pitch='Place beams within budget, then send a truck across. Members change colour with stress.'),
+ dict(id='pipes', title='Hydraulic Pipes', kind='Puzzle', art='pipes', time='2 min', proj=('bamboo-panel-machine', 'Bottle-jack press'),
+      pitch='Rotate pipe sections to route oil from the pump to the press cylinder.'),
+ dict(id='balance', title='Fin Gate Balance', kind='Physics', art='balance', time='2 min', proj=('fin-gate', 'Automatic Fin Gate'),
+      pitch='Hang counterweights so the fin balances and the motor only fights friction.'),
+ dict(id='slide', title='Workshop Slide Puzzle', kind='Classic', art='slide', time='3 min', proj=('injection-molding-machine', 'Injection Molding Machine'),
+      pitch='Slide the tiles to rebuild a photo from the workshop.'),
+ dict(id='quiz', title="Engineer's Quiz", kind='Quiz', art='quiz', time='2 min', proj=('lig-supercapacitor', 'LIG Supercapacitors'),
+      pitch='Ten quick questions on my projects and mechanical engineering basics.'),
+]
+
+TOUR = [
+ {"sel": ".hero-grid", "t": "Who I am", "d": "Mechanical engineer. M.S. student and Graduate Research Assistant at the University of Dayton, seeking PhD positions and engineering roles."},
+ {"sel": ".stats", "t": "Results in numbers", "d": "Two national go-kart wins, an 85 km/h kart, bamboo panels at 45.97 MPa and graphene supercapacitors at 129 µF/cm²."},
+ {"sel": ".projects", "t": "Projects", "d": "Five projects, each with the problem, my role, the method and the measured results. Open any card for the full story."},
+ {"sel": "#experience .container", "t": "Experience", "d": "Research assistant at Dayton, a year building machines at Fablab Nepal, and energy audits at Multiscope Solution."},
+ {"sel": "#skills .skills", "t": "Skills", "d": "SolidWorks and ANSYS for design and analysis, CNC and laser for fabrication, UTM and LCR for testing."},
+ {"sel": "#contact .contact-grid", "t": "Get in touch", "d": "Email is the fastest way to reach me. The résumé is one click away, and the Playground is there if you want a break.", "end": True},
+]
+
+def play_teaser():
+    picks = [g for g in GAMES if g['id'] in ('gear-train', 'kart', 'hot-press')]
+    cards = ''.join(
+        f'<a class="teaser reveal" href="playground.html#{g["id"]}"><span class="teaser-art">{art(g["art"])}</span>'
+        f'<span class="teaser-txt"><small>{g["kind"]} · {g["time"]}</small><b>{e(g["title"])}</b><span>{e(g["pitch"])}</span></span>'
+        f'<span class="teaser-go">Play {ic("arrow")}</span></a>' for g in picks)
+    return (f'''
+<!-- ============ PLAYGROUND TEASER ============ -->
+<section class="section play-band" id="play" aria-labelledby="play-title">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">{ic('gamepad')}Playground</span><h2 id="play-title">Play with the engineering</h2>
+      <p>Eight small games built on my real projects. Each one links back to the work it comes from.</p></div>
+    <div class="teasers">{cards}</div>
+    <a class="btn btn-light reveal" href="playground.html">See all 8 games {ic('arrow')}</a>
+  </div>
+</section>
+''')
+
 def home():
     pre = ''
     ld = {"@context": "https://schema.org", "@graph": [
@@ -327,14 +431,17 @@ def home():
         <h1 id="hero-title">Sanjeev <span class="name-accent">Lamichhane</span></h1>
         <p class="hero-role">Mechanical Engineer <span>· M.S. student &amp; Graduate Research Assistant, University of Dayton</span></p>
         <p class="lead">I design machines, check them in ANSYS and build them. Past work includes a hot press for bamboo panels, a go-kart that won two national races, and graphene supercapacitors made with a CO₂ laser.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#projects">View my work {ic('arrow')}</a>
-          <a class="btn btn-ghost" href="cv.html">{ic('file')}Résumé</a>
-          <a class="btn btn-ghost" href="#contact">{ic('mail')}Contact</a>
+        <p class="paths-label">Pick a route</p>
+        <div class="paths" role="group" aria-label="Pick a route through the site">
+          <a class="path path-cv" href="cv.html">{ic('file')}<span><b>Just the CV</b><small>One page, PDF download</small></span></a>
+          <button class="path" type="button" data-tour-start>{ic('route')}<span><b>60-second tour</b><small>The highlights, step by step</small></span></button>
+          <a class="path" href="playground.html">{ic('gamepad')}<span><b>Explore &amp; play</b><small>8 engineering mini-games</small></span></a>
         </div>
       </div>
       <div class="hero-visual">
         {gears_svg()}
+        <span class="gear-hint" aria-hidden="true">{ic('refresh')}Drag the gears</span>
+        {bolt('b1', 'bolt-hero')}
         <div class="hero-photo">{img('profile', 'Portrait of Sanjeev Lamichhane', sizes='(min-width:960px) 300px, 60vw', eager=True)}</div>
         <div class="hero-tag t1"><span class="ico">{ic('cap')}</span><span><b>University of Dayton</b><small>M.S. Mechanical Eng. · 2026 –</small></span></div>
         <div class="hero-tag t2"><span class="ico">{ic('trophy')}</span><span><b>2× race winner</b><small>Mechtrix Go-Kart</small></span></div>
@@ -419,6 +526,7 @@ def home():
   </div>
 </section>
 
+{play_teaser()}
 <!-- ============ EXPERIENCE ============ -->
 <section class="section" id="experience" aria-labelledby="exp-title">
   <div class="container">
@@ -462,7 +570,7 @@ def home():
 <!-- ============ SKILLS ============ -->
 <section class="section section-alt" id="skills" aria-labelledby="skills-title">
   <div class="container">
-    <div class="section-head reveal"><span class="eyebrow">05</span><h2 id="skills-title">Skills</h2></div>
+    <div class="section-head reveal"><span class="eyebrow">05</span><h2 id="skills-title">Skills</h2>{bolt('b8', 'bolt-bp')}</div>
     <div class="skills">
       <div class="skill-group reveal"><h3>{ic('cube')}Design &amp; CAD</h3><ul class="chips"><li class="chip">SolidWorks</li><li class="chip">AutoCAD</li><li class="chip">Vectric Aspire</li><li class="chip">CorelDRAW</li><li class="chip">Shop drawings</li><li class="chip">3D-printing slicers</li></ul></div>
       <div class="skill-group reveal"><h3>{ic('layers')}Simulation &amp; analysis</h3><ul class="chips"><li class="chip">ANSYS structural</li><li class="chip">ANSYS thermal</li><li class="chip">Impact analysis</li><li class="chip">Python</li><li class="chip">Excel</li><li class="chip">LEAP energy modelling</li></ul></div>
@@ -507,6 +615,7 @@ def home():
     </div>
   </div>
 </section>
+<script type="application/json" id="tour-data">{json.dumps(TOUR, ensure_ascii=False)}</script>
 </main>
 '''
     out += footer(pre)
@@ -660,7 +769,7 @@ def cases():
        ('design', 'Design & specifications', '<p>We chose low-cost materials and sized the tubes from the FEA results.</p>' + specs2
           + figure('gokart-007-005', 'Chassis model prepared for analysis.', pre, 'Fig. 1')),
        ('analysis', 'Finite element analysis', '<p>We simulated four load cases on the chassis: static loading, frontal impact, rear impact and side impact. Impact forces came from the impulse–momentum equation (5 g for front/rear at 60 km/h, 2.5 g for side at 30 km/h over 0.2 s). Every case kept the factor of safety above 1, so the design was cleared for fabrication.</p>' + spec
-          + figure('gokart-009-008', 'Equivalent stress plot from the ANSYS impact analysis.', pre, 'Fig. 2')),
+          + figure('gokart-009-008', 'Equivalent stress plot from the ANSYS impact analysis.', pre, 'Fig. 2').replace('<div class="fig-media">', '<div class="fig-media">' + bolt('b4', 'bolt-fig'), 1)),
        ('build', 'Fabrication & racing', '<p>The chassis was fabricated in-house. During the league the kart started with a 100 cc Splendor engine for baseline performance, then switched to a 150 cc TVS Apache engine on the second day, which meant changing the engine mounts during the event. Adjustable steering geometry and chain-tension adjustment let us tune handling and reliability between runs.</p>'
           + gallery([('gokart-004-002', 'FireBall 2.0 assembled'), ('gokart-004-003', 'Chassis during fabrication'), ('gokart-007-005', 'Chassis CAD'), ('gokart-009-008', 'ANSYS stress result')], pre)),
        ('results', 'Results', bullets(['<b>1st place</b> at the Mechtrix 2080 national-level Go-Kart race with FireBall 2.0, reaching <b>85 km/h</b>.',
@@ -783,7 +892,7 @@ def cv():
                jsonld={"@context": "https://schema.org", **PERSON})
     out += header(pre)
     out += f'''<main id="main" class="cv">
-  <span class="eyebrow">Résumé</span>
+  <span class="eyebrow">Résumé {bolt('b6', 'bolt-inline')}</span>
   <h1 style="margin-top:12px">Sanjeev Lamichhane</h1>
   <p class="hero-role" style="margin:8px 0 10px">Mechanical Engineer <span>· M.S. student &amp; Graduate Research Assistant, University of Dayton</span></p>
   <div class="cv-contact"><span>Dayton, Ohio, USA</span><a class="link" href="mailto:{EMAIL}">{EMAIL}</a><a class="link" href="{SITE}">sanjeevlamichhane.com.np</a><a class="link" href="{LINKEDIN}">LinkedIn</a></div>
@@ -842,7 +951,7 @@ def misc():
     out = head('Page not found | Sanjeev Lamichhane', 'This page does not exist.', '404.html', '/')
     out = out.replace('<link rel="canonical" href="https://sanjeevlamichhane.com.np/404.html">', '<meta name="robots" content="noindex">')
     out += header('/')
-    out += f'''<main id="main" class="nf"><div><span class="eyebrow">Error 404</span><h1>Page not found</h1>
+    out += f'''<main id="main" class="nf"><div><span class="eyebrow">Error 404 {bolt('b5', 'bolt-inline')}</span><h1>Page not found</h1>
 <p class="lead muted" style="max-width:520px;margin:16px auto 28px">This page does not exist or has moved.</p>
 <a class="btn btn-primary" href="/">{ic('arrow-left')}Back to home</a></div></main>'''
     out += footer('/')
