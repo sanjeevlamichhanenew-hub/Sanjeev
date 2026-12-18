@@ -159,6 +159,7 @@ PG.register("hot-press", function (api) {
   api.controls([{ label: "Restart", onClick: function () { results = []; newRound(0); } }]);
   return {
     start: function () { colors(); newRound(0); api.loop(function (dt) { update(dt); draw(); hud(); }); },
+    theme: colors,
     debug: { state: function () { return s; }, hold: function (v) { setHold(v); } }
   };
 });

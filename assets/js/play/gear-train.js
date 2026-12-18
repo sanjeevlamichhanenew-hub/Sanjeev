@@ -280,6 +280,7 @@ PG.register("gear-train", function (api) {
       colors(); load(li, true);
       api.loop(function (dt) { draw(dt); });
     },
+    theme: colors,
     debug: { levels: LV, load: load, place: place, state: function () { return { st: st, res: res, won: won, li: li }; } }
   };
 });

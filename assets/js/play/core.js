@@ -151,6 +151,9 @@
     paintBest();
     if (opener) opener.focus({ preventScroll: true });
   }
+  /* games redraw with new colours when the theme, blueprint or gold mode changes */
+  if ("MutationObserver" in window) new MutationObserver(function () { if (cur && cur.game.theme) cur.game.theme(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-blueprint", "data-gold"] });
   stage.addEventListener("close", function () { if (cur) close(); });
   stage.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
   $("[data-close]", stage).addEventListener("click", close);
