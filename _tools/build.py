@@ -947,6 +947,73 @@ def cv():
     open(R + '/cv.html', 'w').write(out)
 
 # ---------------------------------------------------------------- 404, redirect, robots, sitemap, llms
+# ---------------------------------------------------------------- playground page
+def playground():
+    pre = ''
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": SITE + "/playground.html#page", "url": SITE + "/playground.html",
+         "name": "Playground: engineering mini-games by Sanjeev Lamichhane", "isPartOf": {"@id": SITE + "/#site"}, "author": {"@id": SITE + "/#person"}},
+        {"@type": "ItemList", "name": "Engineering mini-games", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "item": {"@type": "VideoGame", "name": g['title'], "description": g['pitch'], "genre": g['kind'],
+             "gamePlatform": "Web browser", "url": f"{SITE}/playground.html#{g['id']}", "author": {"@id": SITE + "/#person"}}} for i, g in enumerate(GAMES)]},
+        PERSON]}
+    out = head('Playground: engineering mini-games | Sanjeev Lamichhane',
+               'Eight browser games built on real engineering projects by Sanjeev Lamichhane: a gear train puzzle, a go-kart time trial, a hot press, a bridge builder and more.',
+               'playground.html', pre, og_image='assets/img/og-playground.jpg', jsonld=ld)
+    out += header(pre, page='playground')
+    cards = ''
+    P_ = {p['slug']: p for p in PROJECTS}
+    for g in GAMES:
+        slug, label = g['proj']
+        cards += f'''
+      <article class="game-card reveal" id="{g['id']}">
+        <button class="game-open" type="button" data-game="{g['id']}" aria-label="Play {e(g['title'])}"><span class="teaser-art">{art(g['art'])}</span></button>
+        <div class="game-body">
+          <div class="game-meta"><span>{g['kind']}</span><span>{g['time']}</span><span class="game-best" data-best="{g['id']}"></span></div>
+          <h2 class="game-title">{e(g['title'])}</h2>
+          <p>{e(g['pitch'])}</p>
+          <div class="game-foot"><button class="btn btn-primary btn-sm" type="button" data-game="{g['id']}">{ic('play')}Play</button>
+            <a class="game-proj" href="projects/{slug}.html">Based on: {e(label)}</a></div>
+        </div>
+      </article>'''
+    out += f'''<main id="main">
+<section class="pg-hero">
+  <div class="container">
+    <span class="eyebrow">{ic('gamepad')}Playground</span>
+    <h1>Engineering <span class="name-accent">mini-games</span></h1>
+    <p class="lead">Eight small games built on my real projects: gears, a go-kart, a bamboo hot press, bridges, hydraulics and more. Each game loads only when you open it, and your best scores stay in this browser.</p>
+    <div class="pg-chips"><span>{ic('star')}Best scores saved</span><span>{ic('gamepad')}Keyboard and touch</span><span>{ic('hex')}Hidden bolts: find all 8 {bolt('b7', 'bolt-inline')}</span></div>
+  </div>
+</section>
+<section class="section pg-list" aria-label="Games">
+  <div class="container">
+    <div class="games">{cards}
+    </div>
+    <p class="muted pg-note">Want the serious version? <a class="link" href="cv.html">Read the résumé</a> or <a class="link" href="index.html#projects">browse the projects</a>.</p>
+  </div>
+</section>
+</main>
+<dialog class="stage" id="stage" aria-labelledby="stage-title">
+  <div class="stage-in">
+    <div class="stage-head">
+      <div><span class="stage-kind" id="stage-kind"></span><h2 id="stage-title">Game</h2></div>
+      <div class="stage-hud" id="stage-hud" aria-live="polite"></div>
+      <button class="icon-btn stage-x" type="button" data-close aria-label="Close game">{ic('x')}</button>
+    </div>
+    <div class="stage-view" id="stage-view"></div>
+    <div class="stage-bar">
+      <div class="stage-ctrl" id="stage-ctrl"></div>
+      <details class="stage-help" id="stage-help"><summary>How to play</summary><div id="stage-info"></div></details>
+      <a class="stage-proj" id="stage-proj" href="index.html">See the real project {ic('arrow')}</a>
+    </div>
+  </div>
+</dialog>
+<script type="application/json" id="games-data">{json.dumps([dict(id=g['id'], title=g['title'], kind=g['kind'], proj=f"projects/{g['proj'][0]}.html", label=g['proj'][1]) for g in GAMES], ensure_ascii=False)}</script>
+'''
+    out += footer(pre, sheet='2 OF 2', title='PLAYGROUND')
+    out = out.replace('</body>', f'<script src="assets/js/play/core.js?v={VERSION}" defer></script>\n</body>')
+    open(R + '/playground.html', 'w').write(out)
+
 def misc():
     out = head('Page not found | Sanjeev Lamichhane', 'This page does not exist.', '404.html', '/')
     out = out.replace('<link rel="canonical" href="https://sanjeevlamichhane.com.np/404.html">', '<meta name="robots" content="noindex">')
@@ -968,7 +1035,7 @@ def misc():
     open(R + '/Injection/Injection.html', 'w').write(redir)
 
     open(R + '/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
-    urls = [('', '1.0'), ('cv.html', '0.8')] + [(f'projects/{p["slug"]}.html', '0.8') for p in PROJECTS]
+    urls = [('', '1.0'), ('cv.html', '0.8'), ('playground.html', '0.6')] + [(f'projects/{p["slug"]}.html', '0.8') for p in PROJECTS]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>2026-12-17</lastmod><priority>{pr}</priority></url>\n' for u, pr in urls)
     sm += '</urlset>\n'
@@ -997,6 +1064,7 @@ Contact: {EMAIL} · LinkedIn: {LINKEDIN}
 ## Pages
 - [Home]({SITE}/)
 - [Résumé]({SITE}/cv.html) (PDF: {SITE}/files/Sanjeev_Lamichhane_CV.pdf)
+- [Playground]({SITE}/playground.html): eight browser mini-games based on the projects above (gear train puzzle, go-kart time trial, bamboo hot press, bridge builder, hydraulic pipes, fin gate balance, slide puzzle, engineering quiz).
 '''
     open(R + '/llms.txt', 'w').write(llms)
 
@@ -1004,5 +1072,5 @@ Contact: {EMAIL} · LinkedIn: {LINKEDIN}
     open(R + '/favicon.svg', 'w').write(fav)
 
 if __name__ == '__main__':
-    home(); cases(); cv(); misc()
+    home(); cases(); cv(); playground(); misc()
     print('built')

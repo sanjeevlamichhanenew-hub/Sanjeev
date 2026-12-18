@@ -21,3 +21,4 @@ Contact: sanjeevlamichhanenew@gmail.com · LinkedIn: https://www.linkedin.com/in
 ## Pages
 - [Home](https://sanjeevlamichhane.com.np/)
 - [Résumé](https://sanjeevlamichhane.com.np/cv.html) (PDF: https://sanjeevlamichhane.com.np/files/Sanjeev_Lamichhane_CV.pdf)
+- [Playground](https://sanjeevlamichhane.com.np/playground.html): eight browser mini-games based on the projects above (gear train puzzle, go-kart time trial, bamboo hot press, bridge builder, hydraulic pipes, fin gate balance, slide puzzle, engineering quiz).
