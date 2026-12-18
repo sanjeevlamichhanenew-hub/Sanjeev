@@ -184,6 +184,15 @@
       if (i === 0) setTimeout(function () { n.focus({ preventScroll: true }); }, 30);
     });
     if (!(buttons || []).length) bb.remove();
+    /* start and retry cards: a tap anywhere on the card does what the main button does, so nobody has to aim */
+    var b0 = (buttons || [])[0];
+    if (b0 && b0.primary && !/\b(end|wide)\b/.test(cls || "") && html.indexOf("<form") < 0) {
+      o.classList.add("tap");
+      o.addEventListener("click", function (e) {
+        if (e.target.closest("button, a, input, textarea, select, label, summary, details")) return;
+        var f = bb.firstElementChild; if (f && o.isConnected) f.click();
+      });
+    }
     view.appendChild(o);
     return o;
   }
@@ -469,9 +478,10 @@
     curId = id; opener = btn || null;
     $("#stage-title").textContent = g.title;
     $("#stage-kind").textContent = g.kind;
-    var pj = $("#stage-proj"); pj.href = g.proj; pj.firstChild.nodeValue = "See the real project: " + g.label + " ";
-    $("#stage-help").open = !SL.store("seen:" + id);
-    SL.store("seen:" + id, "1");
+    var pj = $("#stage-proj"); pj.hidden = !g.proj;
+    if (g.proj) { pj.href = g.proj; pj.firstChild.nodeValue = "See the real project: " + g.label + " "; }
+    /* people skip rules screens, so help stays folded away; each game teaches with short hints while you play */
+    $("#stage-help").open = false;
     if (stage.showModal) { if (!stage.open) stage.showModal(); } else stage.setAttribute("open", "");
     document.documentElement.classList.add("stage-open");
     if (history.replaceState) history.replaceState(null, "", "#" + id);

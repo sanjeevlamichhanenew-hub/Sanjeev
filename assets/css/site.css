@@ -1117,3 +1117,23 @@ html[data-theme="dark"] .lv-tier-stars { color: #ffc94d; }
 .qz-unit { font: 600 15px var(--font-mono); color: var(--muted); }
 .qz-type.right { border-color: #17804b; background: color-mix(in srgb, #17804b 12%, var(--surface)); }
 .qz-type.wrong { border-color: #c23b3b; background: color-mix(in srgb, #c23b3b 10%, var(--surface)); }
+/* tap-anywhere start cards and the fun games section */
+.stage-msg.tap .stage-msg-in { cursor: pointer; }
+.stage-msg.tap .stage-msg-in input, .stage-msg.tap .stage-msg-in textarea { cursor: auto; }
+.pg-sub { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 1.3rem; letter-spacing: -0.02em; margin: 0 0 16px; }
+.pg-sub small { font-family: var(--font-mono); font-size: 11.5px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.games + .pg-sub { margin-top: 44px; }
+@media (min-width: 680px) { .games-fun { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .games-fun { grid-template-columns: repeat(2, 1fr); } .games-fun .teaser-art { aspect-ratio: 16 / 7; } .games-fun .teaser-art svg { object-fit: cover; } }
+.game-card.fun { border-color: color-mix(in srgb, #ff7a2f 35%, var(--line)); }
+.game-card.fun .game-open, .game-card.fun .teaser-art { background: #5ec8ff; }
+.game-card.fun .btn-primary { background: linear-gradient(135deg, #ff6b4a, #ff9a2e); border-color: transparent; color: #fff; }
+.fun-tag { color: #d9541e; font-weight: 600; }
+[data-theme="dark"] .fun-tag { color: #ff9a6b; }
+.art.fun { color: inherit; }
+.art .cr-hook { animation: cr-drop 2.4s cubic-bezier(.5, 0, .8, .4) infinite; }
+@keyframes cr-drop { 0%, 35% { transform: translateX(-14px); } 55% { transform: translateX(14px); } 70% { transform: translateX(0); } 85%, 100% { transform: translate(0, 0); } }
+.art .dr-fly { animation: dr-fly 2.2s ease-in-out infinite; }
+@keyframes dr-fly { 0%, 100% { transform: translateY(-14px); } 50% { transform: translateY(16px); } }
+.art .dr-pipes { animation: dr-scroll 2.2s linear infinite; }
+@keyframes dr-scroll { from { transform: translateX(0); } to { transform: translateX(-44px); } }

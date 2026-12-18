@@ -5,7 +5,7 @@ import json, math, os, html, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sanjeevlamichhane.com.np'
 M = json.load(open(os.path.join(R, '_tools', 'image-manifest.json')))
-VERSION = '20261218g'
+VERSION = '20261218h'
 EMAIL = 'sanjeevlamichhanenew@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275'
 UPDATED = 'December 2026'
@@ -356,9 +356,31 @@ def art(kind):
     if kind == 'quiz':
         return ('<svg class="art" viewBox="0 0 160 100" aria-hidden="true"><rect class="ln" x="30" y="16" width="100" height="68" rx="8"/>'
                 '<text x="80" y="64" text-anchor="middle" class="q">?</text></svg>')
+    if kind == 'crane':
+        cols = ['#ff6b4a', '#ffb02e', '#2fb4ff', '#3ccf7a']
+        boxes = ''.join(f'<rect x="{62+dx}" y="{69-i*12}" width="36" height="11" rx="1.5" fill="{cols[i]}" stroke="none"/>' for i, dx in enumerate([0, 4, -3, 2]))
+        return ('<svg class="art fun" viewBox="0 0 160 100" aria-hidden="true"><rect x="0" y="0" width="160" height="100" fill="url(#skyg)" stroke="none"/>'
+                '<defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8ff"/><stop offset="1" stop-color="#ffd9b0"/></linearGradient></defs>'
+                '<rect x="0" y="91" width="160" height="9" fill="#3a4a5c" stroke="none"/>'
+                '<rect x="54" y="80" width="52" height="11" fill="#8b96a3" stroke="none"/>' + boxes +
+                '<rect x="0" y="6" width="160" height="6" fill="#f2b705" stroke="none"/>'
+                '<g class="cr-hook"><path d="M80 12V24" stroke="#2c3a4a" stroke-width="1.5"/><rect x="62" y="24" width="36" height="11" rx="1.5" fill="#a374ff" stroke="none"/></g></svg>')
+    if kind == 'drone':
+        return ('<svg class="art fun" viewBox="0 0 160 100" aria-hidden="true"><rect x="0" y="0" width="160" height="100" fill="url(#facg)" stroke="none"/>'
+                '<defs><linearGradient id="facg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe7ff"/><stop offset="1" stop-color="#ffe9c7"/></linearGradient></defs>'
+                '<rect x="0" y="0" width="160" height="9" fill="#3b4a5e" stroke="none"/><rect x="0" y="90" width="160" height="10" fill="#465566" stroke="none"/>'
+                '<g class="dr-pipes"><rect x="96" y="9" width="18" height="28" fill="#ff7a2f" stroke="none"/><rect x="96" y="66" width="18" height="24" fill="#ff7a2f" stroke="none"/>'
+                '<rect x="140" y="9" width="18" height="44" fill="#18b6a8" stroke="none"/><rect x="140" y="80" width="18" height="10" fill="#18b6a8" stroke="none"/>'
+                '<rect x="101" y="46" width="9" height="8" fill="#e0a45a" stroke="none"/></g>'
+                '<g class="dr-fly"><rect x="34" y="47" width="22" height="9" rx="4" fill="#ff5a3c" stroke="none"/><path d="M28 45h34" stroke="#2c3a4a" stroke-width="2"/>'
+                '<ellipse cx="29" cy="43" rx="7" ry="1.6" fill="#fff" stroke="none"/><ellipse cx="61" cy="43" rx="7" ry="1.6" fill="#fff" stroke="none"/></g></svg>')
     return ''
 
 GAMES = [
+ dict(id='crane', title='Crane Stack', kind='Quick game', art='crane', time='30 sec', proj=None, fun=True,
+      max=9, pitch='Tap to drop the swinging box. Stack it high, keep it straight.'),
+ dict(id='drone', title='Drone Dash', kind='Quick game', art='drone', time='30 sec', proj=None, fun=True,
+      max=9, pitch='Hold to fly up, let go to drop. Grab parcels, dodge the pipes.'),
  dict(id='gear-train', title='Gear Train', kind='Puzzle', art='gears', time='16 levels', proj=('go-kart', 'FireBall 2.0 drivetrain'),
       max=48, pitch='Link the motor to the output at the right speed. Expert levels have you design compound and planetary gearboxes.'),
  dict(id='kart', title='Kart Time Trial', kind='Arcade', art='kart', time='2 min', proj=('go-kart', 'FireBall 2.0 Go-Kart'),
@@ -387,7 +409,7 @@ TOUR = [
 ]
 
 def play_teaser():
-    picks = [g for g in GAMES if g['id'] in ('gear-train', 'kart', 'hot-press')]
+    picks = [g for g in GAMES if g['id'] in ('crane', 'drone', 'gear-train')]
     cards = ''.join(
         f'<a class="teaser reveal" href="playground.html#{g["id"]}"><span class="teaser-art">{art(g["art"])}</span>'
         f'<span class="teaser-txt"><small>{g["kind"]} · {g["time"]}</small><b>{e(g["title"])}</b><span>{e(g["pitch"])}</span></span>'
@@ -397,9 +419,9 @@ def play_teaser():
 <section class="section play-band" id="play" aria-labelledby="play-title">
   <div class="container">
     <div class="section-head reveal"><span class="eyebrow">{ic('gamepad')}Playground</span><h2 id="play-title">Play with the engineering</h2>
-      <p>Eight small games built on my real projects. Each one links back to the work it comes from.</p></div>
+      <p>Two quick games anyone can play in 30 seconds, and eight built on my real projects.</p></div>
     <div class="teasers">{cards}</div>
-    <a class="btn btn-light reveal" href="playground.html">See all 8 games {ic('arrow')}</a>
+    <a class="btn btn-light reveal" href="playground.html">See all 10 games {ic('arrow')}</a>
   </div>
 </section>
 ''')
@@ -960,30 +982,31 @@ def playground():
              "gamePlatform": "Web browser", "url": f"{SITE}/playground.html#{g['id']}", "author": {"@id": SITE + "/#person"}}} for i, g in enumerate(GAMES)]},
         PERSON]}
     out = head('Playground: engineering mini-games | Sanjeev Lamichhane',
-               'Eight browser games built on real engineering projects by Sanjeev Lamichhane: a gear train puzzle, a go-kart time trial, a hot press, a bridge builder and more.',
+               'Ten browser games by Sanjeev Lamichhane: two quick games anyone can play, plus eight built on real engineering projects, from a gear train puzzle to a bridge builder.',
                'playground.html', pre, og_image='assets/img/og-playground.jpg', jsonld=ld)
     out += header(pre, page='playground')
-    cards = ''
-    P_ = {p['slug']: p for p in PROJECTS}
-    for g in GAMES:
-        slug, label = g['proj']
-        cards += f'''
-      <article class="game-card reveal" id="{g['id']}">
+    def card(g):
+        foot = (f'<a class="game-proj" href="projects/{g["proj"][0]}.html">Based on: {e(g["proj"][1])}</a>' if g['proj']
+                else '<span class="game-proj fun-tag">No engineering needed</span>')
+        return f'''
+      <article class="game-card reveal{' fun' if g.get('fun') else ''}" id="{g['id']}">
         <button class="game-open" type="button" data-game="{g['id']}" aria-label="Play {e(g['title'])}"><span class="teaser-art">{art(g['art'])}</span></button>
         <div class="game-body">
           <div class="game-meta"><span>{g['kind']}</span><span>{g['time']}</span><span class="game-best" data-best="{g['id']}"></span><span class="game-stars" data-stars="{g['id']}" hidden></span></div>
           <h2 class="game-title">{e(g['title'])}</h2>
           <p>{e(g['pitch'])}</p>
           <div class="game-foot"><button class="btn btn-primary btn-sm" type="button" data-game="{g['id']}">{ic('play')}Play</button>
-            <a class="game-proj" href="projects/{slug}.html">Based on: {e(label)}</a></div>
+            {foot}</div>
         </div>
       </article>'''
+    fun_cards = ''.join(card(g) for g in GAMES if g.get('fun'))
+    cards = ''.join(card(g) for g in GAMES if not g.get('fun'))
     out += f'''<main id="main">
 <section class="pg-hero">
   <div class="container">
     <span class="eyebrow">{ic('gamepad')}Playground</span>
     <h1>Engineering <span class="name-accent">mini-games</span></h1>
-    <p class="lead">Eight small games built on my real projects: gears, a go-kart, a bamboo hot press, bridges, hydraulics and more. Levels run from Easy to Expert, and the Expert ones take real engineering.</p>
+    <p class="lead">Ten small games. Start with a quick one, no engineering needed. The rest come from my real projects, and their Expert levels take real engineering.</p>
     <div class="pg-progress" aria-live="polite">
       <div class="pg-rank"><small>Your rank</small><b><span data-player></span><span data-rank>Intern</span></b></div>
       <div class="pg-meter"><span class="pg-bar"><i data-rank-bar></i></span><small><span data-total>0</span> stars · <span data-next-rank></span></small></div>
@@ -993,6 +1016,10 @@ def playground():
 </section>
 <section class="section pg-list" aria-label="Games">
   <div class="container">
+    <h2 class="pg-sub">Quick games for everyone <small>30 seconds, one thumb</small></h2>
+    <div class="games games-fun">{fun_cards}
+    </div>
+    <h2 class="pg-sub">Engineering games <small>from my projects, Easy to Expert</small></h2>
     <div class="games">{cards}
     </div>
     <p class="muted pg-note">Want the serious version? <a class="link" href="cv.html">Read the résumé</a> or <a class="link" href="index.html#projects">browse the projects</a>.</p>
@@ -1016,7 +1043,7 @@ def playground():
     </div>
   </div>
 </dialog>
-<script type="application/json" id="games-data">{json.dumps([dict(id=g['id'], title=g['title'], kind=g['kind'], proj=f"projects/{g['proj'][0]}.html", label=g['proj'][1], max=g.get('max', 0)) for g in GAMES], ensure_ascii=False)}</script>
+<script type="application/json" id="games-data">{json.dumps([dict(id=g['id'], title=g['title'], kind=g['kind'], proj=f"projects/{g['proj'][0]}.html" if g['proj'] else "", label=g['proj'][1] if g['proj'] else "", max=g.get('max', 0)) for g in GAMES], ensure_ascii=False)}</script>
 '''
     out += footer(pre, sheet='2 OF 2', title='PLAYGROUND')
     out = out.replace('</body>', f'<script src="assets/js/play/core.js?v={VERSION}" defer></script>\n</body>')
@@ -1072,7 +1099,7 @@ Contact: {EMAIL} · LinkedIn: {LINKEDIN}
 ## Pages
 - [Home]({SITE}/)
 - [Résumé]({SITE}/cv.html) (PDF: {SITE}/files/Sanjeev_Lamichhane_CV.pdf)
-- [Playground]({SITE}/playground.html): eight browser mini-games based on the projects above (gear train puzzle, go-kart time trial, bamboo hot press, bridge builder, hydraulic pipes, fin gate balance, slide puzzle, engineering quiz).
+- [Playground]({SITE}/playground.html): ten browser mini-games: two quick games for anyone (Crane Stack, Drone Dash) and eight based on the projects above (gear train puzzle, go-kart time trial, bamboo hot press, bridge builder, hydraulic pipes, fin gate balance, slide puzzle, engineering quiz).
 '''
     open(R + '/llms.txt', 'w').write(llms)
 
