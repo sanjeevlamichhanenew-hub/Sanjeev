@@ -774,7 +774,7 @@ PG.register("bridge", function (api) {
       b.disabled = phase !== "edit"; b.hidden = isStat || (m === "strut" && !(lv && lv.buckle));
     });
     ["br-undo", "br-clear"].forEach(function (id) { var b = document.getElementById(id); if (b) { b.disabled = phase !== "edit"; b.hidden = isStat; } });
-    var g = document.getElementById("br-guide"); if (g) { g.hidden = isStat || !lv.guide || lv.guide === "show"; g.disabled = phase !== "edit"; g.textContent = showGuide ? "Build it for me" : "Show me"; }
+    var g = document.getElementById("br-guide"); if (g) { g.hidden = isStat || !lv.guide; g.disabled = phase !== "edit"; g.textContent = showGuide ? "Build it for me" : "Show me"; }
   }
   function buildGuide() {
     var before = beams.slice(), added = 0;

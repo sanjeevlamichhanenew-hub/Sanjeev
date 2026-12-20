@@ -920,7 +920,7 @@ html[data-blueprint] .card-media.contain img { filter: grayscale(1) invert(1) co
 .stage-help kbd { font-family: var(--font-mono); font-size: 12px; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--bg); }
 .stage-proj { font-size: 14px; font-weight: 600; color: var(--accent-ink); display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
 .stage-proj svg { width: 15px; height: 15px; }
-.stage-proj[hidden], .stage-hi[hidden] { display: none; }
+.stage-proj[hidden], .stage-hi[hidden], .stage-ctrl .btn[hidden] { display: none; }
 .stage-msg { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(3px); padding: 16px; }
 .stage-msg-in { max-width: 420px; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; box-shadow: var(--shadow-lg); }
 .stage-msg-in h3 { font-size: 1.45rem; margin-bottom: 6px; }
