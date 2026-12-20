@@ -5,7 +5,7 @@ import json, math, os, html, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sanjeevlamichhane.com.np'
 M = json.load(open(os.path.join(R, '_tools', 'image-manifest.json')))
-VERSION = '20261220a'
+VERSION = '20261220b'
 EMAIL = 'sanjeevlamichhanenew@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275'
 UPDATED = 'December 2026'
@@ -253,7 +253,7 @@ PROJECTS = [
       cats='design fabrication simulation', when='2023 – 2024', ctx='Mechtrix national Go-Kart race',
       card_img='gokart-cad', card_alt='CAD model of the FireBall 2.0 go-kart chassis', feature=True,
       blurb='Chassis designed, simulated for static and impact loads, and fabricated for a three-day national racing league.',
-      outcome='<b>1st place twice</b> at the Mechtrix national-level Go-Kart race; top speed <b>85 km/h</b>.',
+      outcome='<b>1st place</b> at the Mechtrix 2080 national-level race, top speed <b>85 km/h</b>. My earlier kart won the year before.',
       tags=['SolidWorks', 'ANSYS FEA', 'Chassis design', 'Fabrication'], pdf='Gokart.pdf'),
  dict(slug='injection-molding-machine', short='Injection Molding Machine', title='Injection Molding Machine',
       cats='design fabrication', when='2025', ctx='Fablab Nepal',
@@ -314,7 +314,7 @@ PERSON = {
   "knowsAbout": ["Mechanical engineering", "Machine design", "Mechanism design", "Finite element analysis", "ANSYS", "SolidWorks",
                  "CNC machining", "Digital fabrication", "3D printing", "Bamboo composite panels", "Laser-induced graphene", "Supercapacitors",
                  "Energy auditing", "Decarbonization"],
-  "award": ["1st place, Mechtrix 2080 national-level Go-Kart race (IOE Pulchowk)", "1st place, Mechtrix 2079 national-level Go-Kart race (IOE Pulchowk)",
+  "award": ["1st place, Mechtrix 2080 (2023-24) national-level Go-Kart race (IOE Pulchowk)", "1st place, Mechtrix 2079 (2022-23) national-level Go-Kart race (IOE Pulchowk)",
             "2nd runner-up, BE-level 3D Design Hackathon, Mechtrix 2080"],
   "hasOccupation": {"@type": "Occupation", "name": "Mechanical Engineer"},
   "sameAs": [LINKEDIN],
@@ -442,9 +442,9 @@ def play_teaser():
 <section class="section play-band" id="play" aria-labelledby="play-title">
   <div class="container">
     <div class="section-head reveal"><span class="eyebrow">{ic('gamepad')}Playground</span><h2 id="play-title">Play with the engineering</h2>
-      <p>Three quick games anyone can play right away, and eight built on my real projects.</p></div>
+      <p>Three quick games anyone can play right away, and eight that run real engineering physics.</p></div>
     <div class="teasers">{cards}</div>
-    <a class="btn btn-light reveal" href="playground.html">See all 10 games {ic('arrow')}</a>
+    <a class="btn btn-light reveal" href="playground.html">See all 11 games {ic('arrow')}</a>
   </div>
 </section>
 ''')
@@ -453,7 +453,7 @@ def home():
     pre = ''
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "ProfilePage", "@id": SITE + "/#page", "url": SITE + "/", "name": "Sanjeev Lamichhane, Mechanical Engineer",
-         "dateModified": "2026-12-17", "mainEntity": {"@id": SITE + "/#person"}},
+         "dateModified": "2026-12-20", "mainEntity": {"@id": SITE + "/#person"}},
         PERSON,
         {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Sanjeev Lamichhane", "publisher": {"@id": SITE + "/#person"}},
         {"@type": "ItemList", "name": "Selected projects", "itemListElement": [
@@ -482,7 +482,7 @@ def home():
         <div class="paths" role="group" aria-label="Pick a route through the site">
           <a class="path path-cv" href="cv.html">{ic('file')}<span><b>Just the CV</b><small>One page, PDF download</small></span></a>
           <button class="path" type="button" data-tour-start>{ic('route')}<span><b>60-second tour</b><small>The highlights, step by step</small></span></button>
-          <a class="path" href="playground.html">{ic('gamepad')}<span><b>Explore &amp; play</b><small>8 engineering mini-games</small></span></a>
+          <a class="path" href="playground.html">{ic('gamepad')}<span><b>Explore &amp; play</b><small>11 small browser games</small></span></a>
         </div>
       </div>
       <div class="hero-visual">
@@ -512,7 +512,6 @@ def home():
         <p>I am a mechanical engineer. On most of my projects I did the CAD, the finite element analysis, the fabrication and the testing myself. The work covers mechanisms, structural and thermal simulation, CNC and laser fabrication, and materials testing.</p>
         <p>After my B.E. in Mechanical Engineering at <b>Pulchowk Campus (IOE, Tribhuvan University)</b>, I worked on energy audits and municipal energy plans at Multiscope Solution, then spent a year at <b>Fablab Nepal</b> designing and building machines and teaching students and teachers digital fabrication.</p>
         <p>Since August 2026 I’ve been pursuing an <b>M.S. in Mechanical Engineering at the University of Dayton</b>, Ohio, where I also work as a <b>graduate research assistant</b>.</p>
-        <blockquote class="pullquote">“Engineering is as much an art of observation as it is a science of calculation. I always look for the <em>why</em> before the <em>how</em>.”</blockquote>
       </div>
       <aside class="facts reveal" aria-label="Quick facts">
         <dl>
@@ -565,7 +564,7 @@ def home():
       <h3>More work</h3>
       <ul class="mini-list">
         <li class="mini"><span class="when">Internship · Oct – Dec 2023</span><b>Ropeway gondola &amp; chassis modelling</b><span>3D modelling of a ropeway gondola and chassis, and design of the driving mechanism, at Ropeway Nepal.</span></li>
-        <li class="mini"><span class="when">Earlier go-karts · 1st &amp; 3rd year</span><b>Pulsar-powered kart (75 km/h), 1st place</b><span>A chassis built around a 180 cc Bajaj Pulsar engine won Mechtrix 2079; my first kart raced at Mechtrix 2076.</span></li>
+        <li class="mini"><span class="when">Earlier go-karts · 1st &amp; 3rd year</span><b>Pulsar-powered kart (75 km/h), 1st place</b><span>A chassis built around a 180 cc Bajaj Pulsar engine won Mechtrix 2079 (2022–23); my first kart raced at Mechtrix 2076 (2019–20).</span></li>
         <li class="mini"><span class="when">Safety device</span><b>SuffoSafe bathroom smoke evacuation</b><span>An automatic system that detects smoke and vapour build-up and ventilates the room, prompted by a real suffocation incident.</span></li>
         <li class="mini"><span class="when">Personal project</span><b>Chess-playing robot</b><span>A self-initiated project to design and develop a chess-playing robot, worked on independently alongside my Fablab role.</span></li>
       </ul>
@@ -605,9 +604,9 @@ def home():
         </ol>
         <h3 class="tl-title" style="margin-top:48px">{ic('trophy')}Honours &amp; awards</h3>
         <ul class="awards" style="margin-top:0">
-          <li class="award"><span class="award-ico">{ic('trophy')}</span><div><b>1st place, national-level Go-Kart race</b><span>Mechtrix 2080 · SOMAES, IOE Pulchowk</span></div></li>
-          <li class="award"><span class="award-ico">{ic('trophy')}</span><div><b>1st place, national-level Go-Kart race</b><span>Mechtrix 2079 · SOMAES, IOE Pulchowk</span></div></li>
-          <li class="award"><span class="award-ico">{ic('cube')}</span><div><b>2nd runner-up, BE-level 3D Design Hackathon</b><span>Automatic fin gate · Mechtrix 2080</span></div></li>
+          <li class="award"><span class="award-ico">{ic('trophy')}</span><div><b>1st place, national-level Go-Kart race</b><span>Mechtrix 2080 (2023–24) · SOMAES, IOE Pulchowk</span></div></li>
+          <li class="award"><span class="award-ico">{ic('trophy')}</span><div><b>1st place, national-level Go-Kart race</b><span>Mechtrix 2079 (2022–23) · SOMAES, IOE Pulchowk</span></div></li>
+          <li class="award"><span class="award-ico">{ic('cube')}</span><div><b>2nd runner-up, BE-level 3D Design Hackathon</b><span>Automatic fin gate · Mechtrix 2080 (2023–24)</span></div></li>
         </ul>
       </div>
     </div>
@@ -763,13 +762,13 @@ def cases():
       'A scaled-down prototype machine that applies adhesive, forms bamboo mats and hot-presses them into structural panels. The aim was bamboo building panels that can be made locally in Nepal.',
       img('bamboo-082-068', 'The fabricated bamboo panel manufacturing machine', pre, sizes='(min-width:1160px) 1080px, 100vw', eager=True),
       [
-       ('overview', 'At a glance', kpis([('45.97 MPa', 'Peak compressive stress, urea-formaldehyde panels'), ('24.02 MPa', 'Average von Mises stress in the frame (FEA)'),
-                                          ('0.31 mm', 'Maximum frame deflection under load'), ('&lt; 65 °C', 'Hydraulic fluid temperature, verified by thermal analysis'),
+       ('overview', 'At a glance', kpis([('45.97 MPa', 'Peak compressive stress, urea-formaldehyde panels'), ('0.31 mm', 'Maximum frame deflection under load (FEA)'),
+                                          ('277 MPa', 'Local peak von Mises stress in the frame; the average is 24 MPa'), ('&lt; 65 °C', 'Hydraulic fluid temperature, verified by thermal analysis'),
                                           ('3', 'Adhesives compared in compressive tests'), ('4', 'Process stages: strips → glue → mat → hot press')])
                                + '<p>Bamboo grows fast, is strong for its weight and is widely available in Nepal, but turning it into consistent engineered panels normally needs expensive industrial equipment. Our goal was to design and build a compact machine that covers the core of the process and to test the panels it makes.</p>'),
        ('approach', 'Approach', '<p>The design moved from concept sketches to a full 3D CAD model in SolidWorks, then to finite element analysis before fabrication.</p>'
           + bullets(['<b>Process design:</b> strip preparation, adhesive application, mat formation and hot pressing combined into one machine.',
-                     '<b>Structural validation:</b> static structural analysis of the press frame in ANSYS gave an average von Mises stress of 24.02 MPa and a maximum deflection of 0.31 mm, so we selected a design with a high factor of safety.',
+                     '<b>Structural validation:</b> static structural analysis of the press frame in ANSYS gave a maximum deflection of 0.31 mm and an average von Mises stress of 24.03 MPa, with a local peak of 276.7 MPa. Based on these results, a design with a high factor of safety was chosen for fabrication.',
                      '<b>Thermal validation:</b> a steady-state thermal analysis confirmed that the hydraulic fluid stays below 65 °C while the platens are heated.',
                      '<b>Heating &amp; control:</b> an Arduino-based circuit with temperature sensing and relays to control the heating system.'])
           + figure('bamboo-044-010', 'Full machine model in SolidWorks: adhesive application, mat formation and press in one frame.', pre, 'Fig. 1')
@@ -797,7 +796,7 @@ def cases():
 <tr><td>Front impact (5 g, 60 km/h)</td><td class="num">1.37 mm</td><td class="num">449.8 MPa</td><td class="num">1.02</td></tr>
 <tr><td>Rear impact (5 g, 60 km/h)</td><td class="num">3.20 mm</td><td class="num">361.8 MPa</td><td class="num">1.27</td></tr>
 <tr><td>Side impact (2.5 g, 30 km/h)</td><td class="num">0.68 mm</td><td class="num">252.1 MPa</td><td class="num">1.82</td></tr>
-</tbody></table></div><p class="muted" style="font-size:14px">*Factor of safety as reported in the design report (relative to the AISI 1018 ultimate strength of 460 MPa). Mesh: 158,768 nodes, 65,375 elements, ANSYS 2020 R1.</p>'''
+</tbody></table></div><p class="muted" style="font-size:14px">*Factor of safety as reported in the design report, relative to the 460 MPa ultimate strength of AISI 1018 (yield strength 250 MPa in the same report). Mesh: 158,768 nodes, 65,375 elements, ANSYS 2020 R1.</p>'''
     specs2 = '''<div class="table-wrap"><table class="spec"><tbody>
 <tr><th>Roll cage</th><td>AISI 1018 steel tube, Ø25.4 × 2 mm, 15 kg</td></tr>
 <tr><th>Dimensions</th><td>Wheelbase 950 mm · track 825 mm · 1580 × 940 mm · 100 mm ground clearance</td></tr>
@@ -811,16 +810,16 @@ def cases():
       'FireBall 2.0 was a high-performance go-kart built for a three-day racing league. We designed the chassis in CAD, verified it under static and impact loads in ANSYS, fabricated it, and changed it between races, including an engine swap on day two.',
       img('gokart-cad', 'CAD model of the FireBall 2.0 go-kart', pre, sizes='(min-width:1160px) 1080px, 100vw', eager=True),
       [
-       ('overview', 'At a glance', kpis([('1st ×2', 'National-level Mechtrix Go-Kart race, 2079 and 2080'), ('85 km/h', 'Top speed after the 150 cc engine upgrade'),
+       ('overview', 'At a glance', kpis([('1st ×2', 'Mechtrix national-level race: FireBall 2.0 in 2080 (2023–24), an earlier kart in 2079'), ('85 km/h', 'Top speed after the 150 cc engine upgrade'),
                                           ('2.91', 'Factor of safety under static load'), ('15 kg', 'Roll-cage mass (AISI 1018)'), ('4', 'Load cases simulated in ANSYS'), ('15°', 'Range of adjustable steering geometry')])),
        ('design', 'Design & specifications', '<p>We chose low-cost materials and sized the tubes from the FEA results.</p>' + specs2
           + figure('gokart-007-005', 'Chassis model prepared for analysis.', pre, 'Fig. 1')),
-       ('analysis', 'Finite element analysis', '<p>We simulated four load cases on the chassis: static loading, frontal impact, rear impact and side impact. Impact forces came from the impulse–momentum equation (5 g for front/rear at 60 km/h, 2.5 g for side at 30 km/h over 0.2 s). Every case kept the factor of safety above 1, so the design was cleared for fabrication.</p>' + spec
+       ('analysis', 'Finite element analysis', '<p>We simulated four load cases on the chassis: static loading, frontal impact, rear impact and side impact. Impact forces came from the impulse–momentum equation for a 100 kg kart and driver stopping in 0.2 s: <b>8.33 kN</b> from 60 km/h for the front and rear impacts, and <b>4.16 kN</b> from 30 km/h for the side impact.</p>' + spec + '<p>Against the 460 MPa ultimate strength, every case keeps a factor of safety above 1, so no load case breaks the frame. Against the 250 MPa yield strength, the static case has a margin of 1.58, the side impact sits at yield, and the front and rear impacts go past it. In those two crashes the tubes would bend locally rather than break.</p>'
           + figure('gokart-009-008', 'Equivalent stress plot from the ANSYS impact analysis.', pre, 'Fig. 2').replace('<div class="fig-media">', '<div class="fig-media">' + bolt('b4', 'bolt-fig'), 1)),
        ('build', 'Fabrication & racing', '<p>The chassis was fabricated in-house. During the league the kart started with a 100 cc Splendor engine for baseline performance, then switched to a 150 cc TVS Apache engine on the second day, which meant changing the engine mounts during the event. Adjustable steering geometry and chain-tension adjustment let us tune handling and reliability between runs.</p>'
           + gallery([('gokart-004-002', 'FireBall 2.0 assembled'), ('gokart-004-003', 'Chassis during fabrication'), ('gokart-007-005', 'Chassis CAD'), ('gokart-009-008', 'ANSYS stress result')], pre)),
-       ('results', 'Results', bullets(['<b>1st place</b> at the Mechtrix 2080 national-level Go-Kart race with FireBall 2.0, reaching <b>85 km/h</b>.',
-                                        '<b>1st place</b> the year before (Mechtrix 2079) with a chassis built around a 180 cc Bajaj Pulsar engine (75 km/h).',
+       ('results', 'Results', bullets(['<b>1st place</b> at the Mechtrix 2080 (2023–24) national-level Go-Kart race with FireBall 2.0, reaching <b>85 km/h</b>. Mechtrix years are in the Nepali calendar.',
+                                        '<b>1st place</b> the year before (Mechtrix 2079, 2022–23) with a chassis built around a 180 cc Bajaj Pulsar engine (75 km/h).',
                                         'Design report and FEA documented as “Design and Analysis of Go-Kart using Finite Element Method”.'])),
        ('role', 'My contribution', role_box(['Engineered a chassis able to carry the more powerful 150 cc engine.',
                                              'Performed static and impact structural analysis of the chassis in ANSYS.',
@@ -880,7 +879,7 @@ def cases():
   <div class="bars"></div>
   <p class="chart-note"></p>
   <details class="data"><summary>Show data table</summary><div class="table-wrap"><table class="spec"><thead><tr><th>Electrolyte</th><th>Type</th><th class="num">Device C (µF)</th><th class="num">Areal C (µF/cm²)</th><th class="num">ESR (Ω)</th></tr></thead><tbody>{table}</tbody></table></div>
-  <p class="muted" style="font-size:13.5px">Device area 2.45 cm². ESR measured at 100 kHz with an LCR meter.</p></details>
+  <p class="muted" style="font-size:13.5px">Device area 2.45 cm². Capacitance and ESR measured at 100 kHz with an LCR meter.</p></details>
   <script type="application/json">{json.dumps(data, ensure_ascii=False)}</script>
 </div>'''
     case_page(p,
@@ -895,7 +894,7 @@ def cases():
                                       '<b>Laser optimisation:</b> power, speed and defocus tuned on a GCC Mercury III 60 W CO₂ laser, checking surface morphology at 30× magnification for porosity and uniformity without damaging the substrate.',
                                       '<b>Electrodes:</b> interdigitated patterns designed in SolidWorks and CorelDRAW and laser-written into porous, conductive graphene.',
                                       '<b>Assembly:</b> electrolyte-soaked cellulose separators between the electrodes, copper-tape contacts.',
-                                      '<b>Testing:</b> capacitance and equivalent series resistance (ESR) measured with an LCR meter across frequency.'])
+                                      '<b>Testing:</b> capacitance and equivalent series resistance (ESR) measured with an LCR meter at 100 kHz, after shorting each device for 15 minutes.'])
           + gallery([('lig-008-003', 'GCC Mercury III CO₂ laser'), ('lig-009-005', 'Laser parameter settings'), ('lig-006-001', 'LIG surface under magnification'),
                      ('lig-010-007', 'Fabricated electrode sets'), ('lig-012-008', 'Measuring a device'), ('lig-013-009', 'Electrical test set-up')], pre)),
        ('results', 'Results', '<p>Use the toggle to switch between capacitance and ESR. Hover a bar for its exact value.</p>' + chart
@@ -903,6 +902,7 @@ def cases():
        ('takeaways', 'Takeaways & next steps', bullets(['Electrolyte choice changes capacitance by more than an order of magnitude on identical electrodes.',
                                       'Laser parameters directly control conductivity, mechanical stability and porosity, and therefore performance.',
                                       'Limitations: only 1 M aqueous electrolytes, one laser system and a fixed device geometry; long-term cycling was not tested.',
+                                      'Capacitance was measured at 100 kHz. At that frequency the ions reach only part of the porous graphene, so the values are far below published LIG figures, which come from cyclic voltammetry or charge–discharge tests at low rates and are usually in mF/cm². The comparison between electrolytes still holds, because every device was measured the same way.',
                                       'Recommended next steps: other concentrations and mixed electrolytes, non-aqueous and ionic-liquid electrolytes for a wider voltage window, long-term cycling, other laser settings, and larger or flexible/wearable devices.'])),
        ('role', 'My contribution', role_box(['Optimised the laser parameters for producing graphene.', 'Fabricated LIG electrodes on polyimide tape.',
                                              'Assembled supercapacitors with acidic, basic and neutral aqueous electrolytes.', 'Measured, compared and wrote up their performance.'])),
@@ -970,18 +970,21 @@ def cv():
   <div class="cv-item"><div class="row"><b><a class="link" href="projects/bamboo-panel-machine.html">Bamboo Panel Manufacturing Machine</a>, B.E. thesis</b><span class="when">2023 – 2024</span></div>
     <ul><li>Converted a bottle jack into a press with a custom curved cam–follower; structural and thermal FEA in ANSYS; UTM compression testing: 45.97 MPa peak stress (urea formaldehyde).</li></ul></div>
   <div class="cv-item"><div class="row"><b><a class="link" href="projects/go-kart.html">FireBall 2.0 Go-Kart</a></b><span class="when">2023 – 2024</span></div>
-    <ul><li>Chassis for a 150 cc engine (85 km/h); static and impact FEA in ANSYS; adjustable camber and chain tension. 1st place, Mechtrix 2079 and 2080.</li></ul></div>
+    <ul><li>Chassis for a 150 cc engine (85 km/h); static and impact FEA in ANSYS; adjustable camber and chain tension. 1st place, Mechtrix 2080 (2023–24); my earlier kart won Mechtrix 2079 (2022–23).</li></ul></div>
   <div class="cv-item"><div class="row"><b><a class="link" href="projects/lig-supercapacitor.html">Laser-Induced Graphene Supercapacitors</a></b><span class="when">2025</span></div>
     <ul><li>Optimised CO₂-laser parameters; fabricated LIG electrodes on polyimide; compared six electrolytes: 129 µF/cm² (HCl), 1.35 Ω ESR (H₂SO₄).</li></ul></div>
-  <div class="cv-item"><div class="row"><b><a class="link" href="projects/injection-molding-machine.html">Injection Molding Machine</a>, Fablab Nepal</b><span class="when">2025</span></div></div>
-  <div class="cv-item"><div class="row"><b><a class="link" href="projects/fin-gate.html">Automatic Fin Gate</a>, 2nd runner-up, 3D Design Hackathon</b><span class="when">2024</span></div></div>
-  <div class="cv-item"><div class="row"><b>SuffoSafe, automatic bathroom smoke evacuation system</b></div></div>
+  <div class="cv-item"><div class="row"><b><a class="link" href="projects/injection-molding-machine.html">Injection Molding Machine</a>, Fablab Nepal</b><span class="when">2025</span></div>
+    <ul><li>Modelled the full machine in SolidWorks, made shop drawings for the metal parts, CNC-routed the 18 mm plywood frame and wired the heater and controls.</li></ul></div>
+  <div class="cv-item"><div class="row"><b><a class="link" href="projects/fin-gate.html">Automatic Fin Gate</a>, 2nd runner-up, 3D Design Hackathon</b><span class="when">2024</span></div>
+    <ul><li>Folding-fin gate with mirrored upper and lower fins tied by chain and pulley, so their weights cancel and the drive only overcomes friction.</li></ul></div>
+  <div class="cv-item"><div class="row"><b>SuffoSafe, automatic bathroom smoke evacuation system</b></div>
+    <ul><li>Detects smoke and vapour build-up and ventilates the room automatically.</li></ul></div>
 
   <h2>Honours &amp; awards</h2>
   <div class="cv-item"><ul style="margin-left:18px">
-    <li>1st place, national-level Go-Kart race, Mechtrix 2080, SOMAES, IOE Pulchowk</li>
-    <li>1st place, national-level Go-Kart race, Mechtrix 2079, SOMAES, IOE Pulchowk</li>
-    <li>2nd runner-up, BE-level 3D Design Hackathon (automatic gate), Mechtrix 2080</li></ul></div>
+    <li>1st place, national-level Go-Kart race, Mechtrix 2080 (2023–24), SOMAES, IOE Pulchowk</li>
+    <li>1st place, national-level Go-Kart race, Mechtrix 2079 (2022–23), SOMAES, IOE Pulchowk</li>
+    <li>2nd runner-up, BE-level 3D Design Hackathon (automatic gate), Mechtrix 2080 (2023–24)</li></ul></div>
 
   <h2>Skills</h2>
   <div class="cv-item"><ul style="margin-left:18px">
@@ -1108,13 +1111,13 @@ Contact: {EMAIL} · LinkedIn: {LINKEDIN}
 ## Summary
 - Education: M.S. Mechanical Engineering, University of Dayton (2026–present); B.E. Mechanical Engineering, Pulchowk Campus, IOE, Tribhuvan University, Nepal (2019–2024).
 - Experience: Graduate Research Assistant, University of Dayton (Aug 2026–present); Technical Assistant, Design & Fabrication, Fablab Nepal (Apr 2025–Apr 2026); Mechanical Engineer (energy audits, municipal energy planning), Multiscope Solution Pvt. Ltd. (Jun 2024–Apr 2025); Design & Modelling Intern, Ropeway Nepal (Oct–Dec 2023).
-- Awards: 1st place, national-level Go-Kart race, Mechtrix 2079 and Mechtrix 2080 (IOE Pulchowk); 2nd runner-up, BE-level 3D Design Hackathon, Mechtrix 2080.
+- Awards: 1st place, national-level Go-Kart race, Mechtrix 2079 (2022-23) and Mechtrix 2080 (2023-24), IOE Pulchowk; 2nd runner-up, BE-level 3D Design Hackathon, Mechtrix 2080.
 - Skills: SolidWorks, ANSYS (structural, thermal, impact), AutoCAD, Python, Vectric Aspire, CorelDRAW, LEAP; CNC router, CNC laser, 3D printing, welding, lathe, PCB milling; UTM testing, LCR measurements, energy audits.
 - Research interests: machine design and mechanisms; simulation-driven design; sustainable materials and manufacturing (bamboo composites); energy storage (laser-induced graphene supercapacitors) and energy systems.
 
 ## Projects
 - [Bamboo Panel Manufacturing Machine]({SITE}/projects/bamboo-panel-machine.html): B.E. thesis. Prototype machine for adhesive application, mat formation and hot pressing of bamboo panels; curved cam–follower converts a bottle jack into a press; ANSYS structural (24.02 MPa avg von Mises, 0.31 mm max deflection) and thermal analysis; urea-formaldehyde panels reached 45.971 MPa peak compressive stress.
-- [FireBall 2.0 Go-Kart]({SITE}/projects/go-kart.html): Chassis designed and analysed in ANSYS for static and impact loads; 150 cc engine, 85 km/h; 1st place at Mechtrix national-level Go-Kart race (2079 and 2080).
+- [FireBall 2.0 Go-Kart]({SITE}/projects/go-kart.html): Chassis designed and analysed in ANSYS for static and impact loads; 150 cc engine, 85 km/h; 1st place at the Mechtrix 2080 (2023-24) national-level Go-Kart race; an earlier kart won Mechtrix 2079.
 - [Laser-Induced Graphene Supercapacitors]({SITE}/projects/lig-supercapacitor.html): CO₂-laser-written graphene electrodes on polyimide; six 1 M aqueous electrolytes compared; HCl highest areal capacitance (129 µF/cm²), H₂SO₄ lowest ESR (1.35 Ω).
 - [Injection Molding Machine]({SITE}/projects/injection-molding-machine.html): Plasticpreneur-based manual injection molder designed in SolidWorks, CNC-routed plywood frame, heating and controls integrated, built at Fablab Nepal (2025).
 - [Automatic Vertical Fin Gate]({SITE}/projects/fin-gate.html): Space-saving gate with interlocking folding fins and a weight-balance mechanism; 2nd runner-up, 3D Design Hackathon.

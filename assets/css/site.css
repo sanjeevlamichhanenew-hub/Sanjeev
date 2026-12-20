@@ -614,6 +614,20 @@ details.data summary { cursor: pointer; font-size: 14px; font-weight: 600; color
   .cv-item .when { font-size: 8.6pt; }
   a { text-decoration: none; color: #000; }
 }
+@media print {
+  @page { size: letter; margin: 0.32in 0.5in; }
+  body { font-size: 10pt; }
+  .cv h1 { font-size: 20pt; margin-top: 0 !important; }
+  .cv .hero-role { font-size: 10pt; margin: 2px 0 4px !important; }
+  .cv h2 { margin: 7px 0 4px; padding-bottom: 2px; font-size: 11pt; }
+  .cv-item { margin-bottom: 4px; }
+  .cv-item ul { margin-top: 1px; }
+  main.cv { padding: 0 !important; }
+  .cv-item li { font-size: 8.9pt; line-height: 1.24; margin-bottom: 0; }
+  .cv-item b { font-size: 9.6pt; }
+  .cv-item .when { font-size: 8.2pt; }
+  .cv-contact { font-size: 9pt; }
+}
 
 /* 404 */
 .nf { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 80px 24px; }
