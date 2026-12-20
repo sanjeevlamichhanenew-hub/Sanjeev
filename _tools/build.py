@@ -1005,12 +1005,12 @@ def playground():
              "gamePlatform": "Web browser", "url": f"{SITE}/playground.html#{g['id']}", "author": {"@id": SITE + "/#person"}}} for i, g in enumerate(GAMES)]},
         PERSON]}
     out = head('Playground: engineering mini-games | Sanjeev Lamichhane',
-               'Eleven browser games by Sanjeev Lamichhane: three quick games anyone can play, plus eight built on real engineering projects, from a gear train puzzle to a bridge builder.',
+               'Eleven browser games by Sanjeev Lamichhane: three quick games anyone can play, plus eight engineering games, from a rocket on real orbits to a bridge builder with a live truss solver.',
                'playground.html', pre, og_image='assets/img/og-playground.jpg', jsonld=ld)
     out += header(pre, page='playground')
     def card(g):
         foot = (f'<a class="game-proj" href="projects/{g["proj"][0]}.html">Based on: {e(g["proj"][1])}</a>' if g['proj']
-                else '<span class="game-proj fun-tag">No engineering needed</span>')
+                else '<span class="game-proj fun-tag">No engineering needed</span>' if g.get('fun') else '<span class="game-proj">Real orbital physics</span>')
         return f'''
       <article class="game-card reveal{' fun' if g.get('fun') else ''}" id="{g['id']}">
         <button class="game-open" type="button" data-game="{g['id']}" aria-label="Play {e(g['title'])}"><span class="teaser-art">{art(g['art'])}</span></button>
