@@ -359,18 +359,9 @@
           levels: L, tiers: def.tiers,
           stars: function (i) { var m = starMap(id); return m[L[i].key] || 0; },
           passed: function (i) { return T.stars(i) > 0; },
-          tierOpen: function (ti) {
-            if (ti === 0 || SL.store(allKey) === "1") return true;
-            if (!T.tierOpen(ti - 1)) return false;
-            var prev = def.tiers[ti - 1], n = 0;
-            L.forEach(function (l) { if (l.tier === ti - 1 && T.passed(l.i)) n++; });
-            return n >= (prev.need || prev.levels.length);
-          },
-          open: function (i) {
-            var l = L[i]; if (!l || !T.tierOpen(l.tier)) return false;
-            if (def.seq === false || l.k === 0 || SL.store(allKey) === "1") return true;
-            return T.passed(i - 1);
-          },
+          /* nothing is locked: a visitor can jump to any level */
+          tierOpen: function () { return true; },
+          open: function (i) { return !!L[i]; },
           /* first level that is open and not yet passed, else the last open one */
           resume: function () {
             var lastOpen = 0;
@@ -409,12 +400,9 @@
               });
               h += "</div></section>";
             });
-            h += '</div><p class="lv-foot"><button type="button" class="linkish" data-unlock>Short on time? Unlock every level</button></p>';
+            h += '</div>';
             var o = overlay(h, [{ label: "Close" }], "wide");
             $$("[data-lv]", o).forEach(function (b) { b.addEventListener("click", function () { sfx("tap"); o.remove(); pick(+b.getAttribute("data-lv")); }); });
-            var u = $("[data-unlock]", o);
-            if (SL.store(allKey) === "1") u.parentNode.remove();
-            else u.addEventListener("click", function () { T.unlockAll(); o.remove(); T.map(cur, pick); });
             var c0 = $(".lv.cur", o); if (c0) setTimeout(function () { c0.focus({ preventScroll: true }); if (c0.scrollIntoView) c0.scrollIntoView({ block: "nearest" }); }, 40);
             return o;
           }
@@ -440,7 +428,7 @@
         if (rec.newTier) h += '<p class="pg-unlock">Unlocked: <b>' + esc(rec.newTier) + "</b> levels</p>";
         if (rec.rankUp) h += '<p class="pg-unlock rank">New rank: <b>' + esc(rec.rankUp) + "</b></p>";
         var btns = [];
-        if (won && o.next) btns.push({ label: "Next level", primary: true, onClick: o.next });
+        if (o.next) btns.push({ label: won ? "Next level" : "Skip to next", primary: won, onClick: o.next });
         if (o.retry) btns.push({ label: won ? (o.stars < 3 ? "Go for 3 stars" : "Play again") : "Try again", primary: !btns.length, onClick: o.retry });
         if (o.levels) btns.push({ label: "Levels", onClick: o.levels });
         (o.extra || []).forEach(function (b) { btns.push(b); });

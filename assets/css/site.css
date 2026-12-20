@@ -957,11 +957,26 @@ html.stage-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .pp-pump.on .pp-imp { animation: none; } .pp-tile svg { transition: none; } }
 
 @media (max-width: 640px) {
-  .stage { width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
-  .stage-head { flex-wrap: wrap; }
-  .stage-hud { order: 3; width: 100%; justify-content: flex-start; text-align: left; margin-left: 0; }
-  .stage-proj { margin-left: 0; }
-  .stage-help { order: 3; }
+  /* phones: slim header, one sideways-scrolling row of controls, and the game gets the rest of the screen */
+  .stage { width: 100vw; height: 100dvh; max-height: none; border-radius: 0; border: 0; }
+  .stage-head { flex-wrap: wrap; gap: 2px 8px; padding: 6px 8px 6px 12px; }
+  .stage-kind { display: none; }
+  .stage-head h2 { font-size: 1.02rem; }
+  .stage-head .icon-btn { width: 36px; height: 36px; }
+  .stage-hud { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; text-align: left; margin-left: 0; font-size: 11.5px; gap: 12px; white-space: nowrap; }
+  .stage-hud::-webkit-scrollbar { display: none; }
+  .stage-view { padding: 4px; }
+  .stage-bar { position: relative; gap: 6px 12px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+  .stage-ctrl { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  .stage-ctrl::-webkit-scrollbar { display: none; }
+  .stage-ctrl .btn { flex: none; min-height: 40px; padding: 0 14px; }
+  .stage-help { flex: 0 0 auto; font-size: 13px; }
+  .stage-help summary { font-size: 13px; }
+  .stage-help[open] > div { position: absolute; left: 8px; right: 8px; bottom: 100%; max-height: 45vh; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-lg); z-index: 6; }
+  .stage-hi, .stage-proj { font-size: 13px; }
+  .stage-proj { margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
+  .stage-msg { padding: 10px; }
+  .stage-msg-in { padding: 18px 16px; }
 }
 /* touch pads used by arcade games */
 .pads { position: absolute; inset: auto 0 10px 0; display: flex; justify-content: space-between; padding: 0 14px; pointer-events: none; z-index: 4; }

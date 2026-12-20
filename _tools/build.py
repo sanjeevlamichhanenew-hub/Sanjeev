@@ -1027,7 +1027,7 @@ def playground():
       <div class="pg-rank"><small>Your rank</small><b><span data-player></span><span data-rank>Intern</span></b></div>
       <div class="pg-meter"><span class="pg-bar"><i data-rank-bar></i></span><small><span data-total>0</span> stars · <span data-next-rank></span></small></div>
     </div>
-    <div class="pg-chips"><span>{ic('star')}Stars unlock harder levels</span><span>{ic('gamepad')}Keyboard and touch</span><span>{ic('hex')}Hidden bolts: find all 8 {bolt('b7', 'bolt-inline')}</span></div>
+    <div class="pg-chips"><span>{ic('star')}Every level open, pick any</span><span>{ic('gamepad')}Keyboard and touch</span><span>{ic('hex')}Hidden bolts: find all 8 {bolt('b7', 'bolt-inline')}</span></div>
   </div>
 </section>
 <section class="section pg-list" aria-label="Games">
