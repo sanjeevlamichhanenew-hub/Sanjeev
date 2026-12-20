@@ -763,7 +763,7 @@ def cases():
       img('bamboo-082-068', 'The fabricated bamboo panel manufacturing machine', pre, sizes='(min-width:1160px) 1080px, 100vw', eager=True),
       [
        ('overview', 'At a glance', kpis([('45.97 MPa', 'Peak compressive stress, urea-formaldehyde panels'), ('0.31 mm', 'Maximum frame deflection under load (FEA)'),
-                                          ('277 MPa', 'Local peak von Mises stress in the frame; the average is 24 MPa'), ('&lt; 65 °C', 'Hydraulic fluid temperature, verified by thermal analysis'),
+                                          ('1 jack', 'Standard bottle jack turned into the press by a custom cam–follower'), ('&lt; 65 °C', 'Hydraulic fluid temperature, verified by thermal analysis'),
                                           ('3', 'Adhesives compared in compressive tests'), ('4', 'Process stages: strips → glue → mat → hot press')])
                                + '<p>Bamboo grows fast, is strong for its weight and is widely available in Nepal, but turning it into consistent engineered panels normally needs expensive industrial equipment. Our goal was to design and build a compact machine that covers the core of the process and to test the panels it makes.</p>'),
        ('approach', 'Approach', '<p>The design moved from concept sketches to a full 3D CAD model in SolidWorks, then to finite element analysis before fabrication.</p>'
@@ -793,9 +793,9 @@ def cases():
     p = P_['go-kart']
     spec = '''<div class="table-wrap"><table class="spec"><thead><tr><th>Load case</th><th class="num">Deformation</th><th class="num">Max. stress</th><th class="num">Factor of safety*</th></tr></thead><tbody>
 <tr><td>Static (chassis + engine + driver)</td><td class="num">1.43 mm</td><td class="num">158.3 MPa</td><td class="num">2.91</td></tr>
-<tr><td>Front impact (5 g, 60 km/h)</td><td class="num">1.37 mm</td><td class="num">449.8 MPa</td><td class="num">1.02</td></tr>
-<tr><td>Rear impact (5 g, 60 km/h)</td><td class="num">3.20 mm</td><td class="num">361.8 MPa</td><td class="num">1.27</td></tr>
-<tr><td>Side impact (2.5 g, 30 km/h)</td><td class="num">0.68 mm</td><td class="num">252.1 MPa</td><td class="num">1.82</td></tr>
+<tr><td>Front impact (8.33 kN, 60 km/h)</td><td class="num">1.37 mm</td><td class="num">449.8 MPa</td><td class="num">1.02</td></tr>
+<tr><td>Rear impact (8.33 kN, 60 km/h)</td><td class="num">3.20 mm</td><td class="num">361.8 MPa</td><td class="num">1.27</td></tr>
+<tr><td>Side impact (4.16 kN, 30 km/h)</td><td class="num">0.68 mm</td><td class="num">252.1 MPa</td><td class="num">1.82</td></tr>
 </tbody></table></div><p class="muted" style="font-size:14px">*Factor of safety as reported in the design report, relative to the 460 MPa ultimate strength of AISI 1018 (yield strength 250 MPa in the same report). Mesh: 158,768 nodes, 65,375 elements, ANSYS 2020 R1.</p>'''
     specs2 = '''<div class="table-wrap"><table class="spec"><tbody>
 <tr><th>Roll cage</th><td>AISI 1018 steel tube, Ø25.4 × 2 mm, 15 kg</td></tr>
