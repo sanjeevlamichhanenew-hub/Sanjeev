@@ -1,7 +1,9 @@
 /* Hot Press: hold to pump the bottle jack. Keep pressure and platen temperature in the green zone until the panel cures, without overheating the oil. */
 PG.register("hot-press", function (api) {
   "use strict";
-  var W = 900, H = 560;
+  var vw = api.view.clientWidth || 900, vh = api.view.clientHeight || 560, portrait = vh > vw * 1.1;
+  var W = portrait ? 580 : 900, H = portrait ? 1030 : 560, FS = portrait ? 1.4 : 1;
+  function fz(n) { return Math.round(n * FS); }
   var c = api.canvas(W, H), ctx = c.ctx;
   /* game values, loosely inspired by the project (not process data) */
   var ROUNDS = [
@@ -66,8 +68,8 @@ PG.register("hot-press", function (api) {
     ctx.strokeStyle = col.ink; ctx.lineWidth = 3; ctx.lineCap = "round";
     var a = A(Math.min(v, max)); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (rad - 4) * Math.cos(a), y + (rad - 4) * Math.sin(a)); ctx.stroke();
     ctx.fillStyle = col.ink; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill();
-    ctx.textAlign = "center"; ctx.font = "700 22px 'Space Grotesk', sans-serif"; ctx.fillText(v.toFixed(1), x, y + rad * 0.62);
-    ctx.font = "500 11px ui-monospace, monospace"; ctx.fillStyle = col.muted; ctx.fillText(label + " (" + unit + ")", x, y + rad + 22);
+    ctx.textAlign = "center"; ctx.font = "700 " + fz(22) + "px 'Space Grotesk', sans-serif"; ctx.fillText(v.toFixed(1), x, y + rad * 0.62);
+    ctx.font = "500 " + fz(11) + "px ui-monospace, monospace"; ctx.fillStyle = col.muted; ctx.fillText(label + " (" + unit + ")", x, y + rad + 22);
   }
   function bar(x, y, w, h, v, min, max, lo, hi, label, danger) {
     ctx.fillStyle = col.s2; ctx.fillRect(x, y, w, h);
@@ -77,8 +79,8 @@ PG.register("hot-press", function (api) {
     var vv = Math.max(min, Math.min(max, v));
     ctx.fillStyle = danger != null && v > danger - 6 ? "#d64545" : col.acc; ctx.fillRect(x + w * 0.3, Y(vv), w * 0.4, y + h - Y(vv));
     ctx.strokeStyle = col.line; ctx.lineWidth = 1; ctx.strokeRect(x, y, w, h);
-    ctx.fillStyle = col.ink; ctx.textAlign = "center"; ctx.font = "700 15px 'Space Grotesk', sans-serif"; ctx.fillText(Math.round(v) + "\u00b0", x + w / 2, y - 8);
-    ctx.fillStyle = col.muted; ctx.font = "500 11px ui-monospace, monospace"; ctx.fillText(label, x + w / 2, y + h + 18);
+    ctx.fillStyle = col.ink; ctx.textAlign = "center"; ctx.font = "700 " + fz(15) + "px 'Space Grotesk', sans-serif"; ctx.fillText(Math.round(v) + "\u00b0", x + w / 2, y - 8);
+    ctx.fillStyle = col.muted; ctx.font = "500 " + fz(11) + "px ui-monospace, monospace"; ctx.fillText(label, x + w / 2, y + h + 18);
   }
   function draw() {
     var r = ROUNDS[ri]; c.begin(col.bg);
@@ -103,34 +105,36 @@ PG.register("hot-press", function (api) {
     /* bamboo mat */
     for (var k = 0; k < 14; k++) { ctx.fillStyle = k % 2 ? "#d4a85e" : "#c39448"; ctx.fillRect(fx + 50 + k * 22, 410 - matH, 21, matH); }
     if (s.phase === "press" || s.phase === "ready") {
-      ctx.fillStyle = col.muted; ctx.font = "500 12px ui-monospace, monospace"; ctx.textAlign = "center";
+      ctx.fillStyle = col.muted; ctx.font = "500 " + fz(12) + "px ui-monospace, monospace"; ctx.textAlign = "center";
       ctx.fillText(r.name.toUpperCase(), fx + fw / 2, base + 52);
     }
     /* gauges */
+    ctx.save(); if (portrait) ctx.translate(-430, 470);
     gaugeDial(640, 170, 82, s.P, 10, r.Pz - PT, r.Pz + PT, "Pressure", "MPa");
     bar(760, 90, 34, 240, s.T, 20, 200, r.Tz - TT, r.Tz + TT, "Platen \u00b0C");
     bar(830, 90, 34, 240, s.oil, 20, 90, null, null, "Oil \u00b0C", OIL_MAX);
     /* cure meter */
-    ctx.fillStyle = col.ink; ctx.textAlign = "left"; ctx.font = "600 14px Inter, sans-serif"; ctx.fillText("Cure", 560, 395);
+    ctx.fillStyle = col.ink; ctx.textAlign = "left"; ctx.font = "600 " + fz(14) + "px Inter, sans-serif"; ctx.fillText("Cure", 560, 395);
     ctx.fillStyle = col.s2; ctx.fillRect(560, 405, 300, 16);
     ctx.fillStyle = "#1f9d55"; ctx.fillRect(560, 405, 300 * Math.min(1, s.cure), 16);
     ctx.strokeStyle = col.line; ctx.strokeRect(560, 405, 300, 16);
     var inP = Math.abs(s.P - r.Pz) <= PT, inT = Math.abs(s.T - r.Tz) <= TT;
-    ctx.font = "500 12.5px Inter, sans-serif"; ctx.fillStyle = col.muted;
+    ctx.font = "500 " + fz(12.5) + "px Inter, sans-serif"; ctx.fillStyle = col.muted;
     ctx.fillText(s.phase !== "press" ? "" : inP && inT ? "Curing. Hold the pressure steady." : s.T < r.Tz - TT ? "Heating up. Build pressure now." : !inP ? (s.P < r.Pz ? "More pressure" : "Too much pressure, let go") : "", 560, 445);
     /* pump button hint */
     ctx.fillStyle = hold ? col.acc : col.s2; ctx.strokeStyle = col.acc; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(560, 470, 300, 56, 14) : ctx.rect(560, 470, 300, 56); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = hold ? "#fff" : col.ink; ctx.textAlign = "center"; ctx.font = "700 17px Inter, sans-serif";
+    ctx.fillStyle = hold ? "#fff" : col.ink; ctx.textAlign = "center"; ctx.font = "700 " + fz(17) + "px Inter, sans-serif";
     ctx.fillText(hold ? "Pumping\u2026" : "Hold to pump (Space)", 710, 504);
+    ctx.restore();
     /* UTM curve */
     if (s.phase === "utm" || s.phase === "done") {
       var gx = 120, gy = 120, gw = 340, gh = 220;
       ctx.fillStyle = col.bg; ctx.globalAlpha = 0.94; ctx.fillRect(gx - 30, gy - 40, gw + 60, gh + 80); ctx.globalAlpha = 1;
       ctx.strokeStyle = col.line; ctx.strokeRect(gx - 30, gy - 40, gw + 60, gh + 80);
-      ctx.fillStyle = col.ink; ctx.textAlign = "left"; ctx.font = "600 14px Inter, sans-serif"; ctx.fillText("UTM compression test", gx, gy - 16);
+      ctx.fillStyle = col.ink; ctx.textAlign = "left"; ctx.font = "600 " + fz(14) + "px Inter, sans-serif"; ctx.fillText("UTM compression test", gx, gy - 16);
       ctx.strokeStyle = col.muted; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
-      ctx.font = "500 10px ui-monospace, monospace"; ctx.fillStyle = col.muted; ctx.fillText("STRESS (MPa)", gx + 4, gy + 10); ctx.fillText("STRAIN", gx + gw - 44, gy + gh - 6);
+      ctx.font = "500 " + fz(10) + "px ui-monospace, monospace"; ctx.fillStyle = col.muted; ctx.fillText("STRESS (MPa)", gx + 4, gy + 10); ctx.fillText("STRAIN", gx + gw - 44, gy + gh - 6);
       var pk = s.strength / 55, u = Math.min(s.utm, 1.25);
       ctx.strokeStyle = col.acc; ctx.lineWidth = 3; ctx.beginPath();
       for (var t = 0; t <= u; t += 0.01) {

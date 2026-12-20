@@ -1,7 +1,8 @@
 /* Kart Time Trial: drive FireBall 2.0 for three laps. Engine goes from 100 cc to 150 cc after lap 1, as in the real race. */
 PG.register("kart", function (api) {
   "use strict";
-  var W = 900, H = 560, LAPS = 3, TW = 62;
+  var vw = api.view.clientWidth || 900, vh = api.view.clientHeight || 560, portrait = vh > vw * 1.1;
+  var W = portrait ? 560 : 900, H = portrait ? 1000 : 560, LAPS = 3, TW = 62;
   var c = api.canvas(W, H), ctx = c.ctx;
   var KMH = 85 / 300;                       /* px/s to km/h so the 150 cc top speed reads 85 km/h */
 
@@ -107,6 +108,7 @@ PG.register("kart", function (api) {
   function draw() {
     dark = document.documentElement.getAttribute("data-theme") === "dark";
     c.begin(dark ? "#1a2620" : "#dce8d3");
+    ctx.save(); if (portrait) { ctx.translate(W, 0); ctx.rotate(Math.PI / 2); }
     ctx.lineJoin = "round"; ctx.lineCap = "round";
     ctx.strokeStyle = dark ? "#2a3a30" : "#c8d9bd"; ctx.lineWidth = TW + 26; ctx.stroke(trackPath);
     ctx.strokeStyle = "#e8e8e8"; ctx.lineWidth = TW + 6; ctx.stroke(trackPath);
@@ -120,15 +122,19 @@ PG.register("kart", function (api) {
     /* ghost */
     if (ghost && phase === "race") { var gi = Math.min(ghost.length - 1, Math.floor((now() - lapStart) / 0.05)); var g = ghost[gi]; if (g) drawKart(g[0], g[1], g[2], 0.35, "#8a93a0"); }
     drawKart(kart.x, kart.y, kart.h, 1, "#0a66c2");
+    ctx.restore();
+    var kx = portrait ? W - kart.y : kart.x, ky = portrait ? kart.x : kart.y, U = ui();
     /* countdown */
     if (phase === "count" && t0 !== Infinity) {
       var left = Math.ceil(3 - (now() - t0));
       if (left <= 0) { phase = "race"; lapStart = now(); prevIdx = kart.idx; }
-      ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.beginPath(); ctx.arc(W / 2, H / 2, 56, 0, 7); ctx.fill();
-      ctx.fillStyle = "#fff"; ctx.font = "700 54px 'Space Grotesk', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.beginPath(); ctx.arc(W / 2, H / 2, 56 * U, 0, 7); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "700 " + Math.round(54 * U) + "px 'Space Grotesk', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText(left > 0 ? left : "GO", W / 2, H / 2 + 2); ctx.textBaseline = "alphabetic";
     }
-    if (kart.off && phase === "race") { ctx.fillStyle = "#d64545"; ctx.font = "600 14px Inter, sans-serif"; ctx.textAlign = "center"; ctx.fillText("Off track: slow!", kart.x, kart.y - 18); }
+    if (kart.off && phase === "race") { ctx.fillStyle = "#d64545"; ctx.font = "600 " + Math.round(14 * U) + "px Inter, sans-serif"; ctx.textAlign = "center"; ctx.fillText("Off track: slow!", kx, ky - 18 * U); }
+  }
+  function ui() { var r = c.cv.getBoundingClientRect(); return 1 / Math.min(1, (r.width || W) / W);
   }
   function hud() {
     var t = phase === "race" ? now() - lapStart : 0;

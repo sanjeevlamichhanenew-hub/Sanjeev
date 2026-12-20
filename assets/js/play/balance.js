@@ -4,7 +4,22 @@
 PG.register("balance", function (api) {
   "use strict";
   var W = 900, H = 560, PX = 450, PY = 200, GROUND = 450, U = 58, HOOKS = 6, STACK = 3, KINDS = [1, 2, 5], G = 9.81;
-  var c = api.canvas(W, H), ctx = c.ctx, P = api.pal();
+  /* on a tall phone: the gate, the readout and the controls are shown as separate, larger pieces */
+  function regions() {
+    var L = typeof lv !== "undefined" ? lv : null, out = [], y;
+    if (!L || !L.type) {
+      out.push({ src: [10, 30, 880, 425], dst: [0, 0, 600, 290] });
+      out.push({ src: [592, 444, 236, 120], dst: [100, 296, 400, 203] });
+      out.push({ src: [40, 462, 300, 96], dst: [0, 502, 600, 192] }); y = 694;
+    } else {
+      out.push({ src: [0, 0, 548, 455], dst: [0, 0, 600, 498] });
+      out.push({ src: [552, 10, 348, 440], dst: [117, 502, 366, 463] });
+      out.push({ src: [0, 452, 520, 100], dst: [0, 968, 600, 115] });
+      out.push({ src: [690, 466, 204, 76], dst: [198, 1086, 204, 76] }); y = 1166;
+    }
+    return { w: 600, h: y, regions: out };
+  }
+  var c = api.canvas(W, H, { regions: regions }), ctx = c.ctx, P = api.pal();
 
   var HANG = [
     { key: "b1", name: "One fin", loads: [{ x: 2, m: 6, t: "fin" }] },
@@ -99,6 +114,7 @@ PG.register("balance", function (api) {
 
   function load(i, intro) {
     li = i; lv = LV[i]; api.clearOverlay(); hold = null; flash = 0; drag = null; phase = "play"; open = 0; sel = 0;
+    if (c.relayout) c.relayout();
     if (!lv.type) {
       hooks = []; for (var h = 0; h < NH(); h++) hooks.push([]); cur = Math.min(cur, NH() - 1);
       theta = 0.3; omega = 0; best = optimal();
@@ -277,7 +293,7 @@ PG.register("balance", function (api) {
     });
     if (drag && drag.moved) weight(drag.x, drag.y - 12, drag.m, true, true);
     var ok = t === 0;
-    readout(640, 24, 220, "MOTOR TORQUE NEEDED", nm(t).toFixed(1) + " N\u00b7m", ok, t < 0,
+    readout(c.portrait ? 600 : 640, c.portrait ? 452 : 24, 220, "MOTOR TORQUE NEEDED", nm(t).toFixed(1) + " N\u00b7m", ok, t < 0,
       ok ? "Balanced: only friction is left." : t > 0 ? "Fin side heavier: add weight." : "Counterweight too heavy.", "Counterweight: " + mass() + " kg  \u00b7  3\u2605 at " + best + " kg");
     if (phase !== "play") {
       ctx.save(); ctx.translate(PX, PY); ctx.rotate(-open * Math.PI * 4); ctx.strokeStyle = P.good; ctx.lineWidth = 3;

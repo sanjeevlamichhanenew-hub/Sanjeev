@@ -21,4 +21,4 @@ Contact: sanjeevlamichhanenew@gmail.com · LinkedIn: https://www.linkedin.com/in
 ## Pages
 - [Home](https://sanjeevlamichhane.com.np/)
 - [Résumé](https://sanjeevlamichhane.com.np/cv.html) (PDF: https://sanjeevlamichhane.com.np/files/Sanjeev_Lamichhane_CV.pdf)
-- [Playground](https://sanjeevlamichhane.com.np/playground.html): eleven browser mini-games: three quick games for anyone (Crane Stack, Drone Dash, Gear Merge) and eight based on the projects above (gear train puzzle, go-kart time trial, bamboo hot press, bridge builder, hydraulic pipes, fin gate balance, slide puzzle, engineering quiz).
+- [Playground](https://sanjeevlamichhane.com.np/playground.html): eleven browser mini-games: three quick games for anyone (Crane Stack, Drone Dash, Gear Merge) and eight engineering games (rocket orbital mechanics, bridge builder with a live truss solver, counter-intuitive engineering quiz, gear train puzzle, fin gate balance, go-kart time trial, bamboo hot press, hydraulic pipes).

@@ -260,7 +260,65 @@
 
   /* ---------- API given to each game ---------- */
   function makeApi(id) {
-    var offs = [], rafId = 0, paused = false, loopFn = null, last = 0, alive = true, ro = null;
+    var offs = [], rafId = 0, paused = false, loopFn = null, last = 0, alive = true, ro = null, presenter = null;
+    function regionCanvas(W, H, opt) {
+      var cv = document.createElement("canvas"), vctx = cv.getContext("2d"), off = document.createElement("canvas"), ctx = off.getContext("2d");
+      cv.className = "stage-canvas"; cv.tabIndex = 0; cv.setAttribute("role", "application");
+      view.appendChild(cv);
+      var lay = null, vs = 1, dpr = 1, os = 1, o;
+      /* lay = { w, h, regions: [{ src: [x, y, w, h], dst: [x, y, w, h] }] }, dst in layout units */
+      function fit() {
+        lay = opt.regions(W, H) || lay;
+        var cw = view.clientWidth - 8, ch = (view.clientHeight || cw * lay.h / lay.w) - 8;
+        vs = Math.min(cw / lay.w, ch / lay.h); if (!isFinite(vs) || vs <= 0) vs = 1;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cv.style.width = Math.round(lay.w * vs) + "px"; cv.style.height = Math.round(lay.h * vs) + "px";
+        cv.width = Math.round(lay.w * vs * dpr); cv.height = Math.round(lay.h * vs * dpr);
+        var k = 1; lay.regions.forEach(function (r) { k = Math.max(k, r.dst[2] / r.src[2]); });
+        os = Math.min(3, vs * dpr * k);
+        off.width = Math.round(W * os); off.height = Math.round(H * os);
+        if (o && o.onfit) o.onfit();
+      }
+      function toWorld(px, py) {
+        for (var i = 0; i < lay.regions.length; i++) {
+          var r = lay.regions[i], d = r.dst;
+          if (px >= d[0] && px <= d[0] + d[2] && py >= d[1] && py <= d[1] + d[3]) return { x: r.src[0] + (px - d[0]) / d[2] * r.src[2], y: r.src[1] + (py - d[1]) / d[3] * r.src[3] };
+        }
+        return { x: -9999, y: -9999 };
+      }
+      function toLay(x, y) {
+        for (var i = 0; i < lay.regions.length; i++) {
+          var r = lay.regions[i], s0 = r.src;
+          if (x >= s0[0] && x <= s0[0] + s0[2] && y >= s0[1] && y <= s0[1] + s0[3]) return { x: r.dst[0] + (x - s0[0]) / s0[2] * r.dst[2], y: r.dst[1] + (y - s0[1]) / s0[3] * r.dst[3] };
+        }
+        return null;
+      }
+      presenter = function () {
+        vctx.setTransform(1, 0, 0, 1, 0, 0); vctx.fillStyle = opt.fill ? opt.fill() : cssv("bg") || "#fff"; vctx.fillRect(0, 0, cv.width, cv.height);
+        var k = vs * dpr;
+        lay.regions.forEach(function (r) {
+          var s0 = r.src, d = r.dst;
+          vctx.drawImage(off, s0[0] * os, s0[1] * os, s0[2] * os, s0[3] * os, d[0] * k, d[1] * k, d[2] * k, d[3] * k);
+        });
+      };
+      o = {
+        cv: cv, ctx: ctx, W: W, H: H, portrait: true,
+        scale: function () { return os; },
+        relayout: function () { fit(); },
+        begin: function (bg) { ctx.setTransform(os, 0, 0, os, 0, 0); if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); } else ctx.clearRect(0, 0, W, H); },
+        pt: function (ev) { var r = cv.getBoundingClientRect(); return toWorld((ev.clientX - r.left) / r.width * lay.w, (ev.clientY - r.top) / r.height * lay.h); },
+        burst: function (x, y, opt2) { var q = toLay(x, y); if (!q) return; var r = cv.getBoundingClientRect(), v = view.getBoundingClientRect(); burst(r.left - v.left + q.x / lay.w * r.width, r.top - v.top + q.y / lay.h * r.height, opt2); },
+        layer: function () {
+          var l = document.createElement("canvas"); l.width = off.width; l.height = off.height;
+          var lc = l.getContext("2d"); lc.setTransform(os, 0, 0, os, 0, 0);
+          return { cv: l, ctx: lc, w: l.width };
+        },
+        blit: function (l) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(l.cv, 0, 0); ctx.restore(); }
+      };
+      fit();
+      if ("ResizeObserver" in window) { ro = new ResizeObserver(fit); ro.observe(view); }
+      return o;
+    }
     var hudLast = "", hudPend = null, hudT = 0, hudTimer = 0;
     function hudApply() { hudTimer = 0; if (hudPend !== null && hudPend !== hudLast) { hud.innerHTML = hudPend; hudLast = hudPend; } hudT = performance.now(); hudPend = null; }
     var api = {
@@ -301,7 +359,10 @@
       sfx: sfx, buzz: buzz, shake: shake, confetti: confetti, callout: callout, pop: pop,
       burst: function (x, y, o) { burst(x, y, o); },
       /* canvas with a fixed logical size that scales to fit the stage */
-      canvas: function (W, H) {
+      canvas: function (W, H, opt) {
+        /* a wide game on a tall phone: the game still draws its usual W x H scene, offscreen,
+           and pieces of it ("regions") are shown larger and stacked on the visible canvas */
+        if (opt && opt.regions && view.clientHeight > view.clientWidth * 1.1) return regionCanvas(W, H, opt);
         var cv = document.createElement("canvas"), ctx = cv.getContext("2d"), s = 1, dpr = 1;
         cv.className = "stage-canvas"; cv.tabIndex = 0; cv.setAttribute("role", "application");
         view.appendChild(cv);
@@ -334,6 +395,7 @@
       },
       loop: function (fn) {
         loopFn = fn; last = 0;
+        if (presenter) { var inner = fn; fn = loopFn = function (dt, t) { inner(dt, t); presenter(); }; }
         cancelAnimationFrame(rafId);
         var step = function (t) {
           if (!alive) return;

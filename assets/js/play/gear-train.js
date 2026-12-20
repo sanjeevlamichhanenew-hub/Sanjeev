@@ -5,7 +5,30 @@ PG.register("gear-train", function (api) {
   var W = 900, H = 560, BOARD = 440, M = 2;          // module: pitch radius = M * teeth
   var SIZES = [10, 15, 20, 30, 40], MOTOR_RPM = 60, TOL = 3;
   var HUES = ["#2f80ed", "#f2994a", "#14b8a6", "#8b5cf6", "#ec4899"];
-  var c = api.canvas(W, H), ctx = c.ctx, P = api.pal();
+  var lv;
+  /* on a tall phone the board, its two text lines and the tray are shown as separate, larger pieces */
+  function regions() {
+    if (!lv) return { w: 600, h: 900, regions: [{ src: [0, 0, W, H], dst: [0, 0, 600, 373] }] };
+    var out = [], y = 0;
+    if (lv.type === "puz") {
+      var xs = lv.pegs.map(function (p) { return p.x; }), ys = lv.pegs.map(function (p) { return p.y; });
+      var x0 = Math.max(0, Math.min.apply(null, xs) - 115), x1 = Math.min(W, Math.max.apply(null, xs) + 115);
+      var y0 = Math.max(0, Math.min.apply(null, ys) - 105), y1 = Math.min(BOARD - 36, Math.max.apply(null, ys) + 105);
+      var bw = 600, bh = bw * (y1 - y0) / (x1 - x0);
+      if (bh > 600) { bh = 600; bw = bh * (x1 - x0) / (y1 - y0); }
+      out.push({ src: [x0, y0, x1 - x0, y1 - y0], dst: [(600 - bw) / 2, 0, bw, bh] }); y = bh + 6;
+      out.push({ src: [0, BOARD - 38, 450, 36], dst: [0, y, 600, 48] }); y += 48;
+      out.push({ src: [450, BOARD - 38, 450, 36], dst: [0, y, 600, 48] }); y += 52;
+      out.push({ src: [20, BOARD, 860, H - BOARD], dst: [0, y, 600, 84] }); y += 84;
+    } else {
+      out.push({ src: [0, 0, 606, BOARD], dst: [0, 0, 600, 436] }); y = 440;
+      out.push({ src: [606, 0, 294, 330], dst: [109, y, 382, 429] }); y += 433;
+      out.push({ src: [0, 452, 680, 100], dst: [0, y, 600, 88] }); y += 92;
+      out.push({ src: [690, 466, 204, 76], dst: [198, y, 204, 76] }); y += 80;
+    }
+    return { w: 600, h: y, regions: out };
+  }
+  var c = api.canvas(W, H, { regions: regions }), ctx = c.ctx, P = api.pal();
   var R = function (n) { return n * M; };
   var at = function (p, r1, r2, deg) { var a = deg * Math.PI / 180, d = r1 + r2; return { x: p.x + d * Math.cos(a), y: p.y + d * Math.sin(a) }; };
   var bridge = function (p1, r1, p2, r2, r3, side) {
@@ -99,6 +122,7 @@ PG.register("gear-train", function (api) {
       if (lv.nFix) st.v[2] = lv.nFix;
       evaluate();
     }
+    if (c.relayout) c.relayout();
     buildBg(); hudUpd();
     if (intro) {
       var tgt = lv.type === "puz" ? lv.target.rpm + " rpm, " + (lv.target.dir > 0 ? "clockwise" : "counter-clockwise") : lv.target + " : 1";

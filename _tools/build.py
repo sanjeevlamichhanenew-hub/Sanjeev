@@ -353,6 +353,13 @@ def art(kind):
     if kind == 'slide':
         cells = ''.join(f'<rect x="{31+c*34}" y="{8+r*29}" width="30" height="25" rx="3" class="{"tile" if (r, c) != (2, 2) else "gap"}"/>' for r in range(3) for c in range(3))
         return f'<svg class="art" viewBox="0 0 160 100" aria-hidden="true">{cells}</svg>'
+    if kind == 'rocket':
+        return ('<svg class="art fun" viewBox="0 0 160 100" aria-hidden="true"><rect x="0" y="0" width="160" height="100" fill="#060b1a" stroke="none"/>'
+                '<circle cx="80" cy="50" r="7" fill="#ffcc33" stroke="none"/><circle cx="80" cy="50" r="30" fill="none" stroke="rgba(255,255,255,.25)" stroke-dasharray="2 4"/>'
+                '<circle cx="80" cy="50" r="44" fill="none" stroke="rgba(124,242,176,.5)" stroke-dasharray="2 4"/>'
+                '<path d="M50 50 C 52 14, 116 10, 124 50" fill="none" stroke="#ffb02e" stroke-width="2" stroke-dasharray="3 3"/>'
+                '<circle cx="50" cy="50" r="4" fill="#3d9bff" stroke="none"/><circle cx="124" cy="50" r="4" fill="#ff6b4a" stroke="none"/>'
+                '<g class="rk-fly"><path d="M0 -4 L9 0 L0 4 L2 0 Z" fill="#fff" stroke="none" transform="translate(84 21) rotate(8)"/></g></svg>')
     if kind == 'quiz':
         return ('<svg class="art" viewBox="0 0 160 100" aria-hidden="true"><rect class="ln" x="30" y="16" width="100" height="68" rx="8"/>'
                 '<text x="80" y="64" text-anchor="middle" class="q">?</text></svg>')
@@ -397,22 +404,22 @@ GAMES = [
       max=9, pitch='Hold to fly up, let go to drop. Grab parcels, dodge the pipes.'),
  dict(id='gear-merge', title='Gear Merge', kind='Quick game', art='merge', time='2 min', proj=None, fun=True,
       max=9, pitch='Tap to drop a gear. Match two to make a bigger one and set off chains.'),
+ dict(id='rocket', title='Rocket to the Planets', kind='Orbital mechanics', art='rocket', time='7 missions', proj=None,
+      max=21, pitch='Drag to aim one engine burn and coast on real gravity to the Moon, Mars, Venus and Saturn. To fall inward, you slow down.'),
+ dict(id='bridge', title='Bridge Builder', kind='Structures', art='bridge', time='12 levels', proj=('go-kart', 'Chassis FEA'),
+      max=36, pitch='Build a truss and send a truck across. Watch it bend, and see exactly which member fails and why.'),
+ dict(id='quiz', title="Engineer's Quiz", kind='Quiz', art='quiz', time='8 sets', proj=('lig-supercapacitor', 'LIG Supercapacitors'),
+      max=24, pitch='Counter-intuitive engineering, from everyday myths to results that catch out professionals. No maths.'),
  dict(id='gear-train', title='Gear Train', kind='Puzzle', art='gears', time='16 levels', proj=('go-kart', 'FireBall 2.0 drivetrain'),
       max=48, pitch='Link the motor to the output at the right speed. Expert levels have you design compound and planetary gearboxes.'),
+ dict(id='balance', title='Fin Gate Balance', kind='Physics', art='balance', time='12 levels', proj=('fin-gate', 'Automatic Fin Gate'),
+      max=36, pitch='Balance the fin so the motor only fights friction. Expert levels have you design a spring counterbalance.'),
  dict(id='kart', title='Kart Time Trial', kind='Arcade', art='kart', time='2 min', proj=('go-kart', 'FireBall 2.0 Go-Kart'),
       pitch='Drive the FireBall 2.0 around the track and beat your best lap.'),
  dict(id='hot-press', title='Hot Press', kind='Timing', art='press', time='1 min', proj=('bamboo-panel-machine', 'Bamboo Panel Machine'),
       pitch='Build pressure and heat, then release in the green zone to press a strong panel.'),
- dict(id='bridge', title='Bridge Builder', kind='Construction', art='bridge', time='13 levels', proj=('go-kart', 'Chassis FEA'),
-      max=39, pitch='Build within budget and send a truck across. Expert levels ask you to solve the truss by hand.'),
  dict(id='pipes', title='Hydraulic Pipes', kind='Puzzle', art='pipes', time='2 min', proj=('bamboo-panel-machine', 'Bottle-jack press'),
       pitch='Rotate pipe sections to route oil from the pump to the press cylinder.'),
- dict(id='balance', title='Fin Gate Balance', kind='Physics', art='balance', time='12 levels', proj=('fin-gate', 'Automatic Fin Gate'),
-      max=36, pitch='Balance the fin so the motor only fights friction. Expert levels have you design a spring counterbalance.'),
- dict(id='slide', title='Workshop Slide Puzzle', kind='Classic', art='slide', time='3 min', proj=('injection-molding-machine', 'Injection Molding Machine'),
-      pitch='Slide the tiles to rebuild a photo from the workshop.'),
- dict(id='quiz', title="Engineer's Quiz", kind='Quiz', art='quiz', time='12 levels', proj=('lig-supercapacitor', 'LIG Supercapacitors'),
-      max=36, pitch='Heat pumps, solar, thermodynamics and machine design, from concept questions up to calculations.'),
 ]
 
 TOUR = [
@@ -425,7 +432,7 @@ TOUR = [
 ]
 
 def play_teaser():
-    picks = [g for g in GAMES if g['id'] in ('crane', 'drone', 'gear-train')]
+    picks = [g for g in GAMES if g['id'] in ('rocket', 'bridge', 'quiz')]
     cards = ''.join(
         f'<a class="teaser reveal" href="playground.html#{g["id"]}"><span class="teaser-art">{art(g["art"])}</span>'
         f'<span class="teaser-txt"><small>{g["kind"]} · {g["time"]}</small><b>{e(g["title"])}</b><span>{e(g["pitch"])}</span></span>'
@@ -1022,7 +1029,7 @@ def playground():
   <div class="container">
     <span class="eyebrow">{ic('gamepad')}Playground</span>
     <h1>Engineering <span class="name-accent">mini-games</span></h1>
-    <p class="lead">Eleven small games. Start with a quick one, no engineering needed. The rest come from my real projects, and their Expert levels take real engineering.</p>
+    <p class="lead">Eleven small games, every level open. The quick ones need no engineering. The engineering ones run real physics, and their Expert levels surprise even engineers.</p>
     <div class="pg-progress" aria-live="polite">
       <div class="pg-rank"><small>Your rank</small><b><span data-player></span><span data-rank>Intern</span></b></div>
       <div class="pg-meter"><span class="pg-bar"><i data-rank-bar></i></span><small><span data-total>0</span> stars · <span data-next-rank></span></small></div>
@@ -1035,7 +1042,7 @@ def playground():
     <h2 class="pg-sub">Quick games for everyone <small>30 seconds, one thumb</small></h2>
     <div class="games games-fun">{fun_cards}
     </div>
-    <h2 class="pg-sub">Engineering games <small>from my projects, Easy to Expert</small></h2>
+    <h2 class="pg-sub">Engineering games <small>real physics, Easy to Expert</small></h2>
     <div class="games">{cards}
     </div>
     <p class="muted pg-note">Want the serious version? <a class="link" href="cv.html">Read the résumé</a> or <a class="link" href="index.html#projects">browse the projects</a>.</p>
@@ -1115,7 +1122,7 @@ Contact: {EMAIL} · LinkedIn: {LINKEDIN}
 ## Pages
 - [Home]({SITE}/)
 - [Résumé]({SITE}/cv.html) (PDF: {SITE}/files/Sanjeev_Lamichhane_CV.pdf)
-- [Playground]({SITE}/playground.html): eleven browser mini-games: three quick games for anyone (Crane Stack, Drone Dash, Gear Merge) and eight based on the projects above (gear train puzzle, go-kart time trial, bamboo hot press, bridge builder, hydraulic pipes, fin gate balance, slide puzzle, engineering quiz).
+- [Playground]({SITE}/playground.html): eleven browser mini-games: three quick games for anyone (Crane Stack, Drone Dash, Gear Merge) and eight engineering games (rocket orbital mechanics, bridge builder with a live truss solver, counter-intuitive engineering quiz, gear train puzzle, fin gate balance, go-kart time trial, bamboo hot press, hydraulic pipes).
 '''
     open(R + '/llms.txt', 'w').write(llms)
 
