@@ -5,7 +5,7 @@ import json, math, os, html, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sanjeevlamichhane.com.np'
 M = json.load(open(os.path.join(R, '_tools', 'image-manifest.json')))
-VERSION = '20261220b'
+VERSION = '20261221a'
 EMAIL = 'sanjeevlamichhanenew@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275'
 UPDATED = 'December 2026'
@@ -404,12 +404,12 @@ GAMES = [
       max=9, pitch='Hold to fly up, let go to drop. Grab parcels, dodge the pipes.'),
  dict(id='gear-merge', title='Gear Merge', kind='Quick game', art='merge', time='2 min', proj=None, fun=True,
       max=9, pitch='Tap to drop a gear. Match two to make a bigger one and set off chains.'),
- dict(id='rocket', title='Rocket to the Planets', kind='Orbital mechanics', art='rocket', time='7 missions', proj=None,
+ dict(id='rocket', title='Rocket to the Planets', kind='Orbital mechanics', art='rocket', time='7 missions', proj=None, note='Real orbital physics',
       max=21, pitch='Drag to aim one engine burn and coast on real gravity to the Moon, Mars, Venus and Saturn. To fall inward, you slow down.'),
  dict(id='bridge', title='Bridge Builder', kind='Structures', art='bridge', time='12 levels', proj=('go-kart', 'Chassis FEA'),
       max=36, pitch='Build a truss and send a truck across. Watch it bend, and see exactly which member fails and why.'),
- dict(id='quiz', title="Engineer's Quiz", kind='Quiz', art='quiz', time='8 sets', proj=('lig-supercapacitor', 'LIG Supercapacitors'),
-      max=24, pitch='Counter-intuitive engineering, from everyday myths to results that catch out professionals. No maths.'),
+ dict(id='quiz', title="Engineer's Quiz", kind='Quiz', art='quiz', time='9 sets', proj=None, note='Every answer explained',
+      max=27, pitch='Questions built to surprise, from kettles and pharaohs to results that catch out professors. One set has no engineering at all. No maths.'),
  dict(id='gear-train', title='Gear Train', kind='Puzzle', art='gears', time='16 levels', proj=('go-kart', 'FireBall 2.0 drivetrain'),
       max=48, pitch='Link the motor to the output at the right speed. Expert levels have you design compound and planetary gearboxes.'),
  dict(id='balance', title='Fin Gate Balance', kind='Physics', art='balance', time='12 levels', proj=('fin-gate', 'Automatic Fin Gate'),
@@ -431,6 +431,20 @@ TOUR = [
  {"sel": "#contact .contact-grid", "t": "Get in touch", "d": "Email is the fastest way to reach me. The résumé is one click away, and the Playground is there if you want a break.", "end": True},
 ]
 
+SHOWCASE = ['Cleopatra lived closer', 'A 100 W computer and a 100 W electric heater', 'When is an electric kettle', 'A heat pump uses 1 kWh',
+            'You flick drops of water onto two pans', 'The air stays at +3', 'You are in a small boat on a pond', 'You stir a cup of tea', 'Tyrannosaurus rex lived closer']
+
+def showcase():
+    import re
+    src = open(os.path.join(R, 'assets', 'js', 'play', 'quiz.js'), encoding='utf-8').read()
+    out = []
+    for m in re.finditer(r'q: ("(?:[^"\\]|\\.)*"), a: (\[[^\]]*\]),\s*why: ("(?:[^"\\]|\\.)*")', src):
+        q = json.loads(m.group(1))
+        if any(q.startswith(k) for k in SHOWCASE):
+            out.append({'q': q, 'a': json.loads(m.group(2)), 'why': json.loads(m.group(3))})
+    assert len(out) == len(SHOWCASE), (len(out), 'showcase questions not all found')
+    return out
+
 def play_teaser():
     picks = [g for g in GAMES if g['id'] in ('rocket', 'bridge', 'quiz')]
     cards = ''.join(
@@ -442,7 +456,15 @@ def play_teaser():
 <section class="section play-band" id="play" aria-labelledby="play-title">
   <div class="container">
     <div class="section-head reveal"><span class="eyebrow">{ic('gamepad')}Playground</span><h2 id="play-title">Play with the engineering</h2>
-      <p>Three quick games anyone can play right away, and eight that run real engineering physics.</p></div>
+      <p>Start with one question from my quiz. Then try eleven small games, three for anyone and eight that run real engineering physics.</p></div>
+    <div class="qod reveal" data-qod aria-labelledby="qod-q">
+      <div class="qod-top"><span class="qod-tag">{ic('star')}Quiz question</span><span class="qod-hint">Pick one, then see why</span></div>
+      <h3 class="qod-q" id="qod-q">Loading a question…</h3>
+      <div class="qod-opts" role="group" aria-labelledby="qod-q"></div>
+      <div class="qod-fb" role="status" aria-live="polite"></div>
+      <noscript><p><a href="playground.html#quiz">Play the quiz</a></p></noscript>
+    </div>
+    <script type="application/json" id="qod-data">{json.dumps(showcase(), ensure_ascii=False)}</script>
     <div class="teasers">{cards}</div>
     <a class="btn btn-light reveal" href="playground.html">See all 11 games {ic('arrow')}</a>
   </div>
@@ -1013,7 +1035,7 @@ def playground():
     out += header(pre, page='playground')
     def card(g):
         foot = (f'<a class="game-proj" href="projects/{g["proj"][0]}.html">Based on: {e(g["proj"][1])}</a>' if g['proj']
-                else '<span class="game-proj fun-tag">No engineering needed</span>' if g.get('fun') else '<span class="game-proj">Real orbital physics</span>')
+                else '<span class="game-proj fun-tag">No engineering needed</span>' if g.get('fun') else f'<span class="game-proj">{e(g.get("note", ""))}</span>')
         return f'''
       <article class="game-card reveal{' fun' if g.get('fun') else ''}" id="{g['id']}">
         <button class="game-open" type="button" data-game="{g['id']}" aria-label="Play {e(g['title'])}"><span class="teaser-art">{art(g['art'])}</span></button>
@@ -1032,7 +1054,7 @@ def playground():
   <div class="container">
     <span class="eyebrow">{ic('gamepad')}Playground</span>
     <h1>Engineering <span class="name-accent">mini-games</span></h1>
-    <p class="lead">Eleven small games, every level open. The quick ones need no engineering. The engineering ones run real physics, and their Expert levels surprise even engineers.</p>
+    <p class="lead">Eleven small games, every level open. Start with the quiz. The quick games need no engineering, and the engineering ones run real physics.</p>
     <div class="pg-progress" aria-live="polite">
       <div class="pg-rank"><small>Your rank</small><b><span data-player></span><span data-rank>Intern</span></b></div>
       <div class="pg-meter"><span class="pg-bar"><i data-rank-bar></i></span><small><span data-total>0</span> stars · <span data-next-rank></span></small></div>
@@ -1042,6 +1064,16 @@ def playground():
 </section>
 <section class="section pg-list" aria-label="Games">
   <div class="container">
+    <article class="pg-feature reveal" aria-labelledby="pg-feature-h">
+      <button class="game-open" type="button" data-game="quiz" aria-label="Play Engineer's Quiz"><span class="teaser-art">{art('quiz')}</span></button>
+      <div>
+        <span class="pg-feature-badge">{ic('star')}Start here</span>
+        <h2 id="pg-feature-h">Engineer's Quiz</h2>
+        <p>Short sets of questions built to surprise, from kettles and pharaohs to bolts and bridges that catch out professors. One set has no engineering at all. No maths, no timer, and every answer comes with the reason.</p>
+        <ul class="pg-feature-sets"><li>Everyday physics</li><li>History, space and nature</li><li>Energy at home</li><li>Heat and pressure</li><li>Forces</li><li>Factory energy</li><li>My projects</li><li>Trips up engineers</li><li>Even professors</li></ul>
+        <button class="btn btn-light btn-sm" type="button" data-game="quiz">{ic('play')}Play the quiz</button>
+      </div>
+    </article>
     <h2 class="pg-sub">Quick games for everyone <small>30 seconds, one thumb</small></h2>
     <div class="games games-fun">{fun_cards}
     </div>
@@ -1125,7 +1157,7 @@ Contact: {EMAIL} · LinkedIn: {LINKEDIN}
 ## Pages
 - [Home]({SITE}/)
 - [Résumé]({SITE}/cv.html) (PDF: {SITE}/files/Sanjeev_Lamichhane_CV.pdf)
-- [Playground]({SITE}/playground.html): eleven browser mini-games: three quick games for anyone (Crane Stack, Drone Dash, Gear Merge) and eight engineering games (rocket orbital mechanics, bridge builder with a live truss solver, counter-intuitive engineering quiz, gear train puzzle, fin gate balance, go-kart time trial, bamboo hot press, hydraulic pipes).
+- [Playground]({SITE}/playground.html): eleven browser mini-games: three quick games for anyone (Crane Stack, Drone Dash, Gear Merge) and eight engineering games (rocket orbital mechanics, bridge builder with a live truss solver, counter-intuitive quiz in nine sets including one general set on history, space and nature, gear train puzzle, fin gate balance, go-kart time trial, bamboo hot press, hydraulic pipes).
 '''
     open(R + '/llms.txt', 'w').write(llms)
 

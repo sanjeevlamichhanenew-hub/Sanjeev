@@ -450,6 +450,36 @@
     });
   }
 
+  /* ---------- Quiz question on the home page: one at a time, a new one each day ---------- */
+  var qodBox = $("[data-qod]"), qodData = $("#qod-data");
+  if (qodBox && qodData) {
+    var QS = JSON.parse(qodData.textContent), day = Math.floor(Date.now() / 864e5), qn = day % QS.length;
+    var qEl = $(".qod-q", qodBox), oEl = $(".qod-opts", qodBox), fEl = $(".qod-fb", qodBox);
+    var esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+    var ask = function (k, focus) {
+      var Q = QS[k], order = [0, 1, 2, 3];
+      for (var i = 3; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
+      qEl.textContent = Q.q; oEl.innerHTML = ""; fEl.innerHTML = "";
+      order.forEach(function (oi) {
+        var b = el("button", "qod-opt"); b.type = "button"; b.textContent = Q.a[oi];
+        b.addEventListener("click", function () {
+          $$(".qod-opt", oEl).forEach(function (x, xi) {
+            x.disabled = true;
+            if (order[xi] === 0) x.classList.add("right"); else if (x === b) x.classList.add("wrong");
+          });
+          var ok = oi === 0;
+          fEl.innerHTML = '<p class="qod-res ' + (ok ? "ok" : "no") + '">' + (ok ? "Correct, nicely spotted." : "Surprising, right? It is: " + esc(Q.a[0]) + ".") + "</p><p>" + esc(Q.why) + "</p>" +
+            '<div class="qod-act"><a class="btn btn-light btn-sm" href="playground.html#quiz">Play the full quiz</a><button class="qod-more" type="button">Try another question</button></div>';
+          $(".qod-more", fEl).addEventListener("click", function () { qn = (qn + 1) % QS.length; ask(qn, true); });
+        });
+        oEl.appendChild(b);
+      });
+      if (focus) qEl.focus({ preventScroll: true });
+    };
+    qEl.setAttribute("tabindex", "-1");
+    ask(qn, false);
+  }
+
   /* expose a few helpers to the Playground script */
   window.SL = { say: function (m) { say(m); }, store: store, el: el, wireBolts: wireBolts, reduceMotion: reduceMotion };
 
