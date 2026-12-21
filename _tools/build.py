@@ -446,7 +446,7 @@ def showcase():
     return out
 
 def play_teaser():
-    picks = [g for g in GAMES if g['id'] in ('rocket', 'bridge', 'quiz')]
+    picks = [g for g in GAMES if g['id'] in ('rocket', 'bridge', 'kart')]
     cards = ''.join(
         f'<a class="teaser reveal" href="playground.html#{g["id"]}"><span class="teaser-art">{art(g["art"])}</span>'
         f'<span class="teaser-txt"><small>{g["kind"]} · {g["time"]}</small><b>{e(g["title"])}</b><span>{e(g["pitch"])}</span></span>'
