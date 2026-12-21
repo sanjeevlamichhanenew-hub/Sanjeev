@@ -5,7 +5,7 @@ import json, math, os, html, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sanjeevlamichhane.com.np'
 M = json.load(open(os.path.join(R, '_tools', 'image-manifest.json')))
-VERSION = '20261221a'
+VERSION = '20261221b'
 EMAIL = 'sanjeevlamichhanenew@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275'
 UPDATED = 'December 2026'

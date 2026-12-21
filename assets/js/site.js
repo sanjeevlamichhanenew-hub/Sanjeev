@@ -468,7 +468,7 @@
             if (order[xi] === 0) x.classList.add("right"); else if (x === b) x.classList.add("wrong");
           });
           var ok = oi === 0;
-          fEl.innerHTML = '<p class="qod-res ' + (ok ? "ok" : "no") + '">' + (ok ? "Correct, nicely spotted." : "Surprising, right? It is: " + esc(Q.a[0]) + ".") + "</p><p>" + esc(Q.why) + "</p>" +
+          fEl.innerHTML = '<p class="qod-res ' + (ok ? "ok" : "no") + '">' + (ok ? "Correct, nicely spotted." : "Surprising, right? The answer is " + esc(Q.a[0]).replace(/^./, function (c) { return c.toLowerCase(); }) + ".") + "</p><p>" + esc(Q.why) + "</p>" +
             '<div class="qod-act"><a class="btn btn-light btn-sm" href="playground.html#quiz">Play the full quiz</a><button class="qod-more" type="button">Try another question</button></div>';
           $(".qod-more", fEl).addEventListener("click", function () { qn = (qn + 1) % QS.length; ask(qn, true); });
         });

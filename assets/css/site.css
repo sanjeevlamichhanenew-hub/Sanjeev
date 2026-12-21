@@ -1223,3 +1223,5 @@ html[data-theme="dark"] .lv-tier-stars { color: #ffc94d; }
 .pg-feature p { margin: 0 0 14px; color: #b5cbe2; max-width: 62ch; }
 .pg-feature-sets { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
 .pg-feature-sets li { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); font-size: 13px; color: #dce9f6; }
+@media (max-width: 759px) { .pg-feature .teaser-art { aspect-ratio: 16 / 6; } }
+.pg-feature .game-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
