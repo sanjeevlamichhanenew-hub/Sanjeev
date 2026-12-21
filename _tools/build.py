@@ -5,7 +5,7 @@ import json, math, os, html, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sanjeevlamichhane.com.np'
 M = json.load(open(os.path.join(R, '_tools', 'image-manifest.json')))
-VERSION = '20261221c'
+VERSION = '20261221d'
 EMAIL = 'sanjeevlamichhanenew@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275'
 UPDATED = 'December 2026'
@@ -457,7 +457,7 @@ def play_teaser():
   <div class="container">
     <div class="section-head reveal"><span class="eyebrow">{ic('gamepad')}Playground</span><h2 id="play-title">Play with the engineering</h2>
       <p>Start with one question from my quiz. Then try eleven small games, three for anyone and eight that run real engineering physics.</p></div>
-    <div class="qod reveal" data-qod aria-labelledby="qod-q">
+    <div class="qod reveal" data-qod role="group" aria-labelledby="qod-q">
       <div class="qod-top"><span class="qod-tag">{ic('star')}Quiz question</span><span class="qod-hint">Pick one, then see why</span></div>
       <h3 class="qod-q" id="qod-q">Loading a question…</h3>
       <div class="qod-opts" role="group" aria-labelledby="qod-q"></div>
@@ -484,8 +484,8 @@ def home():
     counts = {k: sum(1 for p in PROJECTS if k == 'all' or k in p['cats'].split()) for k, _ in FILTERS}
     filt = ''.join(f'<button class="filter" type="button" data-filter="{k}" aria-pressed="{"true" if k=="all" else "false"}">{t}<span class="count">{counts[k]}</span></button>' for k, t in FILTERS)
     cards = '\n'.join(project_card(p) for p in PROJECTS)
-    out = head('Sanjeev Lamichhane | Mechanical Engineer | Machine Design, FEA & Fabrication',
-               'Sanjeev Lamichhane is a mechanical engineer and graduate research assistant at the University of Dayton (M.S. Mechanical Engineering). Machine design, ANSYS simulation, digital fabrication and materials research, bamboo panel press, two-time Go-Kart race winner, LIG supercapacitors.',
+    out = head('Sanjeev Lamichhane | Mechanical Engineer, Machine Design and FEA',
+               'Mechanical engineer and graduate research assistant at the University of Dayton. Machine design, ANSYS, fabrication and energy, with five project case studies.',
                '', pre, jsonld=ld,
                extra=f'<link rel="preload" as="image" href="assets/img/profile-480.webp" imagesrcset="assets/img/profile-480.webp 480w, assets/img/profile-960.webp 960w" imagesizes="(min-width:960px) 300px, 60vw">')
     out += header(pre, home=True)
@@ -499,7 +499,7 @@ def home():
         <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Seeking PhD positions &amp; engineering roles</span>
         <h1 id="hero-title">Sanjeev <span class="name-accent">Lamichhane</span></h1>
         <p class="hero-role">Mechanical Engineer <span>· M.S. student &amp; Graduate Research Assistant, University of Dayton</span></p>
-        <p class="lead">I design machines, check them in ANSYS and build them. Past work includes a hot press for bamboo panels, a go-kart that won two national races, and graphene supercapacitors made with a CO₂ laser.</p>
+        <p class="lead">I design machines, check them in ANSYS and build them. Past work includes a hot press for bamboo panels, go-karts that won two national races, and graphene supercapacitors made with a CO₂ laser.</p>
         <p class="paths-label">Pick a route</p>
         <div class="paths" role="group" aria-label="Pick a route through the site">
           <a class="path path-cv" href="cv.html">{ic('file')}<span><b>Just the CV</b><small>One page, PDF download</small></span></a>
@@ -609,7 +609,7 @@ def home():
             <ul><li>Designed and built machines end-to-end, including a plastic <a href="projects/injection-molding-machine.html">injection molding machine</a>.</li>
                 <li>CAD in SolidWorks, Vectric Aspire and CorelDRAW; ran CNC laser, 3-axis CNC router, 3D printers, vinyl cutter and PCB milling.</li>
                 <li>Trained teachers and students in 3D printing, laser cutting and basic electronics.</li></ul></li>
-          <li class="tl-item"><span class="tl-when">Jun 2024 – Apr 2025</span><h4>Mechanical Engineer, Energy</h4><p class="tl-org">Multiscope Solution Pvt. Ltd. <span>· AEPC / WECS-supported projects</span></p>
+          <li class="tl-item"><span class="tl-when">Jun 2024 – Apr 2025</span><h4>Mechanical Engineer, Energy</h4><p class="tl-org">Multiscope Solution Pvt. Ltd. <span>· Nepal government energy projects</span></p>
             <ul><li>Developed Municipal Energy Plans for the shift from traditional fuels to efficient modern energy; energy modelling and GHG projections.</li>
                 <li>Performed energy audits and contributed to Nepal’s national Energy Audit Guidelines (2024).</li></ul></li>
           <li class="tl-item"><span class="tl-when">Oct – Dec 2023</span><h4>Design &amp; Modelling Intern</h4><p class="tl-org">Ropeway Nepal</p>
@@ -717,10 +717,15 @@ def bullets(items):
 def role_box(items):
     return f'<div class="role-box"><h3>{ic("user")}My role</h3>{bullets(items)}</div>'
 
+PDF_NOTE = {'bamboo-panel-machine': 'The full thesis: design calculations, FEA, drawings and compression test data.',
+            'go-kart': 'The design report: material, load cases and FEA results.',
+            'lig-supercapacitor': 'The study report: method, measurements and discussion.',
+            'fin-gate': 'The design report: structure, mechanisms and design alternatives.'}
+
 def report_cta(p, pre):
     if not p['pdf']:
         return ''
-    return f'''<div class="report-cta"><div><h3>Project report (PDF)</h3><p>Calculations, drawings and test data.</p></div>
+    return f'''<div class="report-cta"><div><h3>Project report (PDF)</h3><p>{PDF_NOTE[p['slug']]}</p></div>
 <a class="btn" href="{pre}files/{p['pdf']}" target="_blank" rel="noopener">{ic('download')}Open PDF</a></div>'''
 
 def case_page(p, meta, lead, cover, sections, og_img, cover_cls=''):
@@ -799,7 +804,7 @@ def cases():
           + figure('bamboo-043-009', 'The curved cam–follower mechanism that drives the bottle-jack press.', pre, 'Fig. 3')
           + '<p>Fabrication happened in several phases. Testing each phase led to design changes in the cam–follower mechanism, the heating system and the adhesive application process.</p>'),
        ('results', 'Results', '<p>Panels were produced with three adhesives (<b>urea formaldehyde</b>, <b>poly synthetic resin</b>, and an <b>alicyclic &amp; ketonic solvent-based adhesive</b>) and tested in compression on a universal testing machine (vertical and horizontal loading).</p>'
-          + '<p>Panels bonded with <b>urea formaldehyde</b> showed the highest peak compressive stress: <b>45.971 MPa</b>.</p>'
+          + '<p>Panels bonded with <b>urea formaldehyde</b> showed the highest peak compressive stress: <b>45.97 MPa</b>.</p>'
           + gallery([('bamboo-085-073', 'A finished bamboo panel'), ('bamboo-086-075', 'Compression test on the universal testing machine'), ('bamboo-089-078', 'Test specimen after failure')], pre)),
        ('role', 'My contribution', role_box(['Designed the curved cam–follower that turns a bottle jack into a controlled press.',
                                              'Performed the structural and thermal analyses in ANSYS.',
@@ -864,7 +869,7 @@ def cases():
       'A manual plastic injection molding machine based on the open Plasticpreneur design. I modelled the complete machine in SolidWorks, prepared shop drawings for the metal parts, cut the wooden frame on a CNC router, and integrated the heating, electrical and control components.',
       f'<video controls preload="none" playsinline poster="{pre}assets/img/cnc-poster-478.webp" width="478" height="456" aria-label="CNC router cutting the plywood frame parts"><source src="{pre}assets/video/cnc-routing.webm" type="video/webm"><source src="{pre}assets/video/cnc-routing.mp4" type="video/mp4"></video>',
       [
-       ('overview', 'At a glance', kpis([('CAD → machine', 'Complete design-to-build cycle'), ('18 mm', 'Plywood frame parts, CNC-routed'), ('3', 'Disciplines combined: mechanical, CNC fabrication, electrical')])
+       ('overview', 'At a glance', kpis([('18 mm', 'Plywood frame parts, CNC-routed from my toolpaths'), ('3-axis', 'CNC router used to cut the frame'), ('5', 'Stages I covered: CAD, shop drawings, CNC cutting, wiring, assembly')])
           + compare),
        ('design', 'Design', '<p>The machine was modelled part by part in SolidWorks, assembled to check fit, and rendered to review proportions and appearance before anything was cut.</p>'
           + f'<figure class="fig"><div class="fig-media">{loop_video("injection-loop", "", "Animation of the injection molding machine design", pre)}</div><figcaption>Animation of the machine design.</figcaption></figure>'
@@ -911,7 +916,7 @@ def cases():
       img('lig-fabricated', 'LIG supercapacitor electrodes fabricated on polyimide tape', pre, sizes='(min-width:1160px) 1080px, 100vw', eager=True),
       [
        ('overview', 'At a glance', kpis([('129 µF/cm²', 'Highest areal capacitance (1 M HCl)'), ('1.35 Ω', 'Lowest ESR (1 M H₂SO₄)'), ('6', 'Electrolytes compared: acidic, basic, neutral'),
-                                          ('60 W', 'CO₂ laser used to write the graphene'), ('150 µm', 'Polyimide substrate (3 laminated layers)'), ('100 kHz', 'ESR measurement frequency')])),
+                                          ('60 W', 'CO₂ laser used to write the graphene'), ('150 µm', 'Polyimide substrate (3 laminated layers)'), ('100 kHz', 'Measurement frequency for capacitance and ESR')])),
        ('method', 'Method', bullets(['<b>Substrate:</b> 50 µm polyimide tape laminated in three layers (150 µm).',
                                       '<b>Laser optimisation:</b> power, speed and defocus tuned on a GCC Mercury III 60 W CO₂ laser, checking surface morphology at 30× magnification for porosity and uniformity without damaging the substrate.',
                                       '<b>Electrodes:</b> interdigitated patterns designed in SolidWorks and CorelDRAW and laser-written into porous, conductive graphene.',
@@ -919,8 +924,8 @@ def cases():
                                       '<b>Testing:</b> capacitance and equivalent series resistance (ESR) measured with an LCR meter at 100 kHz, after shorting each device for 15 minutes.'])
           + gallery([('lig-008-003', 'GCC Mercury III CO₂ laser'), ('lig-009-005', 'Laser parameter settings'), ('lig-006-001', 'LIG surface under magnification'),
                      ('lig-010-007', 'Fabricated electrode sets'), ('lig-012-008', 'Measuring a device'), ('lig-013-009', 'Electrical test set-up')], pre)),
-       ('results', 'Results', '<p>Use the toggle to switch between capacitance and ESR. Hover a bar for its exact value.</p>' + chart
-          + '<p>Acidic electrolytes (HCl, H₂SO₄) gave the highest capacitance with low ESR, consistent with the high ionic conductivity and small hydrated size of H⁺ ions, which penetrate the porous LIG network. Neutral salts and the weak base NaHCO₃ stored far less charge and had higher resistance.</p>'),
+       ('results', 'Results', '<p>Use the toggle to switch between capacitance and ESR.</p>' + chart
+          + '<p>HCl gave the highest capacitance and H₂SO₄ by far the lowest ESR, consistent with the high mobility of H⁺ ions in the porous LIG network. NaOH matched the acids on capacitance. Neutral salts and the weak base NaHCO₃ stored far less charge and had higher resistance.</p>'),
        ('takeaways', 'Takeaways & next steps', bullets(['Electrolyte choice changes capacitance by more than an order of magnitude on identical electrodes.',
                                       'Laser parameters directly control conductivity, mechanical stability and porosity, and therefore performance.',
                                       'Limitations: only 1 M aqueous electrolytes, one laser system and a fixed device geometry; long-term cycling was not tested.',
@@ -957,7 +962,7 @@ def cases():
 # ---------------------------------------------------------------- CV page
 def cv():
     pre = ''
-    out = head('Résumé | Sanjeev Lamichhane, Mechanical Engineer', 'Résumé of Sanjeev Lamichhane: M.S. Mechanical Engineering student and graduate research assistant at the University of Dayton; machine design, FEA, fabrication and materials research.', 'cv.html', pre,
+    out = head('Résumé | Sanjeev Lamichhane, Mechanical Engineer', 'One-page résumé of Sanjeev Lamichhane, M.S. Mechanical Engineering student and graduate research assistant at the University of Dayton.', 'cv.html', pre,
                jsonld={"@context": "https://schema.org", **PERSON})
     out += header(pre)
     out += f'''<main id="main" class="cv">
@@ -978,12 +983,11 @@ def cv():
     <ul><li>Research assistantship alongside M.S. studies in Mechanical Engineering.</li></ul></div>
   <div class="cv-item"><div class="row"><b>Technical Assistant, Design &amp; Fabrication, Fablab Nepal</b><span class="when">Apr 2025 – Apr 2026</span></div>
     <ul><li>CAD design and modelling in SolidWorks, Vectric Aspire, CorelDRAW and slicers.</li>
-        <li>Design for and operation of CNC laser, 3-axis CNC router, 3D printers, vinyl cutter and PCB milling.</li>
+        <li>Prepared jobs for and ran the CNC laser cutter, 3-axis CNC router, 3D printers, vinyl cutter and PCB mill.</li>
         <li>Designed and built an injection molding machine (SolidWorks design, shop drawings, CNC fabrication, electrical integration).</li>
         <li>Trained teachers and students in 3D printing, laser cutting and basic electronics.</li></ul></div>
   <div class="cv-item"><div class="row"><b>Mechanical Engineer, Multiscope Solution Pvt. Ltd.</b><span class="when">Jun 2024 – Apr 2025</span></div>
-    <ul><li>Mechanical engineer on AEPC/WECS-supported sustainable energy projects.</li>
-        <li>Developed Municipal Energy Plans for the transition from traditional fuels to modern, efficient energy; energy modelling and GHG projections.</li>
+    <ul><li>Government energy projects (Nepal's AEPC and WECS): Municipal Energy Plans for the shift from traditional fuels to modern energy, with energy modelling and GHG projections.</li>
         <li>Performed energy audits and contributed to the national Energy Audit Guidelines (2024).</li></ul></div>
   <div class="cv-item"><div class="row"><b>Design &amp; Modelling Intern, Ropeway Nepal</b><span class="when">Oct – Dec 2023</span></div>
     <ul><li>3D modelling of a ropeway gondola and chassis; design of the driving mechanism.</li></ul></div>
@@ -1030,7 +1034,7 @@ def playground():
              "gamePlatform": "Web browser", "url": f"{SITE}/playground.html#{g['id']}", "author": {"@id": SITE + "/#person"}}} for i, g in enumerate(GAMES)]},
         PERSON]}
     out = head('Playground: engineering mini-games | Sanjeev Lamichhane',
-               'Eleven browser games by Sanjeev Lamichhane: three quick games anyone can play, plus eight engineering games, from a rocket on real orbits to a bridge builder with a live truss solver.',
+               'Eleven browser games by Sanjeev Lamichhane, from a surprising quiz and quick one-thumb games to a rocket on real orbits and a live bridge solver.',
                'playground.html', pre, og_image='assets/img/og-playground.jpg', jsonld=ld)
     out += header(pre, page='playground')
     def card(g):
@@ -1130,7 +1134,7 @@ def misc():
     open(R + '/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     urls = [('', '1.0'), ('cv.html', '0.8'), ('playground.html', '0.6')] + [(f'projects/{p["slug"]}.html', '0.8') for p in PROJECTS]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sm += ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>2026-12-17</lastmod><priority>{pr}</priority></url>\n' for u, pr in urls)
+    sm += ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod><priority>{pr}</priority></url>\n' for u, pr in urls)
     sm += '</urlset>\n'
     open(R + '/sitemap.xml', 'w').write(sm)
 
