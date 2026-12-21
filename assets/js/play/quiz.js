@@ -57,7 +57,7 @@ PG.register("quiz", function (api) {
     { c: "e2", q: "A fallen leaf covers just one of the 60 cells on a solar panel. Roughly how much of the panel's output is lost?", a: ["About a third", "About 1 part in 60", "Almost none", "All of it"],
       why: "The cells are wired in a chain, so one blocked cell holds back its whole group. Most panels have three groups, each with a diode that lets power bypass it, so one leaf can cost about a third of the panel." },
     { c: "e2", q: "A fridge-freezer is moved into a cold garage for the winter. What can happen to the food in the freezer?", a: ["It can start to thaw", "It freezes harder and saves energy", "Nothing, freezers ignore the room", "The fridge part stops, the freezer is fine"],
-      why: "Many fridge-freezers have one thermostat, in the fridge part. In a cold garage the fridge stays cold by itself, so the compressor hardly runs, and the freezer slowly warms up. Garage-rated models add a small heater to fool the thermostat." },
+      why: "Many fridge-freezers have one thermostat, in the fridge part. In a cold garage the fridge stays cold by itself, so the compressor hardly runs, and the freezer slowly warms up. Some garage-ready models add a small heater near the thermostat to keep the compressor running." },
     { c: "e2", q: "To keep a phone or laptop battery healthy for more years, it is best to keep it mostly...", a: ["Between about 20% and 80%", "Full, at 100% all the time", "Run down to 0% every time", "Charged only once it is empty"],
       why: "Lithium-ion cells age fastest when they sit full, especially when warm, and deep drains stress them too. That is why many phones now offer to pause charging at 80%." },
     { c: "e2", q: "A heat pump heats a house most efficiently through radiators that are...", a: ["Large and only warm to the touch", "Small and very hot", "Hidden inside the walls", "Switched on and off often"],
@@ -177,10 +177,10 @@ PG.register("quiz", function (api) {
     { c: "x2", q: "Your coffee is too hot and you will drink it in 5 minutes. To have it coolest then, add the cold milk...", a: ["Just before drinking", "Right away", "It makes no difference", "Half now, half later"],
       why: "Hot things lose heat faster the hotter they are compared with the room. Keeping the coffee hotter for longer, by adding the milk last, lets it shed more heat, so it ends up colder." },
   ];
-  var TAGS = { e1: "Everyday physics", g1: "History, space, nature", e2: "Energy at home", h1: "Heat and pressure", h2: "Forces and structures", v1: "Factory energy", p: "From my projects", x1: "Trips up engineers", x2: "Even professors" };
+  var TAGS = { e1: "Everyday physics", g1: "General knowledge", e2: "Energy at home", h1: "Heat and pressure", h2: "Forces and structures", v1: "Factory energy", p: "From my projects", x1: "Trips up engineers", x2: "Even professors" };
   var LEVELS = [
-    { key: "e1", name: "Everyday physics most people get wrong", note: "Kettles, eggs, fridges and old windows. Simple things, surprising answers." },
-    { key: "g1", name: "Not engineering: history, space and nature", note: "No engineering at all. Pharaohs, dinosaurs, planets and maps that do not work the way you think." },
+    { key: "e1", name: "Everyday physics with a twist", note: "Kettles, eggs, fridges and old windows. Simple things, surprising answers." },
+    { key: "g1", name: "Not engineering: general knowledge", note: "No engineering at all. Pharaohs, dinosaurs, planets, maps and birthdays that do not work the way you think." },
     { key: "e2", name: "Energy at home", note: "Heat pumps, solar panels, batteries and washing machines, each with a twist." },
     { key: "h1", name: "Heat and pressure", note: "Boiling, freezing and frost, where intuition lets you down." },
     { key: "h2", name: "Forces and structures", note: "Ropes, ladders, brakes and springs that behave against your instinct." },
@@ -299,7 +299,7 @@ PG.register("quiz", function (api) {
     else if (answered && e.key === "Enter" && e.target !== nextBtn) { e.preventDefault(); next(); }
   });
 
-  api.info("<p>Short sets of surprising questions, from everyday physics and a no-engineering set on history, space and nature, to results that catch out professionals. No maths and no timer: just pick the answer you believe, then read why. On a keyboard, press <kbd>1</kbd> to <kbd>4</kbd> to answer and <kbd>Enter</kbd> for the next question.</p>");
+  api.info("<p>Short sets of surprising questions, from everyday physics and a general knowledge set with no engineering at all, to results that catch out professionals. No maths and no timer: just pick the answer you believe, then read why. On a keyboard, press <kbd>1</kbd> to <kbd>4</kbd> to answer and <kbd>Enter</kbd> for the next question.</p>");
   api.controls([
     { label: "Sets", onClick: showMap },
     { label: "Restart", onClick: function () { load(li, false); begin(); } }

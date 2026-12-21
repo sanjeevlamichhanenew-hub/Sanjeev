@@ -5,7 +5,7 @@ import json, math, os, html, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sanjeevlamichhane.com.np'
 M = json.load(open(os.path.join(R, '_tools', 'image-manifest.json')))
-VERSION = '20261221b'
+VERSION = '20261221c'
 EMAIL = 'sanjeevlamichhanenew@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275'
 UPDATED = 'December 2026'
@@ -1070,7 +1070,7 @@ def playground():
         <span class="pg-feature-badge">{ic('star')}Start here</span>
         <h2 id="pg-feature-h">Engineer's Quiz</h2>
         <p>Short sets of questions built to surprise, from kettles and pharaohs to bolts and bridges that catch out professors. One set has no engineering at all. No maths, no timer, and every answer comes with the reason.</p>
-        <ul class="pg-feature-sets"><li>Everyday physics</li><li>History, space and nature</li><li>Energy at home</li><li>Heat and pressure</li><li>Forces</li><li>Factory energy</li><li>My projects</li><li>Trips up engineers</li><li>Even professors</li></ul>
+        <ul class="pg-feature-sets"><li>Everyday physics</li><li>General knowledge</li><li>Energy at home</li><li>Heat and pressure</li><li>Forces</li><li>Factory energy</li><li>My projects</li><li>Trips up engineers</li><li>Even professors</li></ul>
         <button class="btn btn-light btn-sm" type="button" data-game="quiz">{ic('play')}Play the quiz</button>
       </div>
     </article>
@@ -1157,7 +1157,7 @@ Contact: {EMAIL} · LinkedIn: {LINKEDIN}
 ## Pages
 - [Home]({SITE}/)
 - [Résumé]({SITE}/cv.html) (PDF: {SITE}/files/Sanjeev_Lamichhane_CV.pdf)
-- [Playground]({SITE}/playground.html): eleven browser mini-games: three quick games for anyone (Crane Stack, Drone Dash, Gear Merge) and eight engineering games (rocket orbital mechanics, bridge builder with a live truss solver, counter-intuitive quiz in nine sets including one general set on history, space and nature, gear train puzzle, fin gate balance, go-kart time trial, bamboo hot press, hydraulic pipes).
+- [Playground]({SITE}/playground.html): eleven browser mini-games: three quick games for anyone (Crane Stack, Drone Dash, Gear Merge) and eight engineering games (rocket orbital mechanics, bridge builder with a live truss solver, counter-intuitive quiz in nine sets including one general knowledge set, gear train puzzle, fin gate balance, go-kart time trial, bamboo hot press, hydraulic pipes).
 '''
     open(R + '/llms.txt', 'w').write(llms)
 
