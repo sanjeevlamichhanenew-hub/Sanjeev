@@ -472,7 +472,7 @@
             if (order[xi] === 0) x.classList.add("right"); else if (x === b) x.classList.add("wrong");
           });
           var ok = oi === 0;
-          fEl.innerHTML = '<p class="qod-res ' + (ok ? "ok" : "no") + '">' + (ok ? ["Correct.", "Spot on.", "Yes, well spotted."][qn % 3] : ["Not quite.", "Not this time.", "Good guess, but no."][qn % 3] + " The right one is <b>" + esc(Q.a[0]) + "</b>.") + "</p><p>" + esc(Q.why) + "</p>" +
+          fEl.innerHTML = '<p class="qod-res ' + (ok ? "ok" : "no") + '">' + (ok ? ["Correct.", "Spot on.", "Yes, well spotted."][qn % 3] : ["Not quite.", "Not this time.", "Good guess, but no."][qn % 3] + " The right answer: <b>" + esc(Q.a[0]) + "</b>.") + "</p><p>" + esc(Q.why) + "</p>" +
             '<div class="qod-act"><a class="btn btn-light btn-sm" href="playground.html#quiz">Play the full quiz</a><button class="qod-more" type="button">Try another question</button></div>';
           $(".qod-more", fEl).addEventListener("click", function () { qn = (qn + 1) % QS.length; ask(qn, true); });
         });

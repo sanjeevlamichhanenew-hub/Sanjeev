@@ -269,7 +269,7 @@ PG.register("quiz", function (api) {
       if (streak === 3) api.callout("Great!", "great"); else if (streak === 5) api.callout("On fire!", "perfect");
       if (streak >= 3) api.pop(); } else { streak = 0; api.sfx("bad"); api.buzz(40); }
     var last = qi === round.length - 1;
-    fb.innerHTML = '<p class="qz-res ' + (ok ? "ok" : "no") + '">' + (ok ? (streak >= 3 ? pick(GOOD) + " " + streak + " in a row." : pick(GOOD)) : pick(MISS) + " The right one is <b>" + esc(rightText) + "</b>.") + "</p>" +
+    fb.innerHTML = '<p class="qz-res ' + (ok ? "ok" : "no") + '">' + (ok ? (streak >= 3 ? pick(GOOD) + " " + streak + " in a row." : pick(GOOD)) : pick(MISS) + " The right answer: <b>" + esc(rightText) + "</b>.") + "</p>" +
       "<p>" + esc(Q.why) + (Q.proj ? ' <a href="' + Q.proj + '">Read about the ' + esc(Q.pl) + "</a>." : "") + "</p>";
     nextBtn = document.createElement("button"); nextBtn.type = "button"; nextBtn.className = "btn btn-primary btn-sm qz-next";
     nextBtn.textContent = last ? "See my score" : "Next question";
