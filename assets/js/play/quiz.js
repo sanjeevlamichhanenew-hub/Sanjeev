@@ -23,6 +23,11 @@ PG.register("quiz", function (api) {
     { c: "e1", q: "You spin an egg on the table, stop it with a fingertip for a moment, then let go. If the egg is raw, it...", a: ["Starts turning again on its own", "Stays stopped, like a boiled egg", "Starts spinning the other way", "Wobbles, but cannot turn"],
       why: "Your finger stops the shell, but the liquid inside keeps swirling. When you let go, the moving yolk and white drag the shell round again. A boiled egg is solid, so it stays put. It is a handy kitchen test." },
 
+    { c: "e1", q: "Two identical cars, one black and one silver, stand in the same summer sun with the windows shut. How do the cabins compare?", a: ["The black car's cabin gets several degrees hotter", "Both cabins reach the same temperature", "The silver car gets hotter, because its metal flakes trap heat", "Only the dashboards differ, the air ends up the same"],
+      why: "Here the obvious answer is the right one. In tests at Lawrence Berkeley National Laboratory, the cabin air of a silver car stayed about 5 to 6 \u00b0C cooler than a black car's. The black paint reflected about 5% of the sunlight, the silver about 58%." },
+    { c: "e1", q: "A loaded cargo ship sails from the open sea into a freshwater river. With the same cargo, it sits...", a: ["A little lower in the water", "A little higher in the water", "At exactly the same level", "Lower, but only where the river is shallow"],
+      why: "Your instinct is right. Fresh water is less dense than sea water, so the ship has to push aside more of it to carry the same weight. Cargo ships have load lines painted on the hull, with a separate, higher mark for fresh water." },
+
     /* ---------- Easy: not engineering, the world is stranger than you think ---------- */
     { c: "g1", q: "Cleopatra lived closer in time to which of these?", a: ["The first Moon landing", "The building of the Great Pyramid", "The first stones raised at Stonehenge", "The invention of writing"],
       why: "The Great Pyramid was already about 2,500 years old when Cleopatra was born. The Moon landing came about 2,000 years after her. To her, the pyramids were ancient monuments." },
@@ -46,6 +51,11 @@ PG.register("quiz", function (api) {
       why: "The common Mercator map stretches places more the farther they are from the equator. Africa covers about 30 million km\u00b2, Greenland about 2 million." },
     { c: "g1", q: "To a botanist, which of these is a berry?", a: ["Banana", "Strawberry", "Raspberry", "Blackberry"],
       why: "A true berry grows from one flower's ovary with the seeds inside the flesh, so bananas, grapes and tomatoes count. Strawberries, raspberries and blackberries do not. A strawberry even wears its seeds on the outside." },
+
+    { c: "g1", q: "Which mountain's summit is the highest above sea level?", a: ["Mount Everest", "Mauna Kea, in Hawaii", "Chimborazo, in Ecuador", "K2"],
+      why: "Sometimes the famous answer is simply correct. Everest stands 8,849 m above sea level. Mauna Kea is taller if you measure from its base on the sea floor, and Chimborazo's top is farthest from the Earth's centre, but neither beats Everest above the sea." },
+    { c: "g1", q: "Which is older: the first sections of the Great Wall of China, or the Roman Colosseum?", a: ["The first Great Wall sections", "The Roman Colosseum", "They were built in the same century", "The Great Wall, but only by about 50 years"],
+      why: "No trick this time. The first walls were built in the 7th century BC and later joined up under the Qin dynasty. The Colosseum opened in 80 AD, roughly 700 years later. Most of the wall in photos is much younger, from the Ming dynasty." },
 
     /* ---------- Easy: energy at home ---------- */
     { c: "e2", q: "A heat pump uses 1 kWh of electricity on a mild winter day. How much heat can it put into the house?", a: ["About 3 to 4 kWh", "Exactly 1 kWh, nothing is free", "About 0.9 kWh, after losses", "About 20 kWh"],
@@ -83,6 +93,9 @@ PG.register("quiz", function (api) {
     { c: "h1", q: "Wet laundry is hung outside at -10 \u00b0C. Can it still dry?", a: ["Yes, the ice turns straight into vapour", "No, it just freezes solid", "Only once it thaws", "Only if it is windy"],
       why: "Ice can turn straight into vapour without melting, called sublimation. It is slow, but frozen laundry really does dry, and the same process causes freezer burn." },
 
+    { c: "h1", q: "Two identical cups of water go into the same freezer, one hot and one cold. In careful lab tests, which one cooled to 0 \u00b0C first?", a: ["The cold one", "The hot one", "Both at the same moment", "The hot one, but only in a very cold freezer"],
+      why: "You may have heard of the Mpemba effect, the claim that hot water freezes faster. When researchers from Imperial College London and Cambridge tested it with careful measurements in 2016, they found no evidence for it. The cold water got there first." },
+
     /* ---------- Hard: forces and structures ---------- */
     { c: "h2", q: "To start a quick turn to the left on a bike or motorbike at speed, the rider's hands first push the bars...", a: ["Briefly to the right", "To the left", "Straight, they only lean", "Down, to dip the front"],
       why: "Steering right for a moment pulls the wheels out from under you to the right, so the bike leans left, and the lean makes the turn. Motorcycle riders train this on purpose. It is called countersteering." },
@@ -101,6 +114,9 @@ PG.register("quiz", function (api) {
     { c: "h2", q: "Your car is stuck. You tie a rope tight from the car to a tree, then push sideways on the middle of the rope. The pull on the car is...", a: ["Much bigger than your push", "Exactly your push", "Half your push", "Zero, the push goes sideways"],
       why: "A nearly straight rope needs a huge tension to bend even slightly, so a modest sideways push on its middle becomes a much bigger pull along it. Pull the slack in, tie off and push again." },
 
+    { c: "h2", q: "From the top of a tall tower you drop a bowling ball and a tennis ball at the same moment. Which hits the ground first?", a: ["The bowling ball", "They land at exactly the same time", "The tennis ball, because it has less inertia", "The tennis ball, because it has less weight to carry"],
+      why: "Galileo showed that weight alone does not make things fall faster, and in a vacuum the two would land together. In real air, drag slows the light tennis ball far more than the heavy bowling ball, so from a tall tower the bowling ball clearly wins." },
+
     /* ---------- Very hard: factory energy (the industrial energy work I do) ---------- */
     { c: "v1", q: "Which of these uses the most electricity in the world?", a: ["Electric motors", "Lighting", "Computers and data centres", "Electric heaters"],
       why: "Motors drive pumps, fans, compressors and conveyors everywhere, and use about 45% of the world's electricity. That is why so many energy audit savings start with motors." },
@@ -116,6 +132,9 @@ PG.register("quiz", function (api) {
       why: "Up to 80 to 93% of a compressor's electricity turns into heat. A well-designed heat recovery system can capture 50 to 90% of that for space or water heating instead of blowing it outside." },
     { c: "v1", q: "A condensing gas boiler reaches its best efficiency only when...", a: ["The water returning to it is cool", "It runs flat out at full power", "The water leaving it is very hot", "It is switched off at night"],
       why: "It squeezes extra heat out of the steam in its flue gas, but only when the return water is cool enough, below about 55 \u00b0C, to condense that steam. With hot return water it works like an old, non-condensing boiler." },
+
+    { c: "v1", q: "A factory lowers its compressed air pressure by 1 bar and every tool still works fine. Does that save electricity?", a: ["Yes, about 7% of the compressor's energy", "No, the compressor draws the same power", "No, it runs longer, so it uses more", "Only if the compressor is brand new"],
+      why: "Yes, and it is one of the cheapest fixes in a plant. Compressor makers such as Atlas Copco put the saving at about 7% for each bar lower. Many plants run at a higher pressure than any tool needs, simply out of habit." },
 
     /* ---------- Very hard: ideas behind my projects ---------- */
     { c: "p", q: "How does a laser turn a plastic film called polyimide into graphene, with no chemicals?", a: ["The heat drives off other atoms and the carbon rearranges", "It pulls carbon out of the air onto the film", "The film melts and cools into a carbon crystal", "The light knocks carbon atoms into a flat layer"],
@@ -134,6 +153,9 @@ PG.register("quiz", function (api) {
       why: "Bamboo's strength comes from long fibres running along the stem, a little like steel bars in concrete. Across the grain only the softer material between the fibres holds, and it splits easily. Panels have to be designed around that.", proj: P + "bamboo-panel-machine.html", pl: "Bamboo Panel Machine" },
     { c: "p", q: "Why can a plastic injection molding machine reuse shredded bottle caps but not old epoxy parts?", a: ["Caps melt again, epoxy never remelts", "Epoxy melts too fast to mold", "Caps are made from recycled epoxy", "Epoxy damages the machine's heater"],
       why: "Thermoplastics like the HDPE and PP in caps soften when heated and set when cooled, again and again. Thermosets such as epoxy cure permanently, so heating only burns them.", proj: P + "injection-molding-machine.html", pl: "Injection Molding Machine" },
+
+    { c: "p", q: "To turn a plastic film into graphene with a laser, what does the laser need around it?", a: ["Nothing special, ordinary room air", "A vacuum chamber", "A chamber of pure argon gas", "A chamber of hydrogen gas"],
+      why: "No special chamber at all. In the 2014 paper that introduced laser-induced graphene, every laser run was done in ordinary room air. That is a big part of why the method is so cheap and quick.", proj: P + "lig-supercapacitor.html", pl: "graphene supercapacitors" },
 
     /* ---------- Expert: trips up engineers ---------- */
     { c: "x1", q: "Can adding insulation to a thin hot pipe or wire make it lose more heat?", a: ["Yes, below a critical thickness", "No, insulation always cuts heat loss", "Only if the insulation is wet", "Only for metal insulation"],
@@ -156,6 +178,9 @@ PG.register("quiz", function (api) {
       why: "Steel that bends happily when warm can snap like glass below a certain temperature, and a welded hull gives a crack an unbroken path. Failures like this started decades of research into fracture toughness." },
     { c: "x1", q: "A transformer on 50 Hz mains hums. What is the pitch of the hum?", a: ["100 Hz, twice the mains", "50 Hz, the same as the mains", "25 Hz, half the mains", "No fixed pitch at all"],
       why: "The iron core changes length a tiny bit whenever it is magnetised, whichever way the field points. That peaks twice in every cycle, so 50 Hz mains gives a 100 Hz hum, and 60 Hz gives 120 Hz." },
+
+    { c: "x1", q: "A sealed fizzy drink can is under pressure. Which stress in its thin wall is bigger?", a: ["The stress around the can", "The stress along the can's length", "Both are exactly the same", "Neither, the pressure only pushes on the ends"],
+      why: "The textbook answer holds. In a thin cylinder under pressure, the stress around the circumference is twice the stress along its length. That is why an overpressured pipe, or a sausage in a pan, splits along its length." },
 
     /* ---------- Expert: even professors get these ---------- */
     { c: "x2", q: "You are in a small boat on a pond and throw a heavy iron anchor overboard. The pond's water level...", a: ["Drops slightly", "Rises slightly", "Stays exactly the same", "Rises, then falls back"],
@@ -233,13 +258,18 @@ PG.register("quiz", function (api) {
     hud();
     var h = card.querySelector(".qz-q"); if (h) h.focus({ preventScroll: true });
   }
+  /* feedback lines rotate so the same phrase does not repeat after every answer */
+  var GOOD = ["Correct.", "Right.", "Yes, well spotted.", "Spot on.", "That's it."],
+    MISS = ["Not quite.", "Not this time.", "Good guess, but no.", "Close, but no.", "Not this one."], fbN = 0;
+  var fbStart = Math.floor(Math.random() * 5);
+  function pick(list) { return list[(fbStart + fbN++) % list.length]; }
   function result(ok, rightText) {
     var Q = round[qi];
     if (ok) { score++; streak++; bestStreak = Math.max(bestStreak, streak); api.sfx(streak >= 2 ? "combo" : "good", streak);
       if (streak === 3) api.callout("Great!", "great"); else if (streak === 5) api.callout("On fire!", "perfect");
       if (streak >= 3) api.pop(); } else { streak = 0; api.sfx("bad"); api.buzz(40); }
     var last = qi === round.length - 1;
-    fb.innerHTML = '<p class="qz-res ' + (ok ? "ok" : "no") + '">' + (ok ? (streak >= 3 ? "Correct, " + streak + " in a row." : "Correct.") : "Surprising, right? The answer is " + esc(rightText) + ".") + "</p>" +
+    fb.innerHTML = '<p class="qz-res ' + (ok ? "ok" : "no") + '">' + (ok ? (streak >= 3 ? pick(GOOD) + " " + streak + " in a row." : pick(GOOD)) : pick(MISS) + " The right one is <b>" + esc(rightText) + "</b>.") + "</p>" +
       "<p>" + esc(Q.why) + (Q.proj ? ' <a href="' + Q.proj + '">Read about the ' + esc(Q.pl) + "</a>." : "") + "</p>";
     nextBtn = document.createElement("button"); nextBtn.type = "button"; nextBtn.className = "btn btn-primary btn-sm qz-next";
     nextBtn.textContent = last ? "See my score" : "Next question";

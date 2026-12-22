@@ -34,7 +34,7 @@
 
   /* ---------- Scroll: progress bar, header, back-to-top, gears ---------- */
   var bar = $(".progress span"), header = $(".site-header"), toTop = $(".to-top");
-  var gears = $$(".gears .g"), ticking = false;
+  var ticking = false;
   function onScroll() {
     var y = window.scrollY, h = doc.scrollHeight - window.innerHeight;
     if (bar) bar.style.transform = "scaleX(" + (h > 0 ? y / h : 0) + ")";
@@ -46,23 +46,31 @@
   onScroll();
   if (toTop) toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); });
 
-  /* Gears: meshing rotation driven by time + scroll; drag to spin with inertia */
+  /* Gears: a planetary gearbox around the portrait. The ring is fixed, the carrier turns, the
+     sun (behind the photo) turns faster the same way and the planets spin backwards as they orbit.
+     Drag a planet round the photo; scrolling and pointer movement give it a push. */
   var gearSvg = $(".gears");
-  if (gears.length && gearSvg) {
-    var angle = 0, idle = reduceMotion ? 0 : 0.12, boost = 0, vel = 0, lastY = window.scrollY, visible = true, running = false, drag = null;
+  if (gearSvg && gearSvg.getAttribute("data-zs")) {
+    var Zs = +gearSvg.getAttribute("data-zs"), Zp = +gearSvg.getAttribute("data-zp"), Zr = +gearSvg.getAttribute("data-zr"),
+      Np = +gearSvg.getAttribute("data-n"), Rc = +gearSvg.getAttribute("data-rc");
+    var pS = 360 / Zs, pP = 360 / Zp, sunEl = $(".pg-sun", gearSvg), planetEls = $$(".pg-planet", gearSvg);
+    var carrier = 0, idle = reduceMotion ? 0 : 0.06, boost = 0, vel = 0, lastY = window.scrollY, visible = true, running = false, drag = null;
     var hero = $(".hero"), hint = $(".gear-hint");
     var paint = function () {
-      gears.forEach(function (g) {
-        var r = parseFloat(g.getAttribute("data-ratio")) || 1;
-        g.setAttribute("transform", "rotate(" + (angle * r).toFixed(2) + ")");
+      var sun = carrier * (1 + Zr / Zs);
+      if (sunEl) sunEl.setAttribute("transform", "rotate(" + sun.toFixed(3) + ")");
+      planetEls.forEach(function (g, k) {
+        var phi = carrier + k * 360 / Np, rad = phi * Math.PI / 180;
+        var spin = (phi + 180) - pP * (0.5 - (phi - sun) / pS);
+        g.setAttribute("transform", "translate(" + (Rc * Math.cos(rad)).toFixed(2) + "," + (Rc * Math.sin(rad)).toFixed(2) + ") rotate(" + spin.toFixed(3) + ")");
       });
     };
     var spin = function () {
       if (!visible && !drag) { running = false; return; }
       var y = window.scrollY;
-      if (!reduceMotion) { boost += Math.abs(y - lastY) * 0.02; }
+      if (!reduceMotion) boost += Math.abs(y - lastY) * 0.008;
       lastY = y; boost *= 0.94;
-      if (!drag) { angle += idle + boost + vel; vel *= 0.955; if (Math.abs(vel) < 0.01) vel = 0; }
+      if (!drag) { carrier += idle + boost + vel; vel *= 0.96; if (Math.abs(vel) < 0.004) vel = 0; }
       paint();
       if (reduceMotion && !drag && !vel) { running = false; return; }
       requestAnimationFrame(spin);
@@ -71,18 +79,14 @@
     if ("IntersectionObserver" in window && hero) {
       new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible && !reduceMotion) kick(); }).observe(hero);
     }
-    if (hero && !reduceMotion) hero.addEventListener("pointermove", function () { boost = Math.min(boost + 0.25, 3); });
+    if (hero && !reduceMotion) hero.addEventListener("pointermove", function () { boost = Math.min(boost + 0.08, 1.2); });
     try { if (localStorage.getItem("gearsDragged") && hint) hint.classList.add("hide"); } catch (e) {}
+    var centre = function () { var r = gearSvg.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, s: r.width / 420 }; };
     var ang = function (ev) { return Math.atan2(ev.clientY - drag.cy, ev.clientX - drag.cx) * 180 / Math.PI; };
     gearSvg.addEventListener("pointerdown", function (ev) {
-      var best = null, bestD = Infinity;
-      gears.forEach(function (g) {
-        var r = g.parentNode.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        var d = Math.hypot(ev.clientX - cx, ev.clientY - cy) / (r.width / 2);
-        if (d < bestD) { bestD = d; best = { cx: cx, cy: cy, ratio: parseFloat(g.getAttribute("data-ratio")) || 1 }; }
-      });
-      if (!best || bestD > 1.15) return;
-      drag = best; drag.prev = ang(ev); drag.id = ev.pointerId; vel = 0;
+      var c = centre(), dist = Math.hypot(ev.clientX - c.x, ev.clientY - c.y) / c.s;
+      if (dist < 140 || dist > 235) return;  /* the photo itself is not a handle */
+      drag = { cx: c.x, cy: c.y, id: ev.pointerId }; drag.prev = ang(ev); vel = 0;
       gearSvg.classList.add("dragging");
       try { gearSvg.setPointerCapture(ev.pointerId); } catch (e) {}
       if (hint) hint.classList.add("hide");
@@ -93,13 +97,13 @@
       if (!drag || ev.pointerId !== drag.id) return;
       var a = ang(ev), d = a - drag.prev;
       if (d > 180) d -= 360; if (d < -180) d += 360;
-      drag.prev = a; angle += d / drag.ratio; vel = vel * 0.5 + (d / drag.ratio) * 0.5;
+      drag.prev = a; carrier += d; vel = vel * 0.5 + d * 0.5;
       if (reduceMotion) paint();
     });
     var end = function () { if (!drag) return; drag = null; gearSvg.classList.remove("dragging"); if (reduceMotion) vel = 0; kick(); };
     gearSvg.addEventListener("pointerup", end);
     gearSvg.addEventListener("pointercancel", end);
-    kick();
+    paint(); kick();
   }
 
   /* ---------- Reveal on scroll + count-up ---------- */
@@ -468,7 +472,7 @@
             if (order[xi] === 0) x.classList.add("right"); else if (x === b) x.classList.add("wrong");
           });
           var ok = oi === 0;
-          fEl.innerHTML = '<p class="qod-res ' + (ok ? "ok" : "no") + '">' + (ok ? "Correct, nicely spotted." : "Surprising, right? The answer is " + esc(Q.a[0]).replace(/^./, function (c) { return c.toLowerCase(); }) + ".") + "</p><p>" + esc(Q.why) + "</p>" +
+          fEl.innerHTML = '<p class="qod-res ' + (ok ? "ok" : "no") + '">' + (ok ? ["Correct.", "Spot on.", "Yes, well spotted."][qn % 3] : ["Not quite.", "Not this time.", "Good guess, but no."][qn % 3] + " The right one is <b>" + esc(Q.a[0]) + "</b>.") + "</p><p>" + esc(Q.why) + "</p>" +
             '<div class="qod-act"><a class="btn btn-light btn-sm" href="playground.html#quiz">Play the full quiz</a><button class="qod-more" type="button">Try another question</button></div>';
           $(".qod-more", fEl).addEventListener("click", function () { qn = (qn + 1) % QS.length; ask(qn, true); });
         });

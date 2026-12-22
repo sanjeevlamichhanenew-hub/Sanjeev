@@ -5,7 +5,7 @@ import json, math, os, html, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sanjeevlamichhane.com.np'
 M = json.load(open(os.path.join(R, '_tools', 'image-manifest.json')))
-VERSION = '20261221d'
+VERSION = '20261222a'
 EMAIL = 'sanjeevlamichhanenew@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275'
 UPDATED = 'December 2026'
@@ -115,28 +115,56 @@ def gear(cx, cy, n, m, rot0, ratio, cls, spokes=5):
             f'<g transform="rotate({rot0:.2f})"><path d="{d}"/><circle r="{rim:.1f}"/>{sp}'
             f'<circle r="{m*1.8:.1f}"/><circle r="{m*0.7:.1f}"/></g></g></g>')
 
-def gears_svg():
-    NA, mA = 30, 12; rA = NA * mA / 2           # 180
-    NB, NC = 12, 9
-    cxA, cyA = 236, 196
+# Planetary gearbox around the portrait: the photo sits on the sun gear, four planets orbit it
+# inside a fixed ring gear. Tooth counts satisfy Zr = Zs + 2 Zp and (Zs + Zr) / N is whole, so
+# every planet meshes with both the sun and the ring. site.js turns the carrier; the same
+# formulas place the first frame here so the picture is right before any script runs.
+PG_M, PG_ZS, PG_ZP, PG_ZR, PG_N = 7, 44, 8, 60, 4
+
+def ring_path(n, r, depth):
+    """Internal gear: teeth point inward. Tooth centres sit at k * 360/n."""
+    pts = []
+    step = 2 * math.pi / n
+    ri, ro = r - depth / 2, r + depth / 2
+    for k in range(n):
+        a = k * step
+        for frac, rad in ((-0.25, ro), (-0.15, ri), (0.15, ri), (0.25, ro)):
+            ang = a + frac * step
+            pts.append((rad * math.cos(ang), rad * math.sin(ang)))
+    return 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts) + ' Z'
+
+def planet_state(c):
+    """Carrier angle c (deg) -> sun angle and each planet's (orbit angle, spin angle). Ring fixed."""
+    zs, zp, zr, n = PG_ZS, PG_ZP, PG_ZR, PG_N
+    ps, pp = 360 / zs, 360 / zp
+    sun = c * (1 + zr / zs)
     out = []
-    phi_b = math.radians(140); phi_c = math.radians(-35)
-    rB, rC = NB * mA / 2, NC * mA / 2
-    bx, by = cxA + (rA + rB) * math.cos(phi_b), cyA + (rA + rB) * math.sin(phi_b)
-    cx_, cy_ = cxA + (rA + rC) * math.cos(phi_c), cyA + (rA + rC) * math.sin(phi_c)
-    rotA = 0
-    def phase(phi_deg, nb):  # rotation so that a gap of the driven gear faces gear A's tooth
-        return phi_deg + 180 - 0.5 * 360 / nb
-    # gear A tooth at phi requires rotA = phi mod pitch; approximate by aligning teeth to phi_b
-    rotA = math.degrees(phi_b) % (360 / NA)
-    out.append(f'<circle cx="{cxA}" cy="{cyA}" r="{rA}" fill="none" stroke-dasharray="2 6"/>')
-    out.append(gear(cxA, cyA, NA, mA, rotA, 1, '', 6))
-    out.append(gear(bx, by, NB, mA, phase(140, NB), -NA / NB, 'g-accent', 4))
-    out.append(gear(cx_, cy_, NC, mA, phase(-35, NC) + (-35 - rotA) * 0, -NA / NC, '', 3))
-    # centre lines
-    out.append(f'<path d="M{cxA-215},{cyA}H{cxA+215}M{cxA},{cyA-215}V{cyA+215}" stroke-dasharray="14 4 2 4" opacity=".7"/>')
+    for k in range(n):
+        phi = c + k * 360 / n
+        out.append((phi, (phi + 180) - pp * (0.5 - (phi - sun) / ps)))
+    return sun, out
+
+def gears_svg():
+    m, zs, zp, zr = PG_M, PG_ZS, PG_ZP, PG_ZR
+    rs, rp, rr = m * zs / 2, m * zp / 2, m * zr / 2
+    d = m * 1.9
+    sun, planets = planet_state(0)
+    # ring phase so planet 0 sits in a ring tooth gap at the start (the others follow from the tooth counts)
+    phi0, tp0 = planets[0]
+    ring_phase = phi0 - (360 / zr) * ((phi0 - tp0) / (360 / zp) - 0.5)
+    out = [f'<circle r="{rr + d / 2 + 7:.1f}" class="pg-rim"/>',
+           f'<g transform="rotate({ring_phase:.3f})"><path class="pg-ring" d="{ring_path(zr, rr, d)}"/></g>',
+           f'<circle r="{rs + rp:.1f}" class="pg-orbit" stroke-dasharray="2 7"/>',
+           f'<g class="pg-sun g-accent" transform="rotate({sun:.3f})"><path d="{gear_path(zs, rs, d, 0)}"/></g>']
+    for k, (phi, tp) in enumerate(planets):
+        x, y = (rs + rp) * math.cos(math.radians(phi)), (rs + rp) * math.sin(math.radians(phi))
+        spokes = ''.join(f'<line x1="0" y1="0" x2="{(rp - m * 1.6) * math.cos(2 * math.pi * q / 3):.1f}" y2="{(rp - m * 1.6) * math.sin(2 * math.pi * q / 3):.1f}"/>' for q in range(3))
+        cls = 'pg-planet g-accent pg-lead' if k == 0 else 'pg-planet'
+        out.append(f'<g class="{cls}" data-k="{k}" transform="translate({x:.2f},{y:.2f}) rotate({tp:.3f})">'
+                   f'<path d="{gear_path(zp, rp, d, 0)}"/><circle r="{rp - m * 1.6:.1f}"/>{spokes}<circle r="{m * 0.7:.1f}"/></g>')
+    meta = f'data-zs="{zs}" data-zp="{zp}" data-zr="{zr}" data-n="{PG_N}" data-rc="{rs + rp:.2f}"'
     return ('<svg class="gears" viewBox="0 0 420 420" fill="none" stroke="currentColor" stroke-width="1.2" '
-            'aria-hidden="true" focusable="false" style="overflow:visible">' + ''.join(out) + '</svg>')
+            f'aria-hidden="true" focusable="false" style="overflow:visible" {meta}><g transform="translate(210,210)">' + ''.join(out) + '</g></svg>')
 
 # ---------------------------------------------------------------- page chrome
 NAV = [('about', 'About'), ('research', 'Research'), ('projects', 'Projects'), ('experience', 'Experience'), ('skills', 'Skills'), ('contact', 'Contact')]
@@ -432,7 +460,8 @@ TOUR = [
 ]
 
 SHOWCASE = ['Cleopatra lived closer', 'A 100 W computer and a 100 W electric heater', 'When is an electric kettle', 'A heat pump uses 1 kWh',
-            'You flick drops of water onto two pans', 'The air stays at +3', 'You are in a small boat on a pond', 'You stir a cup of tea', 'Tyrannosaurus rex lived closer']
+            'You flick drops of water onto two pans', 'The air stays at +3', 'You are in a small boat on a pond', 'You stir a cup of tea', 'Tyrannosaurus rex lived closer',
+            'Two identical cars, one black', 'From the top of a tall tower']
 
 def showcase():
     import re
