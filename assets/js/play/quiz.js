@@ -204,7 +204,7 @@ PG.register("quiz", function (api) {
   ];
   var TAGS = { e1: "Everyday physics", g1: "General knowledge", e2: "Energy at home", h1: "Heat and pressure", h2: "Forces and structures", v1: "Factory energy", p: "From my projects", x1: "Trips up engineers", x2: "Even professors" };
   var LEVELS = [
-    { key: "e1", name: "Everyday physics with a twist", note: "Kettles, eggs, fridges and old windows. Simple things, surprising answers." },
+    { key: "e1", name: "Everyday physics with a twist", note: "Kettles, eggs, fridges and old windows. Simple things, with a catch in some of them." },
     { key: "g1", name: "Not engineering: general knowledge", note: "No engineering at all. Pharaohs, dinosaurs, planets, maps and birthdays that do not work the way you think." },
     { key: "e2", name: "Energy at home", note: "Heat pumps, solar panels, batteries and washing machines, each with a twist." },
     { key: "h1", name: "Heat and pressure", note: "Boiling, freezing and frost, where intuition lets you down." },
@@ -216,7 +216,7 @@ PG.register("quiz", function (api) {
   ];
   var PER = 6;
   var T = api.track({ seq: false, tiers: [
-    { name: "Easy", note: "Everyday surprises, plus one set with no engineering at all. No maths, no timer.", levels: LEVELS.slice(0, 3) },
+    { name: "Easy", note: "Everyday physics, plus one set with no engineering at all. No maths, no timer.", levels: LEVELS.slice(0, 3) },
     { name: "Hard", note: "Heat, pressure and forces.", levels: LEVELS.slice(3, 5) },
     { name: "Very hard", note: "Real industrial energy, and the ideas behind my projects.", levels: LEVELS.slice(5, 7) },
     { name: "Expert", note: "Counter-intuitive results that catch out professionals.", levels: LEVELS.slice(7) }
@@ -329,7 +329,7 @@ PG.register("quiz", function (api) {
     else if (answered && e.key === "Enter" && e.target !== nextBtn) { e.preventDefault(); next(); }
   });
 
-  api.info("<p>Short sets of surprising questions, from everyday physics and a general knowledge set with no engineering at all, to results that catch out professionals. No maths and no timer: just pick the answer you believe, then read why. On a keyboard, press <kbd>1</kbd> to <kbd>4</kbd> to answer and <kbd>Enter</kbd> for the next question.</p>");
+  api.info("<p>Short sets of questions, from everyday physics and a general knowledge set with no engineering at all, to results that catch out professionals. No maths and no timer: just pick the answer you believe, then read why. On a keyboard, press <kbd>1</kbd> to <kbd>4</kbd> to answer and <kbd>Enter</kbd> for the next question.</p>");
   api.controls([
     { label: "Sets", onClick: showMap },
     { label: "Restart", onClick: function () { load(li, false); begin(); } }

@@ -437,7 +437,7 @@ GAMES = [
  dict(id='bridge', title='Bridge Builder', kind='Structures', art='bridge', time='12 levels', proj=('go-kart', 'Chassis FEA'),
       max=36, pitch='Build a truss and send a truck across. Watch it bend, and see exactly which member fails and why.'),
  dict(id='quiz', title="Engineer's Quiz", kind='Quiz', art='quiz', time='9 sets', proj=None, note='Every answer explained',
-      max=27, pitch='Questions built to surprise, from kettles and pharaohs to results that catch out professors. One set has no engineering at all. No maths.'),
+      max=27, pitch='Kettles, pharaohs and results that catch out professors. Some answers have a twist, some are exactly what you think. One set has no engineering at all. No maths.'),
  dict(id='gear-train', title='Gear Train', kind='Puzzle', art='gears', time='16 levels', proj=('go-kart', 'FireBall 2.0 drivetrain'),
       max=48, pitch='Link the motor to the output at the right speed. Expert levels have you design compound and planetary gearboxes.'),
  dict(id='balance', title='Fin Gate Balance', kind='Physics', art='balance', time='12 levels', proj=('fin-gate', 'Automatic Fin Gate'),
@@ -1063,7 +1063,7 @@ def playground():
              "gamePlatform": "Web browser", "url": f"{SITE}/playground.html#{g['id']}", "author": {"@id": SITE + "/#person"}}} for i, g in enumerate(GAMES)]},
         PERSON]}
     out = head('Playground: engineering mini-games | Sanjeev Lamichhane',
-               'Eleven browser games by Sanjeev Lamichhane, from a surprising quiz and quick one-thumb games to a rocket on real orbits and a live bridge solver.',
+               'Eleven browser games by Sanjeev Lamichhane, from a quiz with a twist and quick one-thumb games to a rocket on real orbits and a live bridge solver.',
                'playground.html', pre, og_image='assets/img/og-playground.jpg', jsonld=ld)
     out += header(pre, page='playground')
     def card(g):
@@ -1102,7 +1102,7 @@ def playground():
       <div>
         <span class="pg-feature-badge">{ic('star')}Start here</span>
         <h2 id="pg-feature-h">Engineer's Quiz</h2>
-        <p>Short sets of questions built to surprise, from kettles and pharaohs to bolts and bridges that catch out professors. One set has no engineering at all. No maths, no timer, and every answer comes with the reason.</p>
+        <p>Short sets of questions, some with a twist and some where your first instinct is right. From kettles and pharaohs to bolts and bridges that catch out professors. One set has no engineering at all. No maths, no timer, and every answer comes with the reason.</p>
         <ul class="pg-feature-sets"><li>Everyday physics</li><li>General knowledge</li><li>Energy at home</li><li>Heat and pressure</li><li>Forces</li><li>Factory energy</li><li>My projects</li><li>Trips up engineers</li><li>Even professors</li></ul>
         <button class="btn btn-light btn-sm" type="button" data-game="quiz">{ic('play')}Play the quiz</button>
       </div>
