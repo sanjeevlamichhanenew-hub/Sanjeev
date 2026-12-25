@@ -444,7 +444,8 @@ a.contact-line:hover > svg { transform: translateX(3px); color: var(--accent); }
 /* ---------- Footer (drawing title block) ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 56px 0 40px; background: var(--bg); }
 .footer-top { display: grid; gap: 32px; margin-bottom: 40px; }
-@media (min-width: 860px) { .footer-top { grid-template-columns: 1.4fr 1fr 1fr; } }
+@media (min-width: 560px) and (max-width: 859px) { .footer-top { grid-template-columns: 1fr 1fr; } .footer-top > :first-child { grid-column: 1 / -1; } }
+@media (min-width: 860px) { .footer-top { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
 .footer-h { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 14px; }
 .footer-top ul { list-style: none; display: grid; gap: 8px; }
 .footer-top a { color: var(--ink-2); font-size: 15px; }
@@ -1230,3 +1231,10 @@ html[data-theme="dark"] .lv-tier-stars { color: #ffc94d; }
 .pg-feature-sets li { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); font-size: 13px; color: #dce9f6; }
 @media (max-width: 759px) { .pg-feature .teaser-art { aspect-ratio: 16 / 6; } }
 .pg-feature .game-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+
+/* Extras page: games and study notes */
+@media (min-width: 680px) { .games.extras-grid { grid-template-columns: repeat(2, 1fr); max-width: 880px; } }
+.extras-grid .game-title a { color: inherit; }
+.extras-grid .game-title a:hover { color: var(--accent-ink); }
+.extras-grid .game-open { text-decoration: none; }
+.extras-grid .game-foot .btn svg { width: 14px; height: 14px; }

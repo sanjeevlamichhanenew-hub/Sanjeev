@@ -21,5 +21,6 @@ Contact: sanjeevlamichhanenew@gmail.com · LinkedIn: https://www.linkedin.com/in
 ## Pages
 - [Home](https://sanjeevlamichhane.com.np/)
 - [Résumé](https://sanjeevlamichhane.com.np/cv.html) (PDF: https://sanjeevlamichhane.com.np/files/Sanjeev_Lamichhane_CV.pdf)
+- [Extras](https://sanjeevlamichhane.com.np/extras.html): a separate page that groups the games and the study notes below.
 - [Playground](https://sanjeevlamichhane.com.np/playground.html): eleven browser mini-games: three quick games for anyone (Crane Stack, Drone Dash, Gear Merge) and eight engineering games (rocket orbital mechanics, bridge builder with a live truss solver, counter-intuitive quiz in nine sets including one general knowledge set, gear train puzzle, fin gate balance, go-kart time trial, bamboo hot press, hydraulic pipes).
 - [Study notes: Data centers for mechanical engineers](https://sanjeevlamichhane.com.np/notes/data-centers.html): Sanjeev's interactive study notes on data center heat, cooling, power, grid, buildings, rules, reliability and cost, built with AI tools and checked by Sanjeev.

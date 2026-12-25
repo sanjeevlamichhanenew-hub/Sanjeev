@@ -5,7 +5,7 @@ import json, math, os, html, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sanjeevlamichhane.com.np'
 M = json.load(open(os.path.join(R, '_tools', 'image-manifest.json')))
-VERSION = '20261222a'
+VERSION = '20261225a'
 EMAIL = 'sanjeevlamichhanenew@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/sanjeev-lamichhane-658a1b275'
 UPDATED = 'December 2026'
@@ -60,6 +60,7 @@ P = {
  'star': '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
  'pause': '<path d="M8 5v14M16 5v14"/>',
  'refresh': '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
+ 'grid': '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
 }
 def ic(name, cls=''):
     c = f' class="{cls}"' if cls else ''
@@ -211,8 +212,8 @@ def head(title, desc, path, pre='', og_image='assets/img/og-card.jpg', extra='',
 
 def header(pre='', home=False, page=''):
     base = '' if home else f'{pre}index.html'
-    cur = ' aria-current="page" class="active"' if page == 'playground' else ''
-    play = f'<a href="{pre}playground.html"{cur}>{ic("gamepad")}Playground</a>'
+    cur = ' aria-current="page" class="active"' if page in ('extras', 'playground') else ''
+    play = f'<a href="{pre}extras.html"{cur}>{ic("grid")}Extras</a>'
     links = ''.join(f'<li><a href="{base}#{i}">{t}</a></li>' for i, t in NAV) + f'<li class="nav-play">{play}</li>'
     mlinks = ''.join(f'<a href="{base}#{i}">{t}</a>' for i, t in NAV) + play + f'<a href="{pre}cv.html">Résumé / CV</a>'
     return f'''<body>
@@ -249,8 +250,11 @@ def footer(pre='', sheet='1 OF 1', title='PORTFOLIO'):
         <li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="{pre}cv.html">Résumé / CV</a></li>
         <li><a href="{base}#contact">Contact form</a></li>
-        <li><a href="{pre}playground.html">Playground</a></li>
-        <li><a href="{pre}notes/data-centers.html">Study notes</a></li>
+      </ul></div>
+      <div><p class="footer-h">Extras</p><ul>
+        <li><a href="{pre}extras.html">All extras</a></li>
+        <li><a href="{pre}playground.html">Playground: 11 games</a></li>
+        <li><a href="{pre}notes/data-centers.html">Study notes: data centers</a></li>
       </ul></div>
     </div>
     <div class="titleblock" aria-hidden="true">
@@ -389,6 +393,10 @@ def art(kind):
                 '<path d="M50 50 C 52 14, 116 10, 124 50" fill="none" stroke="#ffb02e" stroke-width="2" stroke-dasharray="3 3"/>'
                 '<circle cx="50" cy="50" r="4" fill="#3d9bff" stroke="none"/><circle cx="124" cy="50" r="4" fill="#ff6b4a" stroke="none"/>'
                 '<g class="rk-fly"><path d="M0 -4 L9 0 L0 4 L2 0 Z" fill="#fff" stroke="none" transform="translate(84 21) rotate(8)"/></g></svg>')
+    if kind == 'rack':
+        return ('<svg class="art" viewBox="0 0 160 100" aria-hidden="true"><rect class="ln" x="8" y="10" width="144" height="80" rx="6"/>'
+                + ''.join(f'<rect x="{30+i*28}" y="18" width="20" height="64" rx="2"/><path class="ln" d="M{33+i*28} 30h14M{33+i*28} 42h14M{33+i*28} 54h14M{33+i*28} 66h14"/>' for i in range(4))
+                + '<path class="pipe" d="M14 86H146"/><path class="flow" d="M14 86H146"/></svg>')
     if kind == 'quiz':
         return ('<svg class="art" viewBox="0 0 160 100" aria-hidden="true"><rect class="ln" x="30" y="16" width="100" height="68" rx="8"/>'
                 '<text x="80" y="64" text-anchor="middle" class="q">?</text></svg>')
@@ -534,7 +542,7 @@ def home():
         <div class="paths" role="group" aria-label="Pick a route through the site">
           <a class="path path-cv" href="cv.html">{ic('file')}<span><b>Just the CV</b><small>One page, PDF download</small></span></a>
           <button class="path" type="button" data-tour-start>{ic('route')}<span><b>60-second tour</b><small>The highlights, step by step</small></span></button>
-          <a class="path" href="playground.html">{ic('gamepad')}<span><b>Explore &amp; play</b><small>11 small browser games</small></span></a>
+          <a class="path" href="extras.html">{ic('grid')}<span><b>Extras</b><small>Games and study notes</small></span></a>
         </div>
       </div>
       <div class="hero-visual">
@@ -1086,6 +1094,7 @@ def playground():
     out += f'''<main id="main">
 <section class="pg-hero">
   <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>{ic('chev')}<a href="extras.html">Extras</a>{ic('chev')}<span aria-current="page">Playground</span></nav>
     <span class="eyebrow">{ic('gamepad')}Playground</span>
     <h1>Engineering <span class="name-accent">mini-games</span></h1>
     <p class="lead">Eleven small games, every level open. Start with the quiz. The quick games need no engineering, and the engineering ones run real physics.</p>
@@ -1141,6 +1150,51 @@ def playground():
     out = out.replace('</body>', f'<script src="assets/js/play/core.js?v={VERSION}" defer></script>\n</body>')
     open(R + '/playground.html', 'w').write(out)
 
+def extras():
+    pre = ''
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": SITE + "/extras.html#page", "url": SITE + "/extras.html",
+         "name": "Extras: games and study notes by Sanjeev Lamichhane", "isPartOf": {"@id": SITE + "/#site"}, "author": {"@id": SITE + "/#person"}},
+        PERSON]}
+    out = head('Extras: games and study notes | Sanjeev Lamichhane',
+               'Extras by Sanjeev Lamichhane: eleven browser games with real engineering physics, and interactive study notes on data centers for mechanical engineers.',
+               'extras.html', pre, og_image='assets/img/og-playground.jpg', jsonld=ld)
+    out += header(pre, page='extras')
+    items = [
+        ('playground.html', 'quiz', 'Games · 11 to play', 'Playground', 'A quiz with a twist, three quick games for anyone and eight games that run real engineering physics: orbits, a bridge solver, gears and more.', 'Play'),
+        ('notes/data-centers.html', 'rack', 'Study notes · interactive', 'Data centers for mechanical engineers', 'My notes on heat, cooling, power, grid, buildings, rules, reliability and cost of data centers, with figures to change and questions to check yourself.', 'Open the notes'),
+    ]
+    cards = ''.join(f'''
+      <article class="game-card reveal">
+        <a class="game-open" href="{h}" tabindex="-1" aria-hidden="true"><span class="teaser-art">{art(a)}</span></a>
+        <div class="game-body">
+          <div class="game-meta"><span>{k}</span></div>
+          <h2 class="game-title"><a href="{h}">{e(ti)}</a></h2>
+          <p>{e(d)}</p>
+          <div class="game-foot"><a class="btn btn-primary btn-sm" href="{h}">{e(go)} {ic('arrow')}</a></div>
+        </div>
+      </article>''' for h, a, k, ti, d, go in items)
+    out += f'''<main id="main">
+<section class="pg-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>{ic('chev')}<span aria-current="page">Extras</span></nav>
+    <span class="eyebrow">{ic('grid')}Extras</span>
+    <h1>Extras, <span class="name-accent">for fun and study</span></h1>
+    <p class="lead">Things I made alongside my engineering work: small browser games and my study notes. The main portfolio is on the <a class="link" href="index.html">home page</a>.</p>
+  </div>
+</section>
+<section class="section pg-list" aria-label="Extras">
+  <div class="container">
+    <div class="games extras-grid">{cards}
+    </div>
+    <p class="muted pg-note">The study notes were built with AI tools and checked by me.</p>
+  </div>
+</section>
+</main>
+'''
+    out += footer(pre, title='EXTRAS')
+    open(R + '/extras.html', 'w').write(out)
+
 def misc():
     out = head('Page not found | Sanjeev Lamichhane', 'This page does not exist.', '404.html', '/')
     out = out.replace('<link rel="canonical" href="https://sanjeevlamichhane.com.np/404.html">', '<meta name="robots" content="noindex">')
@@ -1162,7 +1216,7 @@ def misc():
     open(R + '/Injection/Injection.html', 'w').write(redir)
 
     open(R + '/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
-    urls = [('', '1.0'), ('cv.html', '0.8'), ('playground.html', '0.6')] + [(f'projects/{p["slug"]}.html', '0.8') for p in PROJECTS] + [('notes/data-centers.html', '0.4')]
+    urls = [('', '1.0'), ('cv.html', '0.8'), ('playground.html', '0.6')] + [(f'projects/{p["slug"]}.html', '0.8') for p in PROJECTS] + [('extras.html', '0.5'), ('notes/data-centers.html', '0.4')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod><priority>{pr}</priority></url>\n' for u, pr in urls)
     sm += '</urlset>\n'
@@ -1191,6 +1245,7 @@ Contact: {EMAIL} · LinkedIn: {LINKEDIN}
 ## Pages
 - [Home]({SITE}/)
 - [Résumé]({SITE}/cv.html) (PDF: {SITE}/files/Sanjeev_Lamichhane_CV.pdf)
+- [Extras]({SITE}/extras.html): a separate page that groups the games and the study notes below.
 - [Playground]({SITE}/playground.html): eleven browser mini-games: three quick games for anyone (Crane Stack, Drone Dash, Gear Merge) and eight engineering games (rocket orbital mechanics, bridge builder with a live truss solver, counter-intuitive quiz in nine sets including one general knowledge set, gear train puzzle, fin gate balance, go-kart time trial, bamboo hot press, hydraulic pipes).
 - [Study notes: Data centers for mechanical engineers]({SITE}/notes/data-centers.html): Sanjeev's interactive study notes on data center heat, cooling, power, grid, buildings, rules, reliability and cost, built with AI tools and checked by Sanjeev.
 '''
@@ -1200,5 +1255,5 @@ Contact: {EMAIL} · LinkedIn: {LINKEDIN}
     open(R + '/favicon.svg', 'w').write(fav)
 
 if __name__ == '__main__':
-    home(); cases(); cv(); playground(); misc()
+    home(); cases(); cv(); playground(); extras(); misc()
     print('built')
