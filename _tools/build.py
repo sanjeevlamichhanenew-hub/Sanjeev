@@ -250,6 +250,7 @@ def footer(pre='', sheet='1 OF 1', title='PORTFOLIO'):
         <li><a href="{pre}cv.html">Résumé / CV</a></li>
         <li><a href="{base}#contact">Contact form</a></li>
         <li><a href="{pre}playground.html">Playground</a></li>
+        <li><a href="{pre}notes/data-centers.html">Study notes</a></li>
       </ul></div>
     </div>
     <div class="titleblock" aria-hidden="true">
@@ -1161,7 +1162,7 @@ def misc():
     open(R + '/Injection/Injection.html', 'w').write(redir)
 
     open(R + '/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
-    urls = [('', '1.0'), ('cv.html', '0.8'), ('playground.html', '0.6')] + [(f'projects/{p["slug"]}.html', '0.8') for p in PROJECTS]
+    urls = [('', '1.0'), ('cv.html', '0.8'), ('playground.html', '0.6')] + [(f'projects/{p["slug"]}.html', '0.8') for p in PROJECTS] + [('notes/data-centers.html', '0.4')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod><priority>{pr}</priority></url>\n' for u, pr in urls)
     sm += '</urlset>\n'
@@ -1191,6 +1192,7 @@ Contact: {EMAIL} · LinkedIn: {LINKEDIN}
 - [Home]({SITE}/)
 - [Résumé]({SITE}/cv.html) (PDF: {SITE}/files/Sanjeev_Lamichhane_CV.pdf)
 - [Playground]({SITE}/playground.html): eleven browser mini-games: three quick games for anyone (Crane Stack, Drone Dash, Gear Merge) and eight engineering games (rocket orbital mechanics, bridge builder with a live truss solver, counter-intuitive quiz in nine sets including one general knowledge set, gear train puzzle, fin gate balance, go-kart time trial, bamboo hot press, hydraulic pipes).
+- [Study notes: Data centers for mechanical engineers]({SITE}/notes/data-centers.html): Sanjeev's interactive study notes on data center heat, cooling, power, grid, buildings, rules, reliability and cost, built with AI tools and checked by Sanjeev.
 '''
     open(R + '/llms.txt', 'w').write(llms)
 
