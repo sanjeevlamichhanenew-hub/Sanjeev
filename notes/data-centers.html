@@ -150,6 +150,21 @@ details>div{padding:2px 0 16px}
 .eq{font-size:17px;background:var(--panel);border-radius:10px;padding:14px 18px;margin:0 0 16px;overflow-x:auto;font-variant-numeric:tabular-nums}
 .eq div{padding-left:1.2em;text-indent:-1.2em}
 .panel .eq{background:var(--bg)}
+.eqb{background:var(--panel);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.panel .eqb{background:var(--bg)}
+.eqt{font-weight:600;margin:0 0 8px}
+.eqf{font-family:var(--serif);font-size:20px;line-height:1.6;margin:0 0 10px;overflow-x:auto;font-variant-numeric:tabular-nums}
+.eqf i,.sym dt i,.eqx i,.eqn i{font-family:var(--serif);font-style:italic}
+.sym{display:grid;grid-template-columns:minmax(52px,max-content) 1fr;gap:5px 14px;margin:0;font-size:15.5px;line-height:1.45}
+.sym dt{font-family:var(--serif);font-size:17px;white-space:nowrap}
+.sym dd{margin:0}
+.sym .u{color:var(--soft);white-space:nowrap}
+.eqx,.eqn{font-size:15.5px;line-height:1.5;margin:10px 0 0}
+.eqn{color:var(--soft)}
+@media (max-width:560px){.eqf{font-size:18px}.sym{grid-template-columns:minmax(44px,max-content) 1fr;gap:4px 10px}}
+.calctip{font-size:14px;line-height:1.45;color:var(--soft);margin:8px 0 0}
+.calctip code{font:500 13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);border-radius:5px;padding:1px 5px}
+.calcval{color:var(--ink);font-weight:600}
 .tip{position:fixed;z-index:40;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:7px 10px;border-radius:7px;max-width:260px}
 .pad{width:100%;border:1px solid var(--soft);border-radius:12px;background:var(--bg);display:block;cursor:crosshair}
 .chk{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer}
@@ -770,7 +785,7 @@ deeper:`
 <p>Some losses never sleep: transformers, lights, controls, and pumps at their lowest speed. In a half-empty hall they are shared by less computing, so PUE rises. A new site often looks bad in its first year for this reason. Set the load to 25% in the figure and see.</p>
 <h4>Two relatives of PUE</h4>
 <div class="eq"><div>CUE = kg of CO₂ ÷ kWh of computing = PUE × kg of CO₂ for each grid kWh</div><div>ERF = reused heat ÷ total energy</div></div>
-<p>Our hall has a CUE of 1.2 × 0.35 = 0.42 kg for each kWh. A site with the same PUE on a cleaner grid can be ten times better. PUE does not show that.</p>`,
+<p>On a grid that emits 0.35 kg of CO₂ for each kWh, our hall has a CUE of 1.2 × 0.35 = 0.42 kg of CO₂ for each kWh of computing. A site with the same PUE on a cleaner grid can be ten times better. PUE does not show that.</p>`,
 calc:[
  {q:"You cut the PUE of the 10 MW hall from 1.20 to 1.15. How many MWh do you save in a year?",v:4380,tol:.01,u:"MWh",w:"0.05 × 10 MW = 0.5 MW, and 0.5 MW × 8,760 h = 4,380 MWh."},
  {q:"At $80 for each MWh, how many dollars is that in a year?",v:350400,tol:.02,u:"dollars",w:"4,380 × $80 = $350,400. This is the most you should pay each year for the improvement."}],
@@ -857,6 +872,14 @@ Typical rack today: 8 to 12 kW. AI rack: 120 to 230 kW.
 Average PUE in 2026: 1.52. Counted by size: 1.36.
 0.05 of PUE on 10 MW = 4,380 MWh a year.
 
+Formulas
+Energy = power x time.
+Racks = computing power / rack power, rounded up.
+PUE = site energy / computer energy. WUE = water on site (L) / computer energy (kWh).
+Loss in a machine = output / efficiency - output.
+Liquid flow (kg/s) = heat (kW) / (specific heat (kJ/kg K) x temperature rise (K)).
+Air flow (m3/s) = heat (kW) / (1.2 x 1.005 x temperature rise (K)).
+
 What each famous number hides
 PUE hides climate, load, water, server fans and useful work.
 WUE hides the water used at power plants.
@@ -886,7 +909,7 @@ d1:{t:"Networks and cabling",d:"Why distance costs time, watts and space",h:`
 <tr><td>Plain copper</td><td>about 1 to 2 m</td><td>nearly none</td></tr>
 <tr><td>Copper with signal boosters</td><td>about 3 m</td><td>about 20 W at each end</td></tr>
 <tr><td>Glass fiber with optical modules</td><td>hundreds of meters and more</td><td>about 15 to 30 W at each end</td></tr></tbody></table></div>
-<p>The numbers come from ${L(SRC.copper,"this review of copper and optical links")}. Now multiply. A hall with 10,000 fiber links has 20,000 modules. At 16.5 W each, they give off 330 kW, in small parts that air must cool.</p>
+<p>The numbers come from ${L(SRC.copper,"this review of copper and optical links")}. Now multiply. A hall with 10,000 fiber links has 20,000 modules. Take 16.5 W each, near the low end of the range: together they give off 330 kW, in small parts that air must cool.</p>
 <h4>What it means for you as a mechanical engineer</h4>
 <ul><li>Cable bundles in front of fans block air. Route them above the containment, not through it.</li>
 <li>Every cable opening in a wall or floor leaks cold air. Seal it with a brush or a cover.</li>
@@ -1644,7 +1667,7 @@ guess:{q:"The power of a chip doubles, and nothing else changes. What happens to
  o:["It grows a little, because the metal spreads the heat.","It stays the same, because the coolant is still 45 °C.","It doubles."],a:2,
  w:"It doubles. Heat needs a temperature difference to move, just as current needs a voltage. Twice the heat through the same layers needs twice the difference."},
 explain:`
-<p>A modern AI chip turns about 1,000 W into heat on an area of a few square centimeters. That is roughly 125 W on each square centimeter. A kitchen stove plate gives off about 8. So the hard part is not the amount of heat. It is the small area.</p>
+<p>A modern AI chip turns about 1,000 W into heat on about 8 square centimeters. That is 125 W on each square centimeter. A kitchen stove plate gives off about 8. So the hard part is not the amount of heat. It is the small area.</p>
 <p>The heat has to cross four things in a row before the coolant carries it away:</p>
 <ol><li><b>The chip itself.</b> Heat starts in tiny transistors and spreads through the silicon.</li>
 <li><b>Thermal paste.</b> Two metal surfaces never touch perfectly. The paste fills the gaps, but it conducts heat about a hundred times worse than copper.</li>
@@ -1855,7 +1878,7 @@ explain:`
 <tr><td><b>Cooling tower</b></td><td>Part of the water itself evaporates</td><td>Wet bulb</td><td>Much water, chemicals, hygiene</td></tr>
 <tr><td><b>Chiller</b></td><td>A compressor lifts heat to a higher temperature</td><td>None within reason</td><td>Much electricity, refrigerant</td></tr></tbody></table></div>
 <p>The floor is the coldest the machine could ever reach. Real machines stop a few degrees above it. That distance is the approach.</p>
-<p>Notice what coolant temperature does here. If the chips accept 45 °C, the dry cooler works up to 35 °C outside. If they want 30 °C, it stops at 20 °C. Fifteen degrees at the chip decide whether you own compressors.</p>`,
+<p>Notice what coolant temperature does here. If the racks accept coolant at 45 °C, the dry cooler works up to 35 °C outside: 45 − 4 (the CDU) − 6 (the cooler) = 35. If the same racks need coolant at 30 °C, it stops at 20 °C outside. Fifteen degrees at the rack inlet decide whether you own compressors.</p>`,
 figT:"Pick a machine and a day",figIntro:"The ladder runs from the chip down to the air. The block “Left for the outdoor unit” must be tall enough. Below, five plants handle the same hour. Try Phoenix, then Houston, and then lower the coolant to 30 °C.",fig:x=>FIG.reject(x),
 deeper:`
 <h4>What a chiller really costs</h4>
@@ -3352,14 +3375,14 @@ watch:`<p>${yt("FWpWU9tiKs4","Data Center Redundancy Explained: N, N+1, and 2N S
 m24:{n:24,nav:"Real failures",t:"Why do data centers really fail?",tags:[4,5],
 guess:{q:"What causes the most serious outages, according to a yearly industry survey?",
  o:["Cooling","Software","Power"],a:2,
- w:`Power, with ${L(U.up26,"45% of the outages that mattered")} in the 2026 report. The survey is small and people report about themselves, so trust the order more than the decimals. Inside “power”, the UPS is the most frequent cause.`},
+ w:`Power. In ${L(U.up26,"the Uptime Institute's 2026 report")}, 45% of operators named power as the main cause of their latest serious outage. The survey is small and people report about themselves, so trust the order more than the decimals. Inside “power”, the UPS is the most frequent cause.`},
 explain:`
 <p>Real failures almost never look like the exam question where one pump stops. They have a shape, and it repeats:</p>
 <ol><li><b>A small trigger.</b> A voltage dip, a switch in maintenance, a hot afternoon.</li>
 <li><b>A hidden weak point.</b> It has been there for years: a shared controller, a setting, a missing procedure.</li>
 <li><b>A slow or wrong answer.</b> Too few people, confusing alarms, a repair that makes it worse.</li></ol>
 <p>The trigger is unavoidable. Triggers come every week. The weak point and the answer are yours.</p>
-<p>This is why the question “who did it?” is almost useless. The same survey finds a human error somewhere in nine of ten outages. But the person at the end of the chain worked with the procedure, the training and the screen that others gave them. Ask what made the wrong step look right.</p>`,
+<p>This is why the question “who did it?” is almost useless. People appear somewhere in the chain of most outages. But the person at the end of the chain worked with the procedure, the training and the screen that others gave them. Ask what made the wrong step look right.</p>`,
 figT:"Eight real cases",figIntro:"Each case stops at two turning points and asks you. Decide first. Then read what happened.",fig:x=>FIG.cases(x),
 deeper:`
 <h4>Root cause, and the word “the”</h4>
@@ -3369,7 +3392,7 @@ deeper:`
 <h4>Why warnings are ignored</h4>
 <p>A small problem that did no harm becomes normal. A valve that sticks “sometimes”, an alarm that “always comes at noon”. After a year, nobody sees it. Write near misses down as if they had been failures. They are free lessons.</p>
 <h4>The money</h4>
-<p>In the ${L(U.up26,"2026 analysis by the Uptime Institute")}, 57% of recent serious outages cost more than $100,000, and one in five more than $1 million. In the same survey, 87% said that better management or processes could have prevented their last big outage. People who sell training like this number, and it is still worth thinking about.</p>`,
+<p>In ${L(U.up26,"the Uptime Institute's 2026 outage analysis")}, which reports its 2025 survey, 57% of operators said that their most recent serious outage cost more than $100,000, and one in five said more than $1 million. In the same survey, 87% said that better management or processes could have prevented their last big outage. People who sell training like this number, and it is still worth thinking about.</p>`,
 calc:[{q:"Five chillers stopped. One person needs 12 minutes to restart one. Three people work, but each restart needs two of them. How many minutes until all five run?",v:60,tol:.001,u:"minutes",w:"Three people make only one team of two. 5 × 12 = 60 minutes. A fourth person cuts it to 36 minutes, because two teams work in parallel."},
  {q:"The batteries last 5 minutes. The operators needed 90 seconds to understand the screen and 60 seconds to walk to the switch. How many seconds are left to act?",v:150,tol:.001,u:"seconds",w:"300 − 90 − 60 = 150 seconds. Good screens and short ways are part of the backup system."}],
 practice:`<p>After each event, also after a harmless one, the team writes a review without blame and shares it. Large cloud companies publish some of theirs. This is one of the best free schools for engineers.</p>
@@ -3836,7 +3859,7 @@ explain:`
 <tr><td><b>Electricity</b></td><td>up to $8.4 million a year</td><td>every day</td></tr>
 <tr><td><b>People, repairs, insurance</b></td><td>a few million a year</td><td>every day</td></tr></tbody></table></div>
 <p>The first two numbers come from ${L(U.jll,"JLL's outlook for 2026")}: $11.3 million per MW for the building with its systems, and up to $25 million per MW for the technical equipment of an AI hall. Another report gives ${L(U.cush,"a range of $8.9 to $23.3 million per MW")}. The range is wide because places and contents differ.</p>
-<p>So the computers rule everything. One hour of our hall is worth about $5,700 in computers that grow old. This is why speed and reliability often win against energy saving in a meeting. If you want to win with energy, bring numbers in dollars and in days.</p>
+<p>So the computers rule everything. The computers cost up to $250 million and are worn out in about 5 years, so each hour costs about $5,700: 250 million ÷ (5 × 8,760 h). That money is lost whether the hall computes or stands still. This is why speed and reliability often win against energy saving in a meeting. If you want to win with energy, bring numbers in dollars and in days.</p>
 <h4>Who pays what?</h4>
 <div class="scroll"><table><thead><tr><th>Arrangement</th><th>Building</th><th>Electricity</th><th>Who gains from a better PUE?</th></tr></thead><tbody>
 <tr><td><b>The company builds for itself</b></td><td>the company</td><td>the company</td><td>the company</td></tr>
@@ -4148,29 +4171,197 @@ after(m){
 
 }
 
+/* ---------- equations: every symbol defined, with its unit ---------- */
+const EQ=(t,f,s,ex,note)=>`<div class="eqb"><p class="eqt">${t}</p><div class="eqf">${f}</div>${s&&s.length?`<dl class="sym">${s.map(([a,b,u])=>`<dt>${a}</dt><dd>${b}${u?` <span class="u">[${u}]</span>`:""}</dd>`).join("")}</dl>`:""}${ex?`<p class="eqx"><b>Example:</b> ${ex}</p>`:""}${note?`<p class="eqn">${note}</p>`:""}</div>`;
+const sy=(x,s)=>`<i>${x}</i>${s?`<sub>${s}</sub>`:""}`;           /* a symbol in italics, with an optional subscript */
+const EQS={
+m1:[
+ EQ("Energy from power and time",`${sy("E")} = ${sy("P")} × ${sy("t")}`,[[sy("E"),"energy used","MWh"],[sy("P"),"power, assumed steady","MW"],[sy("t"),"time; one year is 8,760 h","h"]],
+  "12 MW × 8,760 h = 105,120 MWh = 105 GWh. Divide MWh by 1,000 to get GWh."),
+ EQ("Yearly electricity bill",`${sy("C")} = ${sy("E")} × ${sy("c","e")}`,[[sy("C"),"cost","$"],[sy("E"),"energy, in kWh here (1 MWh = 1,000 kWh)","kWh"],[sy("c","e"),"electricity price","$/kWh"]],
+  "105,120,000 kWh × $0.08/kWh = $8.41 million a year."),
+ EQ("The three sizes of one site",`${sy("P","site")} = PUE × ${sy("P","IT")}<br>${sy("P","grid")} = ${sy("P","site")} × (1 + ${sy("m")})`,[[sy("P","IT"),"power of the computers, also called IT load or critical load","MW"],[sy("P","site")+" ","total power of the site at the worst hour","MW"],[sy("P","grid"),"size of the grid connection","MW"],["PUE","power usage effectiveness, module 4","–"],[sy("m"),"margin on the connection, as a fraction (10% = 0.10)","–"]],
+  "10 MW × 1.2 = 12 MW, and 12 MW × 1.10 = 13.2 MW of connection.")],
+m2:[
+ EQ("How many racks",`${sy("N","rack")} = ${sy("P","IT")} ÷ ${sy("P","rack")}, rounded up`,[[sy("N","rack"),"number of racks","–"],[sy("P","IT"),"power of all computers","kW"],[sy("P","rack"),"power of one rack","kW"]],
+  "10,000 kW ÷ 130 kW = 76.9, so 77 racks."),
+ EQ("How many GPUs",`${sy("N","GPU")} = ${sy("N","rack")} × ${sy("n")}`,[[sy("N","GPU"),"number of GPUs","–"],[sy("n"),"GPUs in one rack","–"]],"77 × 72 = 5,544, about 5,500 GPUs."),
+ EQ("Electricity in equals heat out",`${sy("Q")} = ${sy("P")}`,[[sy("Q"),"heat that the rack gives off","kW"],[sy("P"),"electric power that the rack takes","kW"]],
+  "A rack that takes 130 kW gives off 130 kW of heat.","This holds in steady operation, because the computer stores no energy worth counting."),
+ EQ("Heat that still goes into air",`${sy("Q","air")} = (1 − ${sy("f","liq")}) × ${sy("P","rack")}`,[[sy("Q","air"),"heat carried by room air","kW"],[sy("f","liq"),"share of the heat that goes into liquid, as a fraction (85% = 0.85)","–"],[sy("P","rack"),"power of one rack","kW"]],
+  "(1 − 0.85) × 130 kW = 19.5 kW of air heat in each rack.")],
+m3:[
+ EQ("The balance around any boundary (first law)",`Σ ${sy("P","in")} = Σ ${sy("Q","out")}`,[[sy("P","in"),"each power that crosses the boundary inward: grid, fuel","MW"],[sy("Q","out"),"each heat flow that leaves: coolers, chillers, exhaust, walls","MW"]],
+  "12 MW come in from the grid, so 12 MW of heat must leave. If your list adds up to 11.2 MW, 0.8 MW is missing.","Valid in steady operation, when nothing inside gets warmer or colder over time."),
+ EQ("Loss in a machine with an efficiency",`${sy("P","in")} = ${sy("P","out")} ÷ ${sy("η")}<br>${sy("P","loss")} = ${sy("P","in")} − ${sy("P","out")}`,[[sy("P","out"),"power that the machine delivers","MW"],[sy("P","in"),"power that it takes","MW"],[sy("η"),"efficiency, as a fraction (96% = 0.96)","–"],[sy("P","loss"),"power lost, which becomes heat in its room","MW"]],
+  "UPS: 10 MW ÷ 0.96 = 10.417 MW in, so 0.417 MW of heat in the UPS room."),
+ EQ("Flow of a liquid that carries heat",`${sy("ṁ")} = ${sy("Q")} ÷ (${sy("c","p")} × Δ${sy("T")})<br>${sy("V̇")} = ${sy("ṁ")} ÷ ${sy("ρ")}`,[[sy("ṁ"),"mass flow","kg/s"],[sy("Q"),"heat to carry","kW (= kJ/s)"],[sy("c","p"),"specific heat of the liquid","kJ/(kg·K)"],["Δ"+sy("T"),"temperature rise of the liquid; 1 K = 1 °C of difference","K"],[sy("V̇"),"volume flow","L/s"],[sy("ρ"),"density","kg/L"]],
+  "8,500 kW ÷ (3.9 × 10) = 218 kg/s, and 218 ÷ 1.015 kg/L = 215 L/s."),
+ EQ("How many units to buy",`${sy("N")} = ${sy("Q")} ÷ ${sy("Q","unit")}, rounded up, + spares`,[[sy("N"),"number of units","–"],[sy("Q"),"total load","MW"],[sy("Q","unit"),"what one unit carries","MW"]],"8.5 MW ÷ 0.5 MW = 17, plus one spare = 18 dry coolers, written 17 + 1.")],
+m4:[
+ EQ("Power usage effectiveness",`PUE = ${sy("E","site")} ÷ ${sy("E","IT")}`,[[sy("E","site"),"energy of the whole site over a full year","kWh"],[sy("E","IT"),"energy of the computers over the same year, server fans included","kWh"]],
+  "63 GWh ÷ 45 GWh = 1.40. A perfect site would reach 1.0.","The same ratio with power (MW) gives the PUE of one moment. Quote the full-year value."),
+ EQ("Water usage effectiveness",`WUE = ${sy("W","site")} ÷ ${sy("E","IT")}`,[[sy("W","site"),"water used on the site in a year, not counting power plants","L"],[sy("E","IT"),"energy of the computers in the same year","kWh"]],
+  "356,000 L in a day ÷ 240,000 kWh in that day = 1.48 L/kWh."),
+ EQ("Carbon and reuse",`CUE = PUE × ${sy("EF")}<br>ERF = ${sy("E","reuse")} ÷ ${sy("E","site")}`,[[sy("EF"),"emission factor of the grid: CO₂ for each kWh bought","kg/kWh"],["CUE","carbon usage effectiveness: CO₂ for each kWh of computing","kg/kWh"],[sy("E","reuse"),"energy of the heat that someone uses again, for example a city heating network","kWh"],["ERF","energy reuse factor","–"]],
+  "1.2 × 0.35 kg/kWh = 0.42 kg of CO₂ for each kWh of computing, on a grid that emits 0.35 kg for each kWh."),
+ EQ("What a better PUE saves",`Δ${sy("E")} = ΔPUE × ${sy("P","IT")} × ${sy("t")}`,[["Δ"+sy("E"),"energy saved","MWh"],["ΔPUE","improvement of the PUE","–"],[sy("P","IT"),"power of the computers","MW"],[sy("t"),"hours, 8,760 in a year","h"]],
+  "0.05 × 10 MW × 8,760 h = 4,380 MWh. At $80/MWh that is $350,400 a year.")],
+m5:[
+ EQ("Temperature of the chip",`${sy("T","chip")} = ${sy("T","cool")} + ${sy("P")} × ${sy("R")}`,[[sy("T","chip"),"temperature of the chip","°C"],[sy("T","cool"),"temperature of the coolant where it enters the cold plate","°C"],[sy("P"),"heat from the chip, equal to its electric power","W"],[sy("R"),"thermal resistance from coolant to chip, all layers together","°C/W (= K/W)"]],
+  "45 °C + 1,000 W × 0.03 °C/W = 75 °C.","Rearranged: "+sy("R")+" = ("+sy("T","chip")+" − "+sy("T","cool")+") ÷ "+sy("P")+". Read it like Ohm's law: heat is the current, temperature difference is the voltage."),
+ EQ("Layers in a row add up",`${sy("R")} = ${sy("R","chip")} + ${sy("R","paste")} + ${sy("R","plate")} + ${sy("R","coolant")}`,[[sy("R","chip"),"spreading of heat inside the silicon","°C/W"],[sy("R","paste"),"thermal paste between chip and plate","°C/W"],[sy("R","plate"),"step from the copper channels into the liquid","°C/W"],[sy("R","coolant"),"warming of the coolant along the plate, written as a resistance","°C/W"]],
+  "In our example the steps at 1,000 W are 8 + 10 + 7 + 5 = 30 °C, so "+sy("R")+" = 0.030 °C/W."),
+ EQ("Heat flux",`${sy("q″")} = ${sy("P")} ÷ ${sy("A")}`,[[sy("q″"),"heat on each unit of area","W/cm²"],[sy("A"),"area of the chip that makes the heat","cm²"]],"1,000 W ÷ 8 cm² = 125 W/cm². A stove plate gives about 8 W/cm²."),
+ EQ("Heat transfer in very narrow channels",`${sy("h")} ≈ 4.5 × ${sy("k")} ÷ ${sy("w")}`,[[sy("h"),"heat transfer coefficient between metal and liquid","W/(m²·K)"],[sy("k"),"thermal conductivity of the liquid, about 0.45 for PG25","W/(m·K)"],[sy("w"),"width of the channel","m"]],
+  "0.2 mm channels: 4.5 × 0.45 ÷ 0.0002 = about 10,000 W/(m²·K).","Valid for smooth, layered (laminar) flow in narrow channels. Halve "+sy("w")+" and "+sy("h")+" doubles.")],
+m6:[
+ EQ("Air flow for a heat load",`${sy("V̇")} = ${sy("Q")} ÷ (${sy("ρ")} × ${sy("c","p")} × Δ${sy("T")})`,[[sy("V̇"),"volume flow of air","m³/s"],[sy("Q"),"heat that the air must carry","kW"],[sy("ρ"),"density of air, about 1.2","kg/m³"],[sy("c","p"),"specific heat of air, about 1.005","kJ/(kg·K)"],["Δ"+sy("T"),"warming of the air from inlet to outlet of the servers","K"]],
+  "1,500 kW ÷ (1.2 × 1.005 × 12) = 104 m³/s. For one kW: 0.069 m³/s, which is 146 CFM (1 m³/s = 2,119 CFM)."),
+ EQ("The three fan laws",`${sy("V̇","2")} ÷ ${sy("V̇","1")} = ${sy("n","2")} ÷ ${sy("n","1")}<br>${sy("Δp","2")} ÷ ${sy("Δp","1")} = (${sy("n","2")} ÷ ${sy("n","1")})²<br>${sy("P","2")} ÷ ${sy("P","1")} = (${sy("n","2")} ÷ ${sy("n","1")})³`,[[sy("n"),"fan speed; 1 is before, 2 is after","rpm"],[sy("V̇"),"air flow","m³/s"],[sy("Δp"),"pressure that the fan makes","Pa"],[sy("P"),"electric power of the fan","kW"]],
+  "75 kW × 0.7³ = 75 × 0.343 = 25.7 kW at 70% speed.","Valid for the same fan in the same system of ducts.")],
+m7:[
+ EQ("Coolant flow",`${sy("V̇")} = ${sy("Q")} ÷ (${sy("ρc")} × Δ${sy("T")})`,[[sy("V̇"),"volume flow of coolant","m³/s"],[sy("Q"),"heat into the coolant","MW (= MJ/s)"],[sy("ρc"),"heat that one cubic meter stores for each degree; 3.96 for PG25","MJ/(m³·K)"],["Δ"+sy("T"),"warming of the coolant in the rack","K"]],
+  "8.5 MW ÷ (3.96 × 10) = 0.215 m³/s = 215 L/s, about 1.5 L/min for each kW."),
+ EQ("Heat exchanger (effectiveness method)",`${sy("Q")} = ${sy("ε")} × ${sy("C","min")} × (${sy("T","h,in")} − ${sy("T","c,in")})<br>${sy("C")} = ${sy("ṁ")} × ${sy("c","p")}`,[[sy("Q"),"heat passed from the hot to the cold side","kW"],[sy("ε"),"effectiveness: real heat ÷ the most heat physics allows","–"],[sy("C"),"heat capacity flow of one side","kW/K"],[sy("C","min"),"the smaller of the two heat capacity flows","kW/K"],[sy("T","h,in"),"hot side inlet: coolant back from the racks","°C"],[sy("T","c,in"),"cold side inlet: building water","°C"]],
+  "0.714 × 100 kW/K × (55 − 41) K = 1,000 kW."),
+ EQ("Approach and the chip",`${sy("T","cool")} = ${sy("T","FWS")} + approach<br>${sy("T","chip")} = ${sy("T","cool")} + ${sy("P")} × ${sy("R")}`,[[sy("T","FWS"),"building water entering the CDU (facility water system)","°C"],["approach","degrees the CDU heat exchanger needs","K"],[sy("T","cool"),"coolant leaving the CDU toward the racks (technology cooling system)","°C"]],
+  "32 °C + 4 K = 36 °C coolant, and 36 + 30 = 66 °C at the chip."),
+ EQ("No sweating pipes",`${sy("T","cool")} ≥ ${sy("T","dew")} + 2 K`,[[sy("T","dew"),"dew point of the room air","°C"]],"A room with a dew point of 14 °C needs coolant of at least 16 °C.")],
+m8:[
+ EQ("Pipe size from flow and speed",`${sy("V̇")} = (π ${sy("d")}² ÷ 4) × ${sy("u")}  ⇒  ${sy("d")} = √(4 ${sy("V̇")} ÷ (π ${sy("u")}))`,[[sy("V̇"),"volume flow","m³/s"],[sy("d"),"inner diameter of the pipe","m"],[sy("u"),"mean speed of the water in the pipe","m/s"]],
+  "√(4 × 0.215 ÷ (π × 2.5)) = 0.331 m = 33.1 cm."),
+ EQ("Pump power",`${sy("P")} = ${sy("V̇")} × ${sy("Δp")} ÷ ${sy("η")}`,[[sy("P"),"electric power of the pump set","kW"],[sy("V̇"),"flow","m³/s"],[sy("Δp"),"pressure that the pump adds","kPa"],[sy("η"),"efficiency of pump and motor together","–"]],
+  "0.215 m³/s × 250 kPa ÷ 0.70 = 77 kW. (m³/s × kPa gives kW.)"),
+ EQ("Where pump and pipes meet",`${sy("Δp","loop")} = ${sy("k")} × ${sy("V̇")}²<br>operating point: ${sy("Δp","pump")}(${sy("V̇")}) = ${sy("Δp","loop")}(${sy("V̇")})`,[[sy("Δp","loop"),"pressure that the loop needs for a flow","kPa"],[sy("k"),"constant of the loop, set by pipes, valves and plates","kPa/(m³/s)²"],[sy("Δp","pump"),"pressure that the pump offers, read from its curve","kPa"]],
+  "If 215 L/s needs 250 kPa, then "+sy("k")+" = 250 ÷ 0.215² = 5,400. Twice the flow would need four times the pressure, 1,000 kPa."),
+ EQ("Pump speed (affinity laws)",`${sy("V̇","2")} ÷ ${sy("V̇","1")} = ${sy("n","2")} ÷ ${sy("n","1")}    ${sy("P","2")} ÷ ${sy("P","1")} = (${sy("n","2")} ÷ ${sy("n","1")})³`,[[sy("n"),"pump speed","rpm"]],"77 kW × 0.8³ = 39.4 kW at 80% speed, for 80% of the flow."),
+ EQ("Water hammer (Joukowsky)",`${sy("Δp")} = ${sy("ρ")} × ${sy("a")} × Δ${sy("u")}<br>${sy("t","c")} = 2 ${sy("L")} ÷ ${sy("a")}`,[[sy("Δp"),"pressure jump when the water stops","Pa"],[sy("ρ"),"density of water","kg/m³"],[sy("a"),"speed of the pressure wave in the pipe, about 1,200 in steel","m/s"],["Δ"+sy("u"),"change of water speed","m/s"],[sy("t","c"),"closing time below which the full jump appears","s"],[sy("L"),"length of pipe to the next free surface or tank","m"]],
+  "1,000 × 1,200 × 2.5 = 3,000,000 Pa = 30 bar. For 100 m: 2 × 100 ÷ 1,200 = 0.17 s."),
+ EQ("Thermal growth",`Δ${sy("L")} = ${sy("α")} × ${sy("L")} × Δ${sy("T")}`,[["Δ"+sy("L"),"growth of the pipe","m"],[sy("α"),"expansion coefficient, 12 × 10⁻⁶ for steel","1/K"],[sy("L"),"length","m"],["Δ"+sy("T"),"temperature change","K"]],"12 × 10⁻⁶ × 100 m × 40 K = 0.048 m = 48 mm.")],
+m9:[
+ EQ("How often the side filter sees the whole loop",`${sy("t")} = ${sy("V","loop")} ÷ (${sy("f")} × ${sy("V̇")})`,[[sy("t"),"time for one loop volume to pass the filter","s"],[sy("V","loop"),"coolant in the loop","L"],[sy("f"),"share of the flow sent through the filter, as a fraction","–"],[sy("V̇"),"main flow","L/s"]],
+  "20,000 L ÷ (0.10 × 215 L/s) = 930 s, about 16 minutes."),
+ EQ("Glycol after a top-up with water",`${sy("c","new")} = (${sy("V")} − ${sy("V","lost")}) × ${sy("c","old")} ÷ ${sy("V")}`,[[sy("c"),"glycol content, as a share of volume","%"],[sy("V"),"loop volume","m³"],[sy("V","lost"),"volume that leaked and was replaced by plain water","m³"]],
+  "(20 − 3) × 25% ÷ 20 = 21.25%, below the 24.5% minimum.")],
+m10:[
+ EQ("The temperature ladder: hottest air the plant can use",`${sy("T","air,max")} = ${sy("T","cool")} − ${sy("a","CDU")} − ${sy("a","cooler")}`,[[sy("T","air,max"),"hottest outdoor air at which the dry coolers still carry the full load","°C"],[sy("T","cool"),"coolant temperature that the racks accept at their inlet","°C"],[sy("a","CDU"),"approach of the CDU heat exchanger","K"],[sy("a","cooler"),"approach of the dry cooler: water leaving minus air entering","K"]],
+  "45 − 4 − 6 = 35 °C. If the racks accept only 30 °C, with the same chips and the same approaches: 30 − 4 − 6 = 20 °C.","Every degree that the racks give up is a degree of weather that the coolers lose."),
+ EQ("Chiller: COP and the heat it rejects",`COP = ${sy("Q","cold")} ÷ ${sy("P","comp")}<br>${sy("Q","rej")} = ${sy("Q","cold")} + ${sy("P","comp")}`,[["COP","coefficient of performance","–"],[sy("Q","cold"),"heat taken from the water","MW"],[sy("P","comp"),"electric power of the compressor","MW"],[sy("Q","rej"),"heat given to the outdoor air","MW"]],
+  "1.6 MW ÷ 4 = 0.4 MW of compressor power, so 1.6 + 0.4 = 2.0 MW go outside."),
+ EQ("The best possible COP (Carnot)",`COP${"<sub>max</sub>"} = ${sy("T","evap")} ÷ (${sy("T","cond")} − ${sy("T","evap")})`,[[sy("T","evap"),"temperature at which the refrigerant boils, in kelvin (°C + 273)","K"],[sy("T","cond"),"temperature at which it condenses, in kelvin","K"]],
+  "278 K ÷ (320 − 278) K = 6.6. Real chillers reach about half: 3.3."),
+ EQ("Dry cooler capacity follows its temperature gap",`${sy("Q","2")} = ${sy("Q","1")} × Δ${sy("T","2")} ÷ Δ${sy("T","1")}`,[[sy("Q"),"heat one cooler carries","MW"],["Δ"+sy("T"),"water temperature minus air temperature at the cooler","K"]],"One more degree on a 6 K gap: 7 ÷ 6 = 1.17, so 17% more capacity.")],
+m11:[
+ EQ("Water that evaporation needs",`${sy("m","w")} = ${sy("Q")} × ${sy("t")} ÷ ${sy("h","fg")}`,[[sy("m","w"),"water evaporated; 1,000 kg is 1 m³","kg"],[sy("Q"),"heat removed by evaporation","kW"],[sy("t"),"time","s"],[sy("h","fg"),"heat to evaporate 1 kg of water, about 2,430","kJ/kg"]],
+  "10,000 kW × 86,400 s ÷ 2,430 kJ/kg = 355,600 kg = 356 m³ in one day. For 1 MWh: 3,600,000 kJ ÷ 2,430 = 1,480 kg."),
+ EQ("Drain and fresh water of a tower",`${sy("B")} = ${sy("E")} ÷ (${sy("C")} − 1)<br>${sy("M")} = ${sy("E")} + ${sy("B")} = ${sy("E")} × ${sy("C")} ÷ (${sy("C")} − 1)`,[[sy("E"),"water evaporated","m³"],[sy("C"),"cycles of concentration: how many times saltier the tower water is than the fresh water","–"],[sy("B"),"drain, also called blowdown","m³"],[sy("M"),"fresh water taken in, also called make-up","m³"]],
+  "At 5 cycles: drain = 355.6 ÷ 4 = 88.9 m³, fresh water = 444 m³."),
+ EQ("How far spray cools the air",`${sy("T","after")} ≈ ${sy("T","db")} − 0.7 × (${sy("T","db")} − ${sy("T","wb")})`,[[sy("T","db"),"dry bulb: the normal air temperature","°C"],[sy("T","wb"),"wet bulb: the lowest temperature evaporation can reach","°C"],[sy("T","after"),"air temperature after the spray, before the fins","°C"]],"Desert, 42 °C dry and 22 °C wet bulb: 42 − 0.7 × 20 = 28 °C.")],
+m12:[
+ EQ("Delay of a sensor down the pipe",`${sy("t","d")} = ${sy("L")} ÷ ${sy("u")}`,[[sy("t","d"),"age of the sensor's news","s"],[sy("L"),"distance along the pipe","m"],[sy("u"),"water speed","m/s"]],"100 m ÷ 2.5 m/s = 40 s."),
+ EQ("The PID controller",`${sy("e")} = ${sy("T","meas")} − ${sy("T","set")}<br>${sy("y")} = ${sy("K","p")} ${sy("e")} + ${sy("K","i")} ∫ ${sy("e")} d${sy("t")} + ${sy("K","d")} d${sy("e")}/d${sy("t")}`,[[sy("e"),"error: how far the reading is from the wish","K"],[sy("y"),"output, for example valve opening","%"],[sy("K","p")+", "+sy("K","i")+", "+sy("K","d"),"settings for the proportional, integral and derivative parts","%/K, %/(K·s), %·s/K"]],
+  "46 °C read, 45 °C wished: "+sy("e")+" = 1 K. With "+sy("K","p")+" = 10 %/K, the P part opens the valve 10% more."),
+ EQ("Many slow fans or a few fast ones",`${sy("P","total")} = ${sy("N")} × ${sy("P","full")} × ${sy("x")}³,  ${sy("x")} = ${sy("V̇","total")} ÷ (${sy("N")} × ${sy("V̇","full")})`,[[sy("N"),"fans running","–"],[sy("P","full"),"power of one fan at full speed","kW"],[sy("x"),"speed of each fan as a fraction of full speed","–"]],
+  "Ten fans for the air of four: "+sy("x")+" = 0.4, so 10 × 10 kW × 0.4³ = 6.4 kW instead of 40 kW.")],
+m13:[
+ EQ("How long until it is too warm",`${sy("t")} = ${sy("m")} × ${sy("c")} × Δ${sy("T")} ÷ ${sy("P")}`,[[sy("t"),"time","s"],[sy("m")+" × "+sy("c"),"heat stored for each degree: mass × specific heat, or volume × "+sy("ρc"),"kJ/K"],["Δ"+sy("T"),"warming that you allow","K"],[sy("P"),"heat that keeps coming","kW"]],
+  "20 m³ × 3,960 kJ/(m³·K) × 10 K ÷ 8,500 kW = 93 s."),
+ EQ("How fast it warms",`d${sy("T")}/d${sy("t")} = ${sy("P")} ÷ (${sy("m")} × ${sy("c")})`,[[`d${sy("T")}/d${sy("t")}`,"rate of warming","K/s"]],"1 kW ÷ (0.5 kg × 0.385 kJ/(kg·K)) = 5.2 K each second for the copper on one chip."),
+ EQ("Storage for a given time",`${sy("V")} = ${sy("P")} × ${sy("t")} ÷ (${sy("ρc")} × Δ${sy("T")})`,[[sy("V"),"coolant volume needed","m³"],[sy("ρc"),"heat stored per m³ and degree, 3.96 for PG25","MJ/(m³·K)"],[sy("P"),"heat","MW"]],"8.5 MW × 300 s ÷ (3.96 × 10) = 64 m³ for five minutes.")],
+m14:[
+ EQ("Current in a three-phase line",`${sy("P")} = √3 × ${sy("U")} × ${sy("I")} × PF  ⇒  ${sy("I")} = ${sy("P")} ÷ (√3 × ${sy("U")} × PF)`,[[sy("P"),"real power","W"],[sy("U"),"voltage between two of the three wires","V"],[sy("I"),"current in each wire","A"],["PF","power factor, real power ÷ apparent power","–"],["√3","1.732, from the three phases a third of a cycle apart","–"]],
+  "130,000 ÷ (1.732 × 415 × 0.95) = 190 A."),
+ EQ("Current at direct voltage",`${sy("I")} = ${sy("P")} ÷ ${sy("U")}`,[[sy("U"),"direct voltage","V"]],"130,000 W ÷ 54 V = 2,407 A. At 800 V: 163 A."),
+ EQ("kW and kVA",`${sy("S")} = ${sy("P")} ÷ PF`,[[sy("S"),"apparent power, which sizes cables and transformers","kVA"],[sy("P"),"real power, which does work and becomes heat","kW"]],"85 kW ÷ 0.85 = 100 kVA."),
+ EQ("Heat in a cable",`${sy("P","loss")} = ${sy("I")}² × ${sy("R")}, for each wire`,[[sy("R"),"resistance of one wire","Ω"]],"Twice the current, four times the heat."),
+ EQ("The A and B rule",`load of each path ≤ 50% of its rating`,[],"Two paths at 58% each: if one fails, the other must carry 116%, and its breaker opens.")],
+m15:[
+ EQ("Battery energy",`${sy("E")} = (${sy("P","IT")} ÷ ${sy("η")}) × ${sy("t")}`,[[sy("E"),"energy the batteries must hold","MWh"],[sy("η"),"efficiency of the UPS","–"],[sy("t"),"time to bridge","h"]],"(10 MW ÷ 0.96) × 5/60 h = 0.87 MWh."),
+ EQ("Diesel use and run time",`${sy("V","fuel")} = ${sy("P")} × ${sy("t")} × ${sy("b")}<br>${sy("t")} = ${sy("V","tank")} ÷ (${sy("P")} × ${sy("b")})`,[[sy("V","fuel"),"diesel burned","L"],[sy("P"),"electric load on the generators","MW"],[sy("t"),"time","h"],[sy("b"),"fuel for each MWh, about 262","L/MWh"],[sy("V","tank"),"fuel in the tank","L"]],
+  "12 MW × 24 h × 262 = 75,456 L a day. 180,000 L ÷ (10 × 262) = 68.7 h.")],
+m16:[
+ EQ("How fast the frequency changes at first",`d${sy("f")}/d${sy("t")} = Δ${sy("P")} × ${sy("f","0")} ÷ (2 × ${sy("H")} × ${sy("S")})`,[[`d${sy("f")}/d${sy("t")}`,"rate of change of frequency, called RoCoF","Hz/s"],["Δ"+sy("P"),"power that suddenly appears or disappears","GW"],[sy("f","0"),"normal frequency, 60 in the US","Hz"],[sy("H"),"inertia time: seconds that the spinning mass could feed the grid alone","s"],[sy("S"),"size of the grid","GW"]],
+  "3 × 60 ÷ (2 × 4 × 500) = 0.045 Hz/s."),
+ EQ("Energy given up when the load is cut",`${sy("E")} = Δ${sy("P")} × ${sy("t")}`,[["Δ"+sy("P"),"reduction of the load","MW"],[sy("t"),"hours with the reduction","h"]],"0.2 × 12 MW × 60 h = 144 MWh.")],
+m17:[
+ EQ("Capacity factor",`${sy("E")} = ${sy("P","rated")} × CF × 8,760 h<br>${sy("P","rated")} = ${sy("P","avg")} ÷ CF`,[[sy("P","rated"),"rated power on the name plate","MW"],["CF","capacity factor: average output ÷ rated output","–"],[sy("P","avg"),"average power you need","MW"]],
+  "40 MW × 0.35 × 8,760 = 122,640 MWh. For 12 MW average from solar: 12 ÷ 0.25 = 48 MW."),
+ EQ("Land for solar",`${sy("A")} = ${sy("P","rated")} × ${sy("a")}`,[[sy("A"),"land","ha"],[sy("a"),"land for each MW, about 3.2","ha/MW"]],"48 MW × 3.2 ha/MW = 154 ha."),
+ EQ("CO₂ from electricity",`${sy("m","CO₂")} = ${sy("E")} × ${sy("EF")}`,[[sy("EF"),"emission factor of the grid","t/MWh"]],"105,120 MWh × 0.35 t/MWh = 36,792 t a year."),
+ EQ("Absorption chiller",`${sy("Q","cold")} = COP${"<sub>abs</sub>"} × ${sy("Q","heat")}`,[[sy("Q","heat"),"waste heat used to drive it","MW"],["COP<sub>abs</sub>","about 0.7 for a single-effect machine","–"]],"0.7 × 10 MW = 7 MW of cooling."),
+ EQ("At least k of n engines ready",`Pr = Σ<sub>j=k…n</sub> C(${sy("n")},${sy("j")}) ${sy("a")}<sup>j</sup> (1 − ${sy("a")})<sup>n−j</sup>`,[[sy("a"),"chance that one engine is ready","–"],["C(n,j)","number of ways to choose j of n","–"]],"Five engines, four needed, "+sy("a")+" = 0.95: 0.95⁵ + 5 × 0.95⁴ × 0.05 = 0.977.")],
+m18:[
+ EQ("Sound from many sources and from far away",`${sy("L","N")} = ${sy("L","1")} + 10 log₁₀ ${sy("N")}<br>${sy("L","2")} = ${sy("L","1")} − 20 log₁₀ (${sy("r","2")} ÷ ${sy("r","1")})`,[[sy("L"),"sound pressure level","dB"],[sy("N"),"number of equal sources","–"],[sy("r"),"distance from a small source","m"]],
+  "65 + 10 log₁₀ 18 − 20 log₁₀ (200 ÷ 10) = 65 + 12.6 − 26 = 51.6 dB."),
+ EQ("Chance of at least one flood",`Pr = 1 − (1 − ${sy("p")})<sup>${sy("n")}</sup>`,[[sy("p"),"chance in one year; a 100-year flood has 0.01","–"],[sy("n"),"years","–"]],"1 − 0.99³⁰ = 0.26, one in four over 30 years.")],
+m19:[
+ EQ("Pressure on the floor",`${sy("p")} = ${sy("m")} × ${sy("g")} ÷ ${sy("A")}`,[[sy("p"),"pressure","Pa"],[sy("m"),"mass","kg"],[sy("g"),"9.81","m/s²"],[sy("A"),"footprint","m²"]],"1,590 × 9.81 ÷ 0.72 = 21,700 Pa = 21.7 kPa. The US minimum for access floors is 4.8 kPa (100 psf)."),
+ EQ("Thermal growth of a pipe",`Δ${sy("L")} = ${sy("α")} × ${sy("L")} × Δ${sy("T")}`,[[sy("α"),"12 × 10⁻⁶ for steel","1/K"]],"12 × 10⁻⁶ × 80,000 mm × 30 K = 28.8 mm.")],
+m20:[
+ EQ("Fuel for a given time",`${sy("V","fuel")} = ${sy("P")} × ${sy("t")} × ${sy("b")}`,[[sy("b"),"about 262","L/MWh"]],"12 MW × 48 h × 262 = 150,912 L."),
+ EQ("Ventilation of a battery room",`${sy("V̇")} = ${sy("A")} × ${sy("q")}`,[[sy("V̇"),"air flow","m³/min"],[sy("A"),"floor area","m²"],[sy("q"),"air for each m² of floor; 1 cfm/ft² = 0.305 m³/min per m²","m³/(min·m²)"]],"80 m² × 0.3 = 24 m³/min.")],
+m21:[
+ EQ("Downtime that an availability allows",`${sy("t","down")} = (1 − ${sy("A")}) × 8,760 h`,[[sy("A"),"availability, as a fraction (99.95% = 0.9995)","–"],[sy("t","down"),"allowed downtime in a year","h"]],"(1 − 0.9995) × 8,760 = 4.38 h. At 99.99%: 0.876 h = 52.6 min.")],
+m22:[
+ EQ("Cost of a test, or of a delay",`${sy("C","test")} = ${sy("P")} × ${sy("t")} × ${sy("c","e")}<br>${sy("C","delay")} = (weeks late ÷ 4.33) × ${sy("R","month")}`,[[sy("c","e"),"electricity price","$/MWh"],[sy("R","month"),"income lost for each month","$"]],"12 MW × 48 h × $80 = $46,080. 13 weeks ÷ 4.33 × $1.5 million = $4.5 million.")],
+m23:[
+ EQ("Chain and side by side",`chain: ${sy("A")} = ${sy("A","1")} × ${sy("A","2")} × …<br>side by side: ${sy("A")} = 1 − (1 − ${sy("A","1")}) × (1 − ${sy("A","2")}) × …`,[[sy("A"),"availability: share of time that it works","–"]],"Two pumps at 0.98: 1 − 0.02 × 0.02 = 0.9996. Three parts in a chain: 0.99 × 0.995 × 0.999 = 0.984.","Both assume that the parts fail independently. A shared cause breaks that."),
+ EQ("Availability from failures and repairs",`${sy("A")} = MTBF ÷ (MTBF + MTTR)`,[["MTBF","mean time between failures","h"],["MTTR","mean time to repair","h"]],"10,000 ÷ (10,000 + 100) = 0.990. With a 10 h repair: 0.999."),
+ EQ("Hours of downtime",`${sy("t","down")} = (1 − ${sy("A")}) × 8,760 h`,[],"A controller at 99.5%: 0.005 × 8,760 = 43.8 h a year.")],
+m24:[
+ EQ("Time that is left to act",`${sy("t","left")} = ${sy("t","battery")} − ${sy("t","understand")} − ${sy("t","walk")}`,[[sy("t"),"times","s"]],"300 − 90 − 60 = 150 s."),
+ EQ("Time until a limit",`${sy("t")} = (${sy("T","limit")} − ${sy("T","now")}) ÷ (d${sy("T")}/d${sy("t")})`,[[`d${sy("T")}/d${sy("t")}`,"rate of warming","K/s"]],"(60 − 45) ÷ 0.11 = 136 s."),
+ EQ("Restarting machines by hand",`${sy("t")} = ⌈${sy("N","jobs")} ÷ ${sy("N","teams")}⌉ × ${sy("t","job")}`,[[sy("N","teams"),"teams that can work at the same time; people ÷ people per job, rounded down","–"]],"5 chillers, 1 team of two: 5 × 12 = 60 min. Two teams: 3 × 12 = 36 min.")],
+m25:[
+ EQ("Pump power that a dirty filter adds, and its cost",`Δ${sy("P")} = ${sy("V̇")} × Δ${sy("p")} ÷ ${sy("η")}<br>${sy("C")} = Δ${sy("P")} × 8,760 h × ${sy("c","e")}`,[["Δ"+sy("p"),"extra pressure drop","kPa"],[sy("c","e"),"electricity price","$/kWh"]],"0.215 × 50 ÷ 0.70 = 15.4 kW, and 15.4 × 8,760 × 0.08 = $10,792 a year.")],
+m26:[
+ EQ("Value today of a yearly saving",`PV = ${sy("S")} × (1 − (1 + ${sy("r")})<sup>−n</sup>) ÷ ${sy("r")}<br>NPV = PV − ${sy("I")}`,[[sy("S"),"saving each year","$"],[sy("r"),"interest rate, as a fraction (8% = 0.08)","–"],[sy("n"),"years","–"],[sy("I"),"price paid today","$"],["NPV","net present value; positive means do it","$"]],
+  "Factor for 15 years at 8%: (1 − 1.08⁻¹⁵) ÷ 0.08 = 8.56. $50,000 × 8.56 − $300,000 = $128,000."),
+ EQ("Simple payback",`payback = ${sy("I")} ÷ ${sy("S")}`,[],"$60,000 ÷ $15,000 a year = 4 years."),
+ EQ("Rent lost, and what an hour of computers costs",`rent lost = ${sy("P","IT")} × rent × months<br>cost per hour = ${sy("C","IT")} ÷ (years × 8,760)`,[[sy("P","IT"),"computing power","kW"],["rent","price for each kW and month","$/(kW·month)"],[sy("C","IT"),"price of the computers","$"]],"10,000 kW × $170 × 2 = $3.4 million. $250 million ÷ (5 × 8,760) = $5,700 an hour, lost whether the hall computes or not.")],
+m27:[
+ EQ("The water limit of evaporation",`${sy("V")} = ${sy("Q")} × ${sy("t")} ÷ ${sy("h","fg")}`,[[sy("Q"),"heat","kW"],[sy("t"),"time; a year is 31.54 million s","s"],[sy("h","fg"),"2,430","kJ/kg"]],"1,000 kW × 31.54 × 10⁶ s ÷ 2,430 = 12.98 million kg = 12,980 m³ for 1 MW a year."),
+ EQ("A radiator in space",`${sy("A")} = ${sy("Q")} ÷ (2 × ${sy("q")})`,[[sy("A"),"radiator area","m²"],[sy("q"),"heat radiated from each side","kW/m²"]],"120 kW ÷ (2 × 0.6) = 100 m²."),
+ EQ("Pipe for one 600 kW rack",`${sy("V̇")} = ${sy("Q")} ÷ (${sy("ρc")} × Δ${sy("T")}),  ${sy("d")} = √(4 ${sy("V̇")} ÷ (π ${sy("u")}))`,[],"600 kW ÷ (3,960 × 10) = 0.0152 m³/s = 15 L/s, and √(4 × 0.0152 ÷ (π × 2.5)) = 0.088 m.")],
+m28:[
+ EQ("Lowest possible PUE from electrical losses",`PUE${"<sub>min</sub>"} = 1 ÷ (${sy("η","UPS")} × ${sy("η","trafo")})`,[[sy("η"),"efficiency of each step in the power path","–"]],"1 ÷ (0.97 × 0.985) = 1.047."),
+ EQ("PUE at part load",`PUE(${sy("x")}) = (${sy("x")} ${sy("P","IT")} + ${sy("P","fixed")} + ${sy("x")} ${sy("P","var")}) ÷ (${sy("x")} ${sy("P","IT")})`,[[sy("x"),"load as a fraction of full load","–"],[sy("P","fixed"),"overhead that never changes","MW"],[sy("P","var"),"overhead at full load that follows the load","MW"]],"(3 + 0.8 + 0.3) ÷ 3 = 1.37 at 30% load."),
+ EQ("A cooler with a smaller approach",`${sy("Q","2")} = ${sy("Q","1")} × ${sy("a","2")} ÷ ${sy("a","1")}`,[[sy("a"),"approach of the cooler","K"]],"0.5 MW × 4 ÷ 6 = 0.33 MW, so 8.5 ÷ 0.33 = 26 coolers instead of 17.")]
+};
+const DIVEQS={
+d6:[EQ("Why boiling needs less flow",`sensible: ${sy("q")} = ${sy("c","p")} × Δ${sy("T")}    boiling: ${sy("q")} = ${sy("h","fg")}`,[[sy("q"),"heat that one kilogram takes","kJ/kg"],[sy("c","p"),"specific heat of the liquid","kJ/(kg·K)"],[sy("h","fg"),"heat to boil one kilogram","kJ/kg"]],"Water warmed by 10 K: 4.2 × 10 = 42 kJ/kg. A refrigerant that boils: 150 to 200 kJ/kg, so 4 to 5 times less mass flow.")],
+d7:[EQ("Decibels add as logarithms",`${sy("L")} = 10 log₁₀ (10<sup>L₁/10</sup> + 10<sup>L₂/10</sup> + …)<br>fan speed: ${sy("L","2")} ≈ ${sy("L","1")} + 50 log₁₀ (${sy("n","2")} ÷ ${sy("n","1")})`,[[sy("L"),"sound level","dB"],[sy("n"),"fan speed","rpm"]],"Two machines of 60 dB: 10 log₁₀ (2 × 10⁶) = 63 dB. Half speed: 50 log₁₀ 0.5 = −15 dB.")],
+d9:[EQ("Drain and fresh water",`${sy("B")} = ${sy("E")} ÷ (${sy("C")} − 1)    ${sy("M")} = ${sy("E")} × ${sy("C")} ÷ (${sy("C")} − 1)`,[[sy("E"),"evaporation","m³"],[sy("C"),"cycles of concentration","–"],[sy("B"),"drain","m³"],[sy("M"),"fresh water","m³"]],"At 3 cycles: drain = 50% and fresh water = 150% of the evaporation.")],
+d12:[EQ("Arc flash energy, as a rough proportion",`${sy("E")} ∝ ${sy("I")} × ${sy("t")} ÷ ${sy("D")}²`,[[sy("E"),"heat energy reaching the worker","cal/cm²"],[sy("I"),"fault current","kA"],[sy("t"),"time until the breaker opens","s"],[sy("D"),"distance from the arc","m"]],"A breaker that opens in 0.05 s instead of 0.5 s cuts the energy by ten. Twice the distance gives a quarter.","A proportion for thinking, not for design. Real labels come from IEEE 1584 calculations.")],
+d14:[EQ("Current at a direct voltage",`${sy("I")} = ${sy("P")} ÷ ${sy("U")}`,[[sy("I"),"current","A"],[sy("P"),"power","W"],[sy("U"),"voltage","V"]],"130,000 W ÷ 54 V = 2,400 A. 1,000,000 W ÷ 54 V = 18,500 A. At 800 V: 1,250 A.")]
+};
+for(const k in EQS)if(MODS[k])MODS[k].eqs=EQS[k].join("");
+for(const k in DIVEQS)if(DIVES[k])DIVES[k].eqs=DIVEQS[k].join("");
+
 /* ---------- cause and effect: predict first, then compare ---------- */
 const AREAS=[["chip","Chip temperature",["colder","same","hotter"]],["loop","Coolant loop: flow and pump work",["less","same","more"]],["heat","Work to push the heat outside",["less","same","more"]],["pow","Peak power from the grid",["less","same","more"]],["wat","Water used on the site",["less","same","more"]],["bld","Building: space and weight",["less","same","more"]],["rel","Risk of a stop",["less","same","more"]],["cost","Total cost",["less","same","more"]]];
 const EFFECTS=[
-["The racks now need coolant at 30 °C instead of 45 °C","m10",{chip:[-1,"The whole ladder moves down by 15 °C."],loop:[0,"The heat and the temperature rise are the same, so the flow is the same."],heat:[1,"The dry cooler limit falls from 35 °C to 20 °C outdoors. Compressors run for thousands of hours."],pow:[1,"Chillers run in the hottest hour, about 1 to 2 MW more."],wat:[0,"Nothing evaporates in a dry plant. With towers, the need rises a little."],bld:[1,"Chillers, more transformers and more generators need space."],rel:[1,"Restarting a chiller takes minutes, and there are more machines that can fail. The colder start gives some extra seconds."],cost:[1,"More machines and more electricity."]}],
-["Racks go from 130 to 260 kW, and the hall stays at 10 MW","m2",{chip:[0,"If each chip still gets its share of coolant, its temperature stays."],loop:[0,"The total flow is the same. Only the pipes at each rack get wider."],heat:[0,"10 MW are 10 MW."],pow:[0,"The computers use the same power."],wat:[0,"The same heat goes outside in the same way."],bld:[-1,"Half as many racks and less hall. Each rack is heavier, so check the floor and the way to it."],rel:[1,"The coolant beside each chip is the same or less, and one failed rack loses twice as much work."],cost:[0,"Less hall, stronger parts. The two almost cancel."]}],
-["The coolant may get 15 °C warmer in the rack, not 10 °C","m7",{chip:[1,"The last chips on the path see warmer coolant."],loop:[-1,"One third less flow. In the same pipes, the pump needs far less power."],heat:[0,"The heat is the same. The warmer return even helps the coolers a little."],pow:[0,"The pumps save some tens of kilowatts, which is small beside 12 MW."],wat:[0,"No change."],bld:[-1,"Smaller pipes and pumps, if you decide before you build."],rel:[0,"Less flow gives less reserve at the chip, and pumps with more reserve. It depends on the control."],cost:[-1,"Pipes and pumps get smaller."]}],
-["You buy a second spare dry cooler","m23",{chip:[0,"The coolant still arrives at 45 °C."],loop:[0,"The flow is the same."],heat:[-1,"More surface, slower fans. All 19 run together."],pow:[0,"A few kilowatts of fan power less."],wat:[0,"Dry stays dry."],bld:[1,"One more machine in the yard, and some more pipe."],rel:[-1,"You survive a failure during a repair. A shared controller would still stop all 19."],cost:[1,"About $250,000, a small part of the hall."]}],
-["The town forbids evaporation. Towers are replaced by dry coolers","m11",{chip:[0,"As long as the hall accepts 45 °C coolant, nothing changes at the chip. In very hot hours, it may slow down."],loop:[0,"The rack side does not notice."],heat:[1,"Dry coolers see the air temperature and not the wet bulb. Fans work harder in summer."],pow:[1,"More fan power in the hottest hour, and perhaps a trim chiller."],wat:[-1,"From about 80,000 m³ a year to zero."],bld:[1,"Dry coolers need much more area."],rel:[0,"You no longer depend on the water supply, but you now depend on the hot afternoon."],cost:[1,"More coil surface. The water itself was cheap."]}],
-["The computers lose their battery backup. Pumps keep it","m15",{chip:[0,"In normal hours, nothing changes."],loop:[0,"The pumps keep their batteries."],heat:[-1,"The UPS losses of 0.4 MW mostly disappear, and with them their heat."],pow:[-1,"The same 0.4 MW less."],wat:[0,"No change in a dry plant."],bld:[-1,"Battery rooms shrink, and so do their fire walls."],rel:[1,"Each short dip stops the computing. For AI training this can be acceptable."],cost:[-1,"About $5 million less to build in our example."]}],
-["The same hall moves from Columbus to Phoenix","m11",{chip:[0,"At full plant, the coolant stays at 45 °C. In too hot hours, chips get hotter or slow down."],loop:[0,"The inside of the hall is the same."],heat:[1,"More than 1,500 hours a year are above 35 °C. Fans run faster, and spray or a chiller is needed."],pow:[1,"Compressors and fans in the afternoon, when the grid is weakest."],wat:[1,"If you choose spray, a few thousand m³ a year."],bld:[1,"More coolers or a trim chiller."],rel:[1,"In a long heat wave, the spare cooler is not a spare."],cost:[1,"More machines and more electricity. The price of electricity may change the sum."]}],
-["The computers run at 40% on average instead of 80%","m28",{chip:[-1,"Less power, smaller steps in the ladder."],loop:[-1,"Pumps can slow down, if the control allows it."],heat:[-1,"Half of the heat, and fans at low speed."],pow:[0,"The electrical system must still be ready for the full load."],wat:[-1,"Less heat, less evaporation, if you have any."],bld:[0,"The building is already there."],rel:[-1,"More spares than you planned. Watch out for low flow and humidity."],cost:[0,"The yearly bill falls a little, but each useful kWh of computing costs almost twice as much."]}],
-["Nobody changes the filters for two years","m9",{chip:[1,"Less flow reaches the plates."],loop:[1,"The pumps push against more resistance."],heat:[0,"The heat outside is almost the same."],pow:[0,"Some kilowatts more for pumps."],wat:[0,"No change."],bld:[0,"No change."],rel:[1,"The reserve of the pumps shrinks in silence. The next failure finds none."],cost:[1,"More pump energy every hour, and then a repair of the cold plates."]}],
-["98% of the heat goes into liquid, not 85%","m6",{chip:[0,"The main chips were on liquid already. Small parts get cooler."],loop:[1,"1.3 MW more in the coolant, 15% more flow."],heat:[-1,"Heat leaves at 45 °C through dry coolers and not at 20 °C through a chiller."],pow:[-1,"The chillers and fan walls for air almost disappear."],wat:[0,"No change in a dry plant."],bld:[-1,"Fewer fan walls, more pipe inside the racks."],rel:[1,"More connections that can leak, and the air plant can no longer help."],cost:[0,"Less air plant, more expensive racks."]}],
-["The noise limit at night falls by 6 dB","m18",{chip:[0,"The coolers still do their job."],loop:[0,"The rack side does not notice."],heat:[-1,"More coolers with slower fans use less fan power."],pow:[0,"The hottest hour is in the afternoon. A little less fan power."],wat:[0,"No change."],bld:[1,"More coolers, or a wall that must not block the air."],rel:[-1,"More coolers are more reserve on a hot day."],cost:[1,"You pay for surface instead of speed."]}],
-["The utility offers power two years earlier, if you can drop 20% for 50 hours a year","m16",{chip:[0,"In normal hours, no change."],loop:[0,"Perhaps a tank for warm water or cold water, which gives time."],heat:[0,"In those hours, you shift the work of the chillers. The rest of the year is the same."],pow:[-1,"Lower in exactly the hours that count for the grid."],wat:[0,"No change."],bld:[1,"Space for a tank or batteries."],rel:[1,"A new way to stop something by mistake. Test the reaction under real load."],cost:[-1,"Two years of earlier income are worth far more than the tank."]}]];
+["The racks now accept coolant only up to 30 °C, not 45 °C","m10",{chip:[-1,"The chip always sits 30 °C above its coolant (1,000 W × 0.03 °C/W), because its power and its cold plate did not change. Coolant at 45 °C gives a 75 °C chip, coolant at 30 °C gives 60 °C. Every step of the temperature ladder in module 10 moves down by the same 15 °C."],loop:[0,"The heat and the temperature rise are the same, so the flow is the same."],heat:[1,"The dry coolers now reach their limit at 20 °C outdoors (30 − 4 − 6) instead of 35 °C. Above 20 °C, compressors must run, and in Columbus that is about 2,700 hours in an average year."],pow:[1,"Chillers run in the hottest hour, about 1 to 2 MW more."],wat:[0,"Nothing evaporates in a dry plant. With towers, the need rises a little."],bld:[1,"Chillers, more transformers and more generators need space."],rel:[1,"Restarting a chiller takes minutes, and there are more machines that can fail. The colder start gives some extra seconds."],cost:[1,"More machines and more electricity."]},"What stays the same: the chips and their power (1,000 W each), the cold plates and the 10 MW. Only the coolant temperature that the racks require changes. If a hotter chip were the reason, as in module 5, the chip would stay at 75 °C instead."],
+["Racks go from 130 to 260 kW, and the hall stays at 10 MW","m2",{chip:[0,"If each chip still gets its share of coolant, its temperature stays."],loop:[0,"The total flow is the same. Only the pipes at each rack get wider."],heat:[0,"10 MW are 10 MW."],pow:[0,"The computers use the same power."],wat:[0,"The same heat goes outside in the same way."],bld:[-1,"Half as many racks and less hall. Each rack is heavier, so check the floor and the way to it."],rel:[1,"Each chip gets the same flow if the rack pipes are sized for it, but there is less spare flow inside each rack, and one failed rack loses twice as much work."],cost:[0,"Less hall, stronger parts. The two almost cancel."]},"What stays the same: the chips and the total of 10 MW, and the coolant still enters at 45 °C. Each rack holds twice as many chips, so there are 39 racks instead of 77."],
+["The coolant may warm by 15 °C in the rack, not 10 °C","m7",{chip:[1,"The last chips on the path see coolant up to 5 °C warmer, so they run up to 5 °C hotter. The first chips do not change."],loop:[-1,"Flow = heat ÷ (ρc × warming). 15 instead of 10 means one third less flow. In the same pipes, pump power follows flow³, so it falls to about (2/3)³ = 30%."],heat:[0,"The heat is the same. The warmer return even helps the coolers a little."],pow:[0,"The pumps save some tens of kilowatts, which is small beside 12 MW."],wat:[0,"No change."],bld:[-1,"Smaller pipes and pumps, if you decide before you build."],rel:[0,"Less flow gives less reserve at the chip, and pumps with more reserve. It depends on the control."],cost:[-1,"Pipes and pumps get smaller."]},"What stays the same: the chips, the 10 MW, and the coolant still enters the racks at 45 °C. Only the allowed warming changes, so the coolant leaves at 60 °C instead of 55 °C."],
+["You buy a second spare dry cooler","m23",{chip:[0,"The coolant still arrives at 45 °C."],loop:[0,"The flow is the same."],heat:[-1,"More surface, slower fans. All 19 run together."],pow:[0,"A few kilowatts of fan power less."],wat:[0,"Dry stays dry."],bld:[1,"One more machine in the yard, and some more pipe."],rel:[-1,"You survive a failure during a repair. A shared controller would still stop all 19."],cost:[1,"About $250,000, a small part of the hall."]},"What stays the same: the hall, the chips and the load. The yard goes from 17 + 1 to 17 + 2 dry coolers."],
+["The town forbids evaporation. Towers are replaced by dry coolers","m11",{chip:[0,"As long as the hall accepts 45 °C coolant, nothing changes at the chip. In very hot hours, it may slow down."],loop:[0,"The rack side does not notice."],heat:[1,"Dry coolers see the air temperature and not the wet bulb. Fans work harder in summer."],pow:[1,"More fan power in the hottest hour, and perhaps a trim chiller."],wat:[-1,"From about 80,000 m³ a year to zero."],bld:[1,"Dry coolers need much more area."],rel:[0,"You no longer depend on the water supply, but you now depend on the hot afternoon."],cost:[1,"More coil surface. The water itself was cheap."]},"What stays the same: the hall, the chips and the 45 °C coolant. Only the outdoor machines change."],
+["The computers lose their battery backup. Pumps keep it","m15",{chip:[0,"In normal hours, nothing changes."],loop:[0,"The pumps keep their batteries."],heat:[-1,"The UPS losses of 0.4 MW mostly disappear, and with them their heat."],pow:[-1,"The same 0.4 MW less."],wat:[0,"No change in a dry plant."],bld:[-1,"Battery rooms shrink, and so do their fire walls."],rel:[1,"Each short dip stops the computing. For AI training this can be acceptable."],cost:[-1,"About $5 million less to build in our example."]},"What stays the same: the hall and the chips. The UPS batteries for the computers are removed. The pumps and the controls keep theirs."],
+["The same hall moves from Columbus to Phoenix","m11",{chip:[0,"At full plant, the coolant stays at 45 °C. In too hot hours, chips get hotter or slow down."],loop:[0,"The inside of the hall is the same."],heat:[1,"More than 1,500 hours a year are above 35 °C. Fans run faster, and spray or a chiller is needed."],pow:[1,"Compressors and fans in the afternoon, when the grid is weakest."],wat:[1,"If you choose spray, a few thousand m³ a year."],bld:[1,"More coolers or a trim chiller."],rel:[1,"In a long heat wave, the spare cooler is not a spare."],cost:[1,"More machines and more electricity. The price of electricity may change the sum."]},"What stays the same: the hall, the chips, the 45 °C coolant and the dry coolers. Only the weather changes."],
+["The computers run at 40% on average instead of 80%","m28",{chip:[-1,"Less power, smaller steps in the ladder."],loop:[-1,"Pumps can slow down, if the control allows it."],heat:[-1,"Half of the heat, and fans at low speed."],pow:[0,"The electrical system must still be ready for the full load."],wat:[-1,"Less heat, less evaporation, if you have any."],bld:[0,"The building is already there."],rel:[-1,"More spares than you planned. Watch out for low flow and humidity."],cost:[0,"The yearly bill falls a little, but each useful kWh of computing costs almost twice as much."]},"What stays the same: the building and all equipment, built for 10 MW. The computers only do less work on average."],
+["Nobody changes the filters for two years","m9",{chip:[1,"Less flow reaches the plates."],loop:[1,"The pumps push against more resistance."],heat:[0,"The heat outside is almost the same."],pow:[0,"Some kilowatts more for pumps."],wat:[0,"No change."],bld:[0,"No change."],rel:[1,"The reserve of the pumps shrinks in silence. The next failure finds none."],cost:[1,"More pump energy every hour, and then a repair of the cold plates."]},"What stays the same: the hall and the load. Only the cleaning of the coolant filters stops."],
+["98% of the heat goes into liquid, not 85%","m6",{chip:[0,"The main chips were on liquid already. Small parts get cooler."],loop:[1,"1.3 MW more in the coolant, 15% more flow."],heat:[-1,"Heat leaves at 45 °C through dry coolers and not at 20 °C through a chiller."],pow:[-1,"The chillers and fan walls for air almost disappear."],wat:[0,"No change in a dry plant."],bld:[-1,"Fewer fan walls, more pipe inside the racks."],rel:[1,"More connections that can leak, and the air plant can no longer help."],cost:[0,"Less air plant, more expensive racks."]},"What stays the same: the 10 MW and the 45 °C coolant. Newer servers send more of their heat into the cold plates and less into the air."],
+["The noise limit at night falls by 6 dB","m18",{chip:[0,"The coolers still do their job."],loop:[0,"The rack side does not notice."],heat:[-1,"More coolers with slower fans use less fan power."],pow:[0,"The hottest hour is in the afternoon. A little less fan power."],wat:[0,"No change."],bld:[1,"More coolers, or a wall that must not block the air."],rel:[-1,"More coolers are more reserve on a hot day."],cost:[1,"You pay for surface instead of speed."]},"What stays the same: the hall and its heat. Only the night limit at the neighbors falls by 6 dB, for example from 45 to 39 dB."],
+["The utility offers power two years earlier, if you can drop 20% for 50 hours a year","m16",{chip:[0,"In normal hours, no change."],loop:[0,"Perhaps a tank for warm water or cold water, which gives time."],heat:[0,"In those hours, you shift the work of the chillers. The rest of the year is the same."],pow:[-1,"Lower in exactly the hours that count for the grid."],wat:[0,"No change."],bld:[1,"Space for a tank or batteries."],rel:[1,"A new way to stop something by mistake. Test the reaction under real load."],cost:[-1,"Two years of earlier income are worth far more than the tank."]},"What stays the same: the hall and the chips. The deal: you connect two years earlier, and you lower your load by 20% for up to 50 hours a year when the utility asks."]];
 function effectsView(m){
   S.fx=S.fx||{};const pick=F.fxi=F.fxi||{i:Object.keys(S.fx).length%EFFECTS.length};
-  m.innerHTML=`<h1>Cause and effect</h1><p class="lede">In a data center, nothing changes alone. Choose a change, predict what happens in eight places, and then compare. After a few of them you will feel how the parts hang together.</p><div class="fig" id="fx"></div><p class="meta" style="margin-top:14px">“Same” means that the change is small beside the others. All answers are for our 10 MW hall with dry coolers, if the text does not say otherwise. If your reason is good and the arrow is different, your reason counts.</p>${foot(["home","Course"],null)}`;
+  m.innerHTML=`<h1>Cause and effect</h1><p class="lede">In a data center, nothing changes alone. Choose a change, predict what happens in eight places, and then compare. After a few of them you will feel how the parts hang together.</p><div class="fig" id="fx"></div><p class="meta" style="margin-top:14px">Each change says what stays the same. Everything else is as in our example hall: 10 MW of computers in 77 racks of 130 kW, chips of 1,000 W, coolant to the racks at 45 °C, 85% of the heat in liquid, and 17 + 1 dry coolers in Columbus, Ohio. “Same” means that the change is small beside the others. If your reason is good and the arrow is different, your reason counts.</p>${foot(["home","Course"],null)}`;
   const box=m.querySelector("#fx");
   function draw(focus){
-    const i=pick.i,[t,mod,A]=EFFECTS[i],D=S.fx[i]=S.fx[i]||{},g=D.g=D.g||{},n=AREAS.filter(a=>g[a[0]]!=null).length,ok=AREAS.filter(([k])=>g[k]===A[k][0]).length;
+    const i=pick.i,[t,mod,A,keep]=EFFECTS[i],D=S.fx[i]=S.fx[i]||{},g=D.g=D.g||{},n=AREAS.filter(a=>g[a[0]]!=null).length,ok=AREAS.filter(([k])=>g[k]===A[k][0]).length;
     box.innerHTML=`<div class="sl"><label for="fx-i">Choose a change</label><select id="fx-i">${EFFECTS.map((e,j)=>`<option value="${j}" ${j===i?"selected":""}>${j+1}. ${e[0]}${S.fx[j]&&S.fx[j].open?" ✓":""}</option>`).join("")}</select></div>
-    <p style="font-family:var(--serif);font-size:22px;line-height:1.35;margin:18px 0 6px">${t}</p><div class="fx">${AREAS.map(([k,name,w])=>`<div class="fxr"><div class="fxn">${name}</div><div class="fxb" role="group" aria-label="${name}">${[-1,0,1].map(v=>{const on=g[k]===v,right=D.open&&A[k][0]===v,bad=D.open&&on&&!right;return`<button type="button" id="fx-${k}-${v+1}" data-k="${k}" data-v="${v}" aria-pressed="${on}" class="${right?"right":bad?"wrong":on?"on":""}" ${D.open?"disabled":""}>${w[v+1]}${right?" ✓":bad?" ✕":""}</button>`}).join("")}</div>${D.open?`<div class="fxw">${A[k][1]}</div>`:""}</div>`).join("")}</div>
+    <p style="font-family:var(--serif);font-size:22px;line-height:1.35;margin:18px 0 6px">${t}</p>${keep?`<p class="meta" style="margin:0 0 10px">${keep}</p>`:""}<div class="fx">${AREAS.map(([k,name,w])=>`<div class="fxr"><div class="fxn">${name}</div><div class="fxb" role="group" aria-label="${name}">${[-1,0,1].map(v=>{const on=g[k]===v,right=D.open&&A[k][0]===v,bad=D.open&&on&&!right;return`<button type="button" id="fx-${k}-${v+1}" data-k="${k}" data-v="${v}" aria-pressed="${on}" class="${right?"right":bad?"wrong":on?"on":""}" ${D.open?"disabled":""}>${w[v+1]}${right?" ✓":bad?" ✕":""}</button>`}).join("")}</div>${D.open?`<div class="fxw">${A[k][1]}</div>`:""}</div>`).join("")}</div>
     <div class="btns">${D.open?`<button type="button" class="btn main" data-a="next">Next change</button><button type="button" class="btn" data-a="again">Predict again</button>`:`<button type="button" class="btn main" data-a="open" ${n?"":"disabled"}>Compare</button>`}</div>
     <div class="say" aria-live="polite"><p>${D.open?`${ok} of 8 as in the course. Read the reasons where you differ. More about it: <a href="#${mod}">module ${MODS[mod].n}</a>.`:n?`${n} of 8 predicted.`:"Tap one word in each line."}</p></div>`;
     if(focus){const e=document.getElementById(focus);e&&e.focus({preventScroll:true})}
@@ -4276,7 +4467,32 @@ function nav(){
 }
 
 /* ---------- questions ---------- */
-function numParse(t){const s=String(t).trim().replace(/[, $]/g,"");return s===""?NaN:Number(s)}
+/* a number or a small calculation: + − × ÷ ( ) ^ √ sqrt cbrt ln log exp abs π, e.g. 75*0.7^3 or sqrt(2)*10.
+   A tiny parser, so nothing typed is run as code. */
+function numParse(t){
+  let s=String(t).trim();if(!s)return NaN;
+  s=s.replace(/(\d),(?=\d{3}(?!\d))/g,"$1").replace(/[\s$%]/g,"").replace(/[×·⋅∙]/g,"*").replace(/÷/g,"/").replace(/[−–—]/g,"-")
+     .replace(/\*\*/g,"^").replace(/²/g,"^2").replace(/³/g,"^3").replace(/√/g,"sqrt").replace(/π/g,"pi").replace(/,/g,".").toLowerCase()
+     .replace(/(\d|\))x(?=[\d.(]|pi|sqrt|cbrt)/g,"$1*");
+  let i=0;
+  const peek=()=>s[i],eat=c=>s[i]===c?(i++,true):false;
+  const FN={sqrt:Math.sqrt,cbrt:Math.cbrt,ln:Math.log,log:Math.log10,exp:Math.exp,abs:Math.abs};
+  function atom(){
+    if(eat("(")){const v=expr();if(!eat(")"))throw 0;return v}
+    const m=/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/.exec(s.slice(i));
+    if(m){i+=m[0].length;return Number(m[0])}
+    const w=/^[a-z]+/.exec(s.slice(i));
+    if(w){i+=w[0].length;if(w[0]==="pi")return Math.PI;const f=FN[w[0]];if(!f)throw 0;
+      if(eat("(")){const v=expr();if(!eat(")"))throw 0;return f(v)}return f(power())}
+    throw 0;
+  }
+  function power(){const b=atom();return eat("^")?Math.pow(b,unary()):b}
+  function unary(){if(eat("-"))return-unary();if(eat("+"))return unary();return power()}
+  function term(){let v=unary();for(;;){if(eat("*"))v*=unary();else if(eat("/"))v/=unary();else if(peek()&&/[\d(a-z]/.test(peek()))v*=unary();else return v}}
+  function expr(){let v=term();for(;;){if(eat("+"))v+=term();else if(eat("-"))v-=term();else return v}}
+  try{const v=expr();return i===s.length?v:NaN}catch{return NaN}
+}
+const isCalc=t=>/[-+*/×÷^√()²³a-zπ]/i.test(String(t).trim().replace(/^[-+]/,"").replace(/e[+-]?\d+$/i,""));
 const fmtIn=v=>Number.isInteger(v)?String(v):String(+v.toFixed(4));
 /* store = object that keeps the answer under key; hold = show no feedback yet */
 function question(q,id,store,key,{hold=false,num,after,again}={}){
@@ -4285,7 +4501,7 @@ function question(q,id,store,key,{hold=false,num,after,again}={}){
   function show(){
     const v=store[key],has=v!=null,open=!has||hold;
     if(q.v!=null){
-      body.innerHTML=`<div class="numrow"><input type="text" inputmode="decimal" id="${id}-in" aria-label="Your answer${q.u?" in "+q.u:""}" value="${has?esc(fmtIn(v)):""}" ${open?"":"disabled"}><span class="unit">${q.u}</span>${hold?"":open?`<button type="button" class="btn" data-ok>Check</button>`:`<button type="button" class="btn plain" data-re>Try again</button>`}</div>`;
+      body.innerHTML=`<div class="numrow"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" id="${id}-in" aria-label="Your answer${q.u?" in "+q.u:""}" aria-describedby="${id}-tip" value="${has?esc(fmtIn(v)):""}" ${open?"":"disabled"}><span class="unit">${q.u}</span>${hold?"":open?`<button type="button" class="btn" data-ok>Check</button>`:`<button type="button" class="btn plain" data-re>Try again</button>`}</div>${open?`<p class="calctip" id="${id}-tip"><span class="calcval" aria-live="polite"></span><span class="calchow">You can type a number or the calculation itself, for example <code>75*0.7^3</code> or <code>sqrt(4*0.215/(3.14*2.5))</code>. It understands + − × ÷, ^ for powers, sqrt( ) and π.</span></p>`:""}`;
     }else{
       body.innerHTML=`<div class="opts">${q.o.map((o,i)=>{const cls=!hold&&has?(i===q.a?" right":i===v?" wrong":""):"";const on=has&&v===i;
         return`<button type="button" class="opt${cls}" data-o="${i}" ${hold?`aria-pressed="${on}"`:has?"disabled":""} ${hold&&on?'style="border-color:var(--accent);background:var(--accent-wash)"':""}><span class="mk" aria-hidden="true" ${hold&&on?'style="background:var(--accent);border-color:var(--accent)"':""}>${cls===" right"?"✓":cls===" wrong"?"×":""}</span><span>${o}</span></button>`}).join("")}</div>`;
@@ -4296,11 +4512,11 @@ function question(q,id,store,key,{hold=false,num,after,again}={}){
   el.addEventListener("click",e=>{
     const o=e.target.closest("[data-o]");
     if(o&&!o.disabled){put(+o.dataset.o);if(hold){const b=body.querySelector(`[data-o="${store[key]}"]`);b&&b.focus({preventScroll:true})}}
-    if(e.target.closest("[data-ok]")){const n=numParse(body.querySelector("input").value);if(Number.isFinite(n))put(n);else{why.textContent="Type a number first."}}
+    if(e.target.closest("[data-ok]")){const n=numParse(body.querySelector("input").value);if(Number.isFinite(n))put(n);else{why.textContent=body.querySelector("input").value.trim()?"I can't read that calculation. Check the brackets and signs, for example 10*8760*0.05.":"Type a number or a calculation first."}}
     if(e.target.closest("[data-re]")){delete store[key];save();show();after&&after(null)}
   });
   el.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input")&&!hold){e.preventDefault();el.querySelector("[data-ok]")&&el.querySelector("[data-ok]").click()}});
-  el.addEventListener("input",e=>{if(hold&&e.target.matches("input")){const n=numParse(e.target.value);if(Number.isFinite(n))store[key]=n;else delete store[key];save();after&&after(n)}});
+  el.addEventListener("input",e=>{if(e.target.matches("input")){const c=el.querySelector(".calcval");if(c){const raw=e.target.value,n=numParse(raw);c.textContent=raw.trim()&&isCalc(raw)?(Number.isFinite(n)?`= ${fmtIn(n)}${q.u?" "+q.u:""}. `:"Not a complete calculation yet. "):""}}if(hold&&e.target.matches("input")){const n=numParse(e.target.value);if(Number.isFinite(n))store[key]=n;else delete store[key];save();after&&after(n)}});
   show();return el;
 }
 function openQ(o,id){
@@ -4445,6 +4661,7 @@ function moduleView(m,k){
   const fh=h("<div></div>");fg.append(fh);if(x.figAfter)fg.append(h(`<div class="read" style="margin-top:14px">${x.figAfter}</div>`));
   rest.append(step(k+"-deep","Go deeper",`<div class="read">${x.deeper}</div>`));
   const bt=rest.querySelector("#balance");if(bt)bt.innerHTML=balanceTable();
+  if(x.eqs)rest.append(step(k+"-eq","Equations in this module",`<div class="read"><p>Every symbol is defined under its equation, with its unit in brackets. Each example uses numbers from this module, so you can check it with a calculator, or type the same calculation into an answer field below.</p>${x.eqs}</div>`));
   if(x.calc.length){const c=step(k+"-calc","Calculate",`<div class="read"></div>`);x.calc.forEach((q,j)=>c.lastElementChild.append(question(q,`${k}-c${j}`,S.calc,`${k}-${j}`)));rest.append(c)}
   rest.append(step(k+"-prac","Usual practice",`<div class="read">${x.practice}</div>`));
   rest.append(step(k+"-wrong","What goes wrong",`<div class="read">${x.wrong}</div>`));
@@ -4466,8 +4683,8 @@ function checks(host,k,list,title){
 }
 function diveView(m,k){
   const x=DIVES[k],n=phaseOf(k);
-  m.innerHTML=`<h2>${x.t}</h2><p class="lede">${x.d}. This part is optional.</p><div class="read">${x.h}</div>`;
-  if(x.fig){const f=h("<figure></figure>");m.append(f);x.fig(f);if(x.cap)f.append(h(`<figcaption>${x.cap}</figcaption>`));if(x.h2)m.append(h(`<div class="read">${x.h2}</div>`))}
+  m.innerHTML=`<h2>${x.t}</h2><p class="lede">${x.d}. This part is optional.</p><div class="read">${x.h}${x.eqs&&!x.fig?`<h4>Equations</h4>${x.eqs}`:""}</div>`;
+  if(x.fig){const f=h("<figure></figure>");m.append(f);x.fig(f);if(x.cap)f.append(h(`<figcaption>${x.cap}</figcaption>`));if(x.h2||x.eqs)m.append(h(`<div class="read">${x.h2||""}${x.eqs?`<h4>Equations</h4>${x.eqs}`:""}</div>`))}
   checks(m,k,x.check,x.check.length===2?"Two questions":"Check yourself");
   m.append(h(`<div>${foot(["x"+n,"Deep dives"],["p"+n,`Phase ${n}`])}</div>`));
 }
