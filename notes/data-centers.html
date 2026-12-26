@@ -152,6 +152,13 @@ details>div{padding:2px 0 16px}
 .panel .eq{background:var(--bg)}
 .eqb{background:var(--panel);border-radius:12px;padding:16px 18px;margin:0 0 14px}
 .panel .eqb{background:var(--bg)}
+.words{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:10px 22px;margin:0;max-width:880px}
+.words dt{font-weight:600}
+.words dd{margin:0;color:var(--ink)}
+@media (max-width:620px){.words{grid-template-columns:1fr;gap:2px}.words dd{margin:0 0 12px}}
+.firstwords{background:var(--panel);border-radius:12px;padding:16px 18px;margin:0 0 20px}
+.firstwords ul{margin:8px 0 6px}
+.firstwords li{margin:0 0 6px}
 .eqt{font-weight:600;margin:0 0 8px}
 .eqf{font-family:var(--serif);font-size:20px;line-height:1.6;margin:0 0 10px;overflow-x:auto;font-variant-numeric:tabular-nums}
 .eqf i,.sym dt i,.eqx i,.eqn i{font-family:var(--serif);font-style:italic}
@@ -573,7 +580,7 @@ const WARM=[
   {topic:"air",q:"You warm a closed room and add no water. What happens to its relative humidity?",o:["It falls","It rises","It stays the same"],a:0,w:"The amount of vapor stays the same, but warm air could hold more, so the percentage falls. The dew point does not move."},
   {topic:"chill",q:"A chiller removes 500 kW with a COP of 5. How much heat must it give off outdoors?",o:["400 kW","500 kW","600 kW"],a:2,w:"The compressor uses 500 ÷ 5 = 100 kW, and that also becomes heat. 500 + 100 = 600 kW."},
   {topic:"chill",q:"It gets hotter outside, and the chilled water stays at the same temperature. What happens to the compressor power for each kilowatt of cooling?",o:["It falls","It rises","It does not change"],a:1,w:"The gap between the cold side and the hot side grows, so each kilowatt of heat needs more work."},
-  {topic:"phase",q:"A three-phase load draws 1 MW at 400 V with a power factor of 1. What is the current?",o:["About 830 A","About 1,440 A","About 2,500 A"],a:1,w:"1,000,000 ÷ (1.732 × 400) = 1,443 A."},
+  {topic:"phase",q:"A three-phase load draws 1 MW at 400 V with a power factor of 1. What is the current?",o:["About 830 A","About 1,440 A","About 2,500 A"],a:1,w:"For three-phase power, current = power ÷ (√3 × voltage × power factor), and √3 = 1.732. So 1,000,000 ÷ (1.732 × 400 × 1) = 1,443 A. Module 14 explains where the √3 comes from."},
   {topic:"phase",q:"You send the same power at twice the voltage through the same cable. What happens to the loss?",o:["It falls to one quarter","It falls to one half","It doubles"],a:0,w:"The current halves, and the loss follows the square of the current."}
 ];
 
@@ -584,6 +591,16 @@ guess:{q:"Our example is an AI hall with 10 MW of computers that runs all year. 
  o:["About 100 homes","About 1,000 homes","About 10,000 homes"],a:2,
  w:`With cooling and losses the hall draws 12 MW. That is about 105 million kWh a year. An average US home bought ${L(SRC.eia,"10,791 kWh in 2022")}. So the hall equals about 9,700 homes. And 10 MW is small today. Large AI sites are planned in hundreds of megawatts.`},
 explain:`
+<div class="firstwords"><p><b>Eight words you need first.</b> The course explains each one again where it matters.</p><ul>
+<li><b>Server:</b> one computer, built as a flat drawer without screen or keyboard.</li>
+<li><b>Rack:</b> a steel cabinet, about 60 cm wide and 2 m high, that holds servers stacked like drawers.</li>
+<li><b>GPU:</b> the chip that does the AI work, thousands of simple calculations at once. About 1,000 W each, the main heat source.</li>
+<li><b>Network switch and cables:</b> a switch passes data between computers, like a telephone exchange. Every GPU has cables to the switches.</li>
+<li><b>IT load:</b> the power of the computers alone. IT means information technology.</li>
+<li><b>UPS:</b> uninterruptible power supply, batteries with electronics that bridge a power cut until the generators run.</li>
+<li><b>Coolant and CDU:</b> the liquid that flows through plates on the chips, and the cabinet with pumps and a heat exchanger that serves it.</li>
+<li><b>PUE:</b> total power of the site ÷ power of the computers. 1.2 means 20% extra for cooling and losses.</li></ul>
+<p>All other words are on the <a href="#words">Words</a> page.</p></div>
 <p>A data center has one job: it keeps computers running without a break. Computers need electricity, and they turn practically all of it into heat. So the building is really two large machines wrapped around the computers. One brings clean power in. The other carries heat out. The walls, fire protection, guards and network cables all support these two.</p>
 <p>From the mechanical side, picture an electric heater that must never switch off and must never get too hot.</p>
 <h4>Not all data centers want the same thing</h4>
@@ -592,8 +609,8 @@ explain:`
 <tr><td><b>Colocation</b></td><td>An operator owns the building, power and cooling. Tenants bring their own computers.</td><td>The contract: how much power, what temperature, how few interruptions.</td></tr>
 <tr><td><b>Cloud</b></td><td>One very large company owns everything and rents out computing.</td><td>Low cost for each unit of computing. Work can move to another building.</td></tr>
 <tr><td><b>Edge</b></td><td>Small sites close to the users, often with nobody inside.</td><td>Short distance, and simple equipment that runs alone.</td></tr>
-<tr><td><b>AI training</b></td><td>Thousands of graphics chips (GPUs) work on one job together.</td><td>Large power, dense racks, liquid cooling. Location matters less.</td></tr>
-<tr><td><b>AI inference</b></td><td>A finished model answers people's questions.</td><td>Quick answers, so closer to users. The load follows the day.</td></tr>
+<tr><td><b>AI training</b></td><td>Thousands of graphics chips (GPUs) work on one job together for weeks. The job finds the numbers of an AI model: the large set of numbers that a program later uses to answer questions.</td><td>Large power, dense racks, liquid cooling. Location matters less.</td></tr>
+<tr><td><b>AI inference</b></td><td>A finished model answers people's questions, in many small, quick jobs.</td><td>Quick answers, so closer to users. The load follows the day.</td></tr>
 </tbody></table></div>
 <h4>Who is in the room, and what worries them</h4>
 <div class="scroll"><table><tbody>
@@ -606,7 +623,7 @@ explain:`
 </tbody></table></div>
 <h4>What AI changed</h4>
 <ul>
-<li><b>Heat in one place.</b> A typical rack is still near 10 kW. An AI rack is well above 100 kW, so air alone cannot cool it and liquid goes to the chips.</li>
+<li><b>Heat in one place.</b> A typical rack, the steel cabinet that holds the computers, is still near 10 kW. An AI rack is well above 100 kW, so air alone cannot cool it and liquid goes to the chips.</li>
 <li><b>Size.</b> Sites grew from tens to hundreds of megawatts, so the grid connection often takes longer than the building.</li>
 <li><b>Rhythm.</b> Thousands of chips speed up and pause together, so power and heat swing together too.</li>
 </ul>
@@ -627,10 +644,10 @@ calc:[
  {q:"The hall draws 12 MW in every hour of the year. How many GWh is that in a year? A year has 8,760 hours.",v:105.12,tol:.01,u:"GWh",w:"12 MW × 8,760 h = 105,120 MWh, which is 105 GWh."},
  {q:"Electricity costs $0.08 per kWh. What is the yearly bill, in million dollars?",v:8.41,tol:.015,u:"million dollars",w:"105,120,000 kWh × $0.08 = $8.41 million a year."}],
 practice:`
-<p>Size is quoted in megawatts of computing power. You will hear “critical load” or “IT load”. Tenants also rent kilowatts rather than floor area, because power and cooling run out before space does.</p>
+<p>Size is quoted in megawatts of computing power. You will hear “critical load” or “IT load”. IT means information technology, so both words mean the power of the computers alone. Tenants also rent kilowatts rather than floor area, because power and cooling run out before space does.</p>
 <p>Three numbers belong together: computing power, total power, and the grid connection. In our example they are 10 MW, 12 MW, and at least 12 MW plus a margin.</p>`,
 wrong:`
-<p>People say “a 100 MW site” and do not say which of the three they mean. With a PUE of 1.2 and a 10% margin on the connection, the same words can describe three different sites:</p>
+<p>People say “a 100 MW site” and do not say which of the three they mean. With a PUE of 1.2 (total power is 1.2 times the computing power, module 4) and a 10% margin on the connection, the same words can describe three different sites:</p>
 <div class="scroll"><table><thead><tr><th>If 100 MW means</th><th class="n">Computing</th><th class="n">Total</th><th class="n">Connection</th></tr></thead><tbody>
 <tr><td>Computing power</td><td class="n">100 MW</td><td class="n">120 MW</td><td class="n">132 MW</td></tr>
 <tr><td>Total power</td><td class="n">83 MW</td><td class="n">100 MW</td><td class="n">110 MW</td></tr>
@@ -659,9 +676,9 @@ explain:`
 <div class="scroll"><table><thead><tr><th>Part</th><th>What it does</th><th>Why a mechanical engineer cares</th></tr></thead><tbody>
 <tr><td><b>GPU</b></td><td>Does thousands of simple calculations at once.</td><td>It makes most of the heat, about 1,000 W or more on an area the size of a playing card.</td></tr>
 <tr><td><b>CPU</b></td><td>Runs the program and tells the GPUs what to do.</td><td>It makes a few hundred watts and also gets a cold plate.</td></tr>
-<tr><td><b>Memory and storage</b></td><td>Hold the data.</td><td>They dislike heat more than the chips do, and air often cools them.</td></tr>
+<tr><td><b>Memory and storage</b></td><td>Memory is very fast and holds the numbers being worked on. Storage (disks and flash) keeps data when the power is off.</td><td>They dislike heat more than the chips do, and air often cools them.</td></tr>
 <tr><td><b>Switches</b></td><td>Connect the GPUs with each other.</td><td>They are hot too, and the cables block air.</td></tr>
-<tr><td><b>Power shelves</b></td><td>Turn alternating current into about 50 V direct current.</td><td>A few percent is lost as heat, usually into the air.</td></tr>
+<tr><td><b>Power shelves</b></td><td>Turn alternating current (AC, which changes direction 60 times a second) into about 50 V direct current (DC, which flows one way), because chips need DC.</td><td>A few percent is lost as heat, usually into the air.</td></tr>
 <tr><td><b>Busbar</b></td><td>A copper rail at the back that feeds every drawer.</td><td>It carries thousands of amperes, so it is heavy and can get hot.</td></tr>
 <tr><td><b>Manifolds</b></td><td>Two pipes that bring coolant to each drawer and take it back.</td><td>This is where your loop meets the computer.</td></tr>
 </tbody></table></div>
@@ -671,7 +688,7 @@ figIntro:"Select a part to see what it does. Take parts out and watch how much h
 fig:x=>rackFig(x,"rk",F.rack),
 deeper:`
 <h4>Why the GPUs sit so close together</h4>
-<p>GPUs in one job exchange data all the time. The cheapest and coolest way is a plain copper cable. But a very fast signal fades quickly in copper. The standard for the newest speeds aims at ${L(SRC.copper,"about 1 meter of plain copper")}. Glass fiber reaches much farther, but every end needs a small optical module that uses 15 to 30 W.</p>
+<p>GPUs in one job exchange data all the time. The cheapest and coolest way is a plain copper cable. But a very fast signal fades quickly in copper. The standard for the newest speeds aims at ${L(SRC.copper,"about 1 meter of plain copper")}. Glass fiber reaches much farther, but every end needs a small optical module, a converter between electric signal and light, that uses 15 to 30 W.</p>
 <p>So designers put 72 GPUs into one rack and join them with about 5,000 copper cables, roughly 2 km in total. Dense racks are not a fashion. They follow from how far a fast signal can travel in copper.</p>
 <h4>The air part is still large</h4>
 <p>In our example 85% of the heat goes to liquid. The other 15% of 130 kW is 19.5 kW, and air must carry it. That is more than a whole typical rack. Liquid cooling does not remove the air system. It makes room for more computing until the air system is full again.</p>
@@ -696,7 +713,7 @@ check:[
 open:[
  {q:"Why not spread the GPUs over a bigger room and cool them with air?",a:"The GPUs exchange data all the time. In copper, a very fast signal reaches only a meter or two, so a spread-out design needs optical links everywhere. Those cost more, use 15 to 30 W at each end, and add heat and parts that can fail. The designers compared that with the cost of liquid cooling, and liquid cooling won. For work that needs little talking between chips, a spread-out, air-cooled design is still a good answer."},
  {q:"Which parts of a liquid-cooled rack still need air, and what follows for the room?",a:"Memory, storage, network cards, small power converters, power shelves and management switches often have no cold plate. In our example they give off 15% of the heat, or 19.5 kW for each rack. So the room still needs fans, a cold air path and colder water than the chips need. It also means that a hall can be limited by its air system although the liquid loop has plenty left."}],
-watch:`<p>${L(SRC.gb200,"NVIDIA's hardware guide for a rack with 72 GPUs")}. Look at the pictures and find the compute trays, switch trays, power shelves, busbar and manifolds from the table above.</p>
+watch:`<p>${L(SRC.gb200,"NVIDIA's hardware guide for a rack with 72 GPUs")}. Look at the pictures and find the compute trays (drawers with GPUs and CPUs), switch trays (drawers with network switches), power shelves, busbar and manifolds from the table above.</p>
 <p>I also looked for a good rack video. I could not open the pages of the ones I found, so I left them out instead of guessing.</p>`
 },
 
@@ -723,8 +740,8 @@ deeper:`
 <p>This is the first law of thermodynamics, and it is the most useful tool in the whole course. Draw a boundary, then list what crosses it.</p>
 <div class="scroll" id="balance"></div>
 <h4>Why there are two water temperatures</h4>
-<p>The chips accept coolant that is quite warm. NVIDIA's reference design uses ${L(SRC.dsx,"45 °C as its design point")}. Water that hot is warmer than outdoor air on nearly every hour of the year, so heat flows out by itself through a dry cooler. No compressor is needed.</p>
-<p>The room is different. People and small parts need air near 25 °C, so the water for the fan walls must be near 18 to 20 °C. In summer that is colder than the outdoor air, and only a chiller can push the heat uphill. So the site has a <b>warm loop</b> for the chips and a <b>cold loop</b> for the air.</p>
+<p>The chips accept coolant that is quite warm. NVIDIA's reference design uses ${L(SRC.dsx,"45 °C as its design point")}. Water that hot is warmer than outdoor air on nearly every hour of the year, so heat flows out by itself through a dry cooler, an outdoor radiator with large fans. No compressor is needed.</p>
+<p>The room is different. People and small parts need air near 25 °C, so the water for the fan walls (walls of large fans with water coils that cool the room air) must be near 18 to 20 °C. In summer that is colder than the outdoor air, and only a chiller, a refrigeration machine with a compressor, can push the heat uphill. So the site has a <b>warm loop</b> for the chips and a <b>cold loop</b> for the air.</p>
 <p>Look at the prices of the two paths. The warm loop moves 8.5 MW and needs about 0.34 MW for pumps and fans. The cold loop moves only 1.5 MW and needs about 0.55 MW. For each megawatt, the cold path costs nine times as much electricity.</p>`,
 calc:[
  {q:"The batteries and their electronics (the UPS) are 96% efficient and deliver 10 MW to the racks. How much power do they lose, in MW?",v:.4167,tol:.045,u:"MW",w:"The input is 10 ÷ 0.96 = 10.417 MW, so the loss is 0.417 MW. If you wrote 0.4 MW, you took 4% of the output. That is close enough here."},
@@ -790,7 +807,7 @@ calc:[
  {q:"You cut the PUE of the 10 MW hall from 1.20 to 1.15. How many MWh do you save in a year?",v:4380,tol:.01,u:"MWh",w:"0.05 × 10 MW = 0.5 MW, and 0.5 MW × 8,760 h = 4,380 MWh."},
  {q:"At $80 for each MWh, how many dollars is that in a year?",v:350400,tol:.02,u:"dollars",w:"4,380 × $80 = $350,400. This is the most you should pay each year for the improvement."}],
 practice:`
-<p>People quote PUE as a full-year average, never as the best winter day. They also say where the computing power was measured: after the UPS, after the power distribution units, or at the servers. The closer to the servers, the more honest the number.</p>
+<p>People quote PUE as a full-year average, never as the best winter day. They also say where the computing power was measured: after the UPS, after the power distribution units (the power strips in the racks), or at the servers. The closer to the servers, the more honest the number.</p>
 <p>The Uptime Institute's ${L(SRC.pue26,"2026 survey average was 1.52")}. When large sites count for more, it was 1.36. So a claim of 1.1 is possible, but it is far from normal.</p>
 <p>For water, a careful report says whether the number covers the site only or also the power plants. One review shows that ${L(SRC.water,"published water numbers can differ by more than ten times")} because they measure different things.</p>`,
 wrong:`
@@ -911,7 +928,7 @@ d1:{t:"Networks and cabling",d:"Why distance costs time, watts and space",h:`
 <tr><td>Glass fiber with optical modules</td><td>hundreds of meters and more</td><td>about 15 to 30 W at each end</td></tr></tbody></table></div>
 <p>The numbers come from ${L(SRC.copper,"this review of copper and optical links")}. Now multiply. A hall with 10,000 fiber links has 20,000 modules. Take 16.5 W each, near the low end of the range: together they give off 330 kW, in small parts that air must cool.</p>
 <h4>What it means for you as a mechanical engineer</h4>
-<ul><li>Cable bundles in front of fans block air. Route them above the containment, not through it.</li>
+<ul><li>Cable bundles in front of fans block air. Route them above the containment (the doors and roof that keep hot and cold aisles apart, module 6), not through it.</li>
 <li>Every cable opening in a wall or floor leaks cold air. Seal it with a brush or a cover.</li>
 <li>Copper is heavy. A full rack with coolant can weigh about ${L(SRC.hpe,"3,245 lb (1,470 kg)")}.</li>
 <li>Fiber should enter the building at two places far apart. One digger can cut both if they share a trench. This is expert question 5 again.</li></ul>`,
@@ -922,7 +939,7 @@ d2:{t:"How computing load behaves",d:"Rhythm, idle power, and how load can be ca
 <p>You size the cooling for a load. So you should know how that load moves.</p>
 <ul><li><b>Web and office work</b> follows people. It rises in the morning, falls at night, and changes slowly.</li>
 <li><b>AI inference</b> also follows people, with sharper peaks.</li>
-<li><b>AI training</b> runs flat out for weeks, but with a fast rhythm. All chips calculate, then all wait and exchange data, many times a minute. Sometimes the whole job stops to save its state.</li></ul>
+<li><b>AI training</b> runs flat out for weeks, but with a fast rhythm. All chips calculate, then all wait and exchange data, many times a minute. Sometimes the whole job stops to save its state: it copies all its numbers to storage, so that it can restart from there after a failure.</li></ul>
 <p>Idle does not mean off. A server without work still draws a good part of its full power, and that part is heat as well.</p>`,
 fig:x=>swingFig(x,"sw",F.swing),cap:"A simulated minute, not a measurement. The hall jumps between 6 and 10 MW about every two seconds and stops once to save its state. Move the slider to add energy storage.",
 h2:`
@@ -1730,7 +1747,7 @@ calc:[{q:"Our hall sends 1.5 MW into air. The air warms by 12 °C. How many cubi
  {q:"Fan walls use 75 kW at full speed. Better containment lets them run at 70% speed. How many kW do they use now?",v:25.7,tol:.02,u:"kW",w:"75 × 0.7³ = 75 × 0.343 = 25.7 kW."}],
 practice:`<p>${L(U.doe,"The usual target for server inlets is 18 to 27 °C")}. It comes from ASHRAE, the engineering society for heating and cooling. It is a recommendation, not a law, and it is about the inlet, not the room.</p>
 <p>New halls often have a flat concrete floor, enclosed hot aisles and a fan wall along one side. The old picture of a raised floor with cold air underneath is still common in company-owned rooms, and it stops being practical at high rack power.</p>`,
-wrong:`<p>Someone removes a server and forgets the blank panel. The server above it now breathes its neighbor's exhaust. The alarm says “too hot”, so someone lowers the air temperature for the whole hall. Now the chiller works harder all year because of one missing piece of plastic.</p>
+wrong:`<p>Someone removes a server and forgets the blank panel, the cover that closes an empty space in the rack. The server above it now breathes its neighbor's exhaust. The alarm says “too hot”, so someone lowers the air temperature for the whole hall. Now the chiller works harder all year because of one missing piece of plastic.</p>
 <p>Another classic: two cooling units stand side by side with sensors that disagree by a little. One dries the air and the other adds moisture. Both run all day, and the room looks perfect.</p>`,
 check:[
  {k:"u",q:"What is recirculation?",o:["Hot exhaust air returns to the server inlets.","Cold air returns to the fan wall unused.","Water flows backward in the coils."],a:0,w:"The second is bypass. Recirculation heats the servers. Bypass wastes energy."},
@@ -1781,7 +1798,7 @@ check:[
  {k:"c",q:"Building water enters a CDU at 32 °C and the approach is 4 °C. The cold plates add a gap of 30 °C. How hot is the chip?",v:66,tol:.01,u:"°C",w:"32 + 4 = 36 °C coolant, and 36 + 30 = 66 °C."}],
 open:[{q:"What does each loop protect?",a:"The rack loop protects the chips. It is small, filtered and chemically controlled, so narrow channels stay open. It is also a small amount of liquid, so a leak stays small. The building loop protects the owner's freedom. It can use normal pipes, be repaired by normal plumbers, run outdoors with more glycol, and change its temperature with the weather. The CDU keeps the sins of one away from the other. The price is an extra pump and about 4 °C."},
  {q:"How do you keep one leaking rack from stopping a whole row?",a:"I need to notice it, find it and cut it off. Sensors under the connectors and a small pressure watch in the loop notice it. A sensor for each rack finds it. Valves on both sides of each rack cut it off, by hand or by motor. Quick connectors that close when pulled let me remove one server without draining. And the row pipe should be fed from both ends, so closing one section does not starve the racks behind it. Then I test all of this before real servers arrive."}],
-watch:`<p>${yt("PTsOuxwE9Oo","Liquid Cooling for AI: Advanced Architecture Explained")} (Schneider Electric, 47 minutes, a vendor).</p><p>${yt("FsxthdQ_sL4","Inside a Google TPU data center")}. Look for the CDUs and the pipes above the racks.</p>`},
+watch:`<p>${yt("PTsOuxwE9Oo","Liquid Cooling for AI: Advanced Architecture Explained")} (Schneider Electric, 47 minutes, a vendor).</p><p>${yt("FsxthdQ_sL4","Inside a Google TPU data center")} (a TPU is Google's own AI chip). Look for the CDUs and the pipes above the racks.</p>`},
 
 m8:{n:8,nav:"Water loop",t:"How do you design the water loop?",tags:[2,5],
 guess:{q:"One pump gives 215 liters per second. You start a second equal pump beside it. What is the flow now?",
@@ -1798,14 +1815,14 @@ deeper:`
 <div class="eq"><div>Pipe diameter = √(4 × 0.215 m³/s ÷ (π × 2.5 m/s)) = 0.33 m</div><div>Pump power = 0.215 m³/s × 250 kPa ÷ 0.70 = 77 kW</div></div>
 <p>77 kW is under 1% of the computing power. Air could never do this. It is the quiet reason why liquid-cooled sites have a low PUE.</p>
 <h4>Cavitation</h4>
-<p>Water boils when its pressure falls to the vapor pressure. At 20 °C that is 2.3 kPa. At 55 °C it is almost 16 kPa. So a warm loop is closer to boiling at the pump inlet than a cold one. Each pump has a number, NPSH required, for the inlet pressure it needs. Put the pump low and near the expansion tank, and check this for the warmest return, not for cold water.</p>
+<p>Water boils when its pressure falls to the vapor pressure. At 20 °C that is 2.3 kPa. At 55 °C it is almost 16 kPa. So a warm loop is closer to boiling at the pump inlet than a cold one. Each pump has a number, NPSH required (net positive suction head), for how far above boiling the inlet pressure must stay. Put the pump low and near the expansion tank, and check this for the warmest return, not for cold water.</p>
 <h4>Water hammer</h4>
 <p>Moving water is heavy. Stop it at once and the pressure jumps:</p>
 <div class="eq"><div>Pressure jump = density × speed of sound in the pipe × change of speed</div><div>1,000 × 1,200 × 2.5 = 3,000,000 Pa = 30 bar</div></div>
 <p>That can break a pipe that is rated for 10. The full jump appears only if the valve closes faster than the pressure wave needs to run to the end and back. In 100 m of pipe that is about 0.17 seconds. So close slowly, and stop pumps with a ramp.</p>
 <h4>Pipes move</h4>
 <p>Steel grows by about 0.012 mm for each meter and degree. A 100 m pipe that warms from 15 to 55 °C grows by 48 mm. Without loops or bellows it pushes on whatever holds it.</p>`,
-calc:[{q:"The main carries 215 L/s at 2.5 m/s. What is its inner diameter, in centimeters?",v:33.1,tol:.02,u:"cm",w:"√(4 × 0.215 ÷ (3.1416 × 2.5)) = 0.331 m. You would buy the next standard size, which is DN 350."},
+calc:[{q:"The main carries 215 L/s at 2.5 m/s. What is its inner diameter, in centimeters?",v:33.1,tol:.02,u:"cm",w:"√(4 × 0.215 ÷ (3.1416 × 2.5)) = 0.331 m. You would buy the next standard size, which is DN 350 (nominal size 350 mm)."},
  {q:"You run the pump at 80% speed because the hall is not full. It used 77 kW at full speed. How many kW now?",v:39.4,tol:.03,u:"kW",w:"77 × 0.8³ = 39.4 kW, for 80% of the flow."}],
 practice:`<p>Variable-speed pumps with one spare, a ring main, and an isolating valve on both sides of every branch. The ${L(U.ocpspec,"Open Data Center Specification")} keeps liquid below 3 m/s. A buffer tank or a bypass keeps the pumps happy when many rack valves close together.</p>
 <p>Engineers balance the loop with real flow meters before handover, not only on paper.</p>`,
@@ -1842,7 +1859,7 @@ deeper:`
 <div class="scroll"><table><thead><tr><th>Test</th><th>Good range</th><th>What a bad value tells you</th></tr></thead><tbody>
 <tr><td>Glycol content</td><td>24.5 to 27.5%</td><td>Too low: someone topped up with water. Bacteria will follow.</td></tr>
 <tr><td>pH</td><td>8 to 10.5</td><td>Falling: the inhibitor is used up, or glycol is breaking down into acid.</td></tr>
-<tr><td>Copper and iron</td><td>below 3 ppm each</td><td>Rising: a metal is dissolving right now.</td></tr>
+<tr><td>Copper and iron</td><td>below 3 ppm each (parts per million: mg per liter)</td><td>Rising: a metal is dissolving right now.</td></tr>
 <tr><td>Chloride and sulfate</td><td>below 25 ppm each</td><td>High: tap water came in. These salts attack stainless steel.</td></tr>
 <tr><td>Bacteria</td><td>near zero</td><td>Growth has started, usually with a low glycol content.</td></tr></tbody></table></div>
 <p>The ranges come from the ${L(U.pg25,"Open Compute PG25 guideline")}. It also advises against carbon steel and against brass with more than 15% zinc, and asks for filters of 50 microns or finer, with 25 preferred.</p>
@@ -2007,7 +2024,7 @@ deeper:`
 calc:[{q:"A 1,000 W chip sits on 0.5 kg of copper. Copper stores 0.385 kJ per kg and °C. The coolant stops. How many °C per second does it warm?",v:5.19,tol:.02,u:"°C/s",w:"1 kW ÷ (0.5 × 0.385) = 5.2 °C each second. From 75 °C it reaches 90 °C in three seconds."},
  {q:"The loop takes 8.5 MW and may warm by 10 °C. The coolant stores 3.96 MJ per m³ and °C. How many m³ do you need for five minutes?",v:64.4,tol:.015,u:"m³",w:"8.5 MW × 300 s = 2,550 MJ. 2,550 ÷ (3.96 × 10) = 64 m³. The pipes already hold 20."}],
 practice:`<p>Rack pumps and their controls go on battery power first. Then the fans of the hall. Chillers do not, because they are too large, so storage covers them.</p>
-<p>Many sites test this for real before opening: heaters imitate the servers at full load, someone opens the main breaker, and everyone watches the clocks from this module.</p>`,
+<p>Many sites test this for real before opening: heaters imitate the servers at full load, someone opens the main breaker (the large switch that cuts off the grid), and everyone watches the clocks from this module.</p>`,
 wrong:`<p>The tank exists, but its valve does not open. Or the pumps have battery power and their controller does not. Or the chiller restarts, sees warm water, decides that something is wrong, and stops again.</p>
 <p>In ${L(U.syd,"Sydney in 2023")}, a voltage dip stopped all five running chillers. Only one of two spares came on. The team had to restart the rest by hand, on a roof, against the clock.</p>`,
 check:[
@@ -2075,7 +2092,7 @@ fig:FIG.lift,cap:"The two gray assumptions are 5 °C between refrigerant and wat
 <p>Refrigerants leak, and many warm the climate far more than CO₂. The number for this is <b>GWP</b>, global warming potential. The old standard R-410A has about 2,088. ${L(U.epahfc,"US rules limit new cooling equipment for data centers to a GWP of 700")} from January 1, 2027. So new machines use gases such as R-32, R-454B, R-513A or R-1234ze.</p>
 <p>There is a catch. Many of the new gases can burn slowly. They carry the safety class A2L. So charge size, leak sensors and ventilation become part of your design. ${L(U.sehfc,"This overview for data center teams")} shows what to ask suppliers. It is written by a company that sells chillers.</p>
 <h4>Three numbers on a data sheet</h4>
-<ul><li><b>Full-load COP</b> at a stated outdoor temperature. Compare only at the same temperature.</li><li><b>Part-load value</b> (IPLV). It assumes office buildings. A data center runs flat all year, so calculate your own.</li><li><b>Highest outdoor temperature</b> at which it still runs. This is the one that decides your heat wave.</li></ul>`,
+<ul><li><b>Full-load COP</b> at a stated outdoor temperature. Compare only at the same temperature.</li><li><b>Part-load value</b> (IPLV, integrated part-load value). It assumes office buildings. A data center runs flat all year, so calculate your own.</li><li><b>Highest outdoor temperature</b> at which it still runs. This is the one that decides your heat wave.</li></ul>`,
 check:[{k:"u",q:"What sets most of the compressor's work?",o:["The lift between cold side and hot side","The color of the refrigerant","The length of the water pipes"],a:0,w:"More lift, more work for each kilowatt of cooling."},
 {k:"w",q:"You compare two chillers. One data sheet gives a COP at 25 °C outdoors, the other at 35 °C. What do you do?",o:["Take the higher number, because the maker has measured it.", "Ask for both at the same outdoor and water temperatures.", "Use the average of both, because the year has cold and hot days."],a:1,w:"At different lifts the numbers say nothing about the machines."}]},
 d6:{t:"Immersion and two-phase cooling",d:"What boils, what does not, and what the lawyers say",h:`
@@ -2095,7 +2112,7 @@ d7:{t:"Noise and vibration",d:"Why a hum at 100 Hz can stop a project",h:`
 <ul><li>Two equal machines are 3 dB louder than one. Ten are 10 dB louder.</li><li>Twice the distance from a small source takes off 6 dB.</li><li>Fan noise follows roughly the fifth power of the speed. Half speed takes off 15 dB.</li></ul>`,
 fig:FIG.noise,cap:"A first estimate, not a noise study. A real one measures the site at night, includes reflections, and looks at each tone.",h2:`
 <h4>The tone is the enemy</h4>
-<p>A fan with six blades at 1,180 turns per minute chops the air 118 times a second. That is a hum at 118 Hz. Low tones travel far, pass through walls, and annoy people more than a rush of the same level. The usual unit, dBA, almost ignores them. So a site can meet its limit in dBA and still ruin a neighbor's sleep. ${L(U.noise,"A 2026 review of data center noise")} describes a site in Virginia where new fans lowered the level from 58 to 65 dBA down to 48 to 55, and suggests looking at the difference between dBC and dBA: 20 dB or more is a warning of low tones.</p>
+<p>A fan with six blades at 1,180 turns per minute chops the air 118 times a second. That is a hum at 118 Hz. Low tones travel far, pass through walls, and annoy people more than a rush of the same level. The usual unit, dBA, weights sound like human hearing, which hears low tones poorly, so it almost ignores them. So a site can meet its limit in dBA and still ruin a neighbor's sleep. ${L(U.noise,"A 2026 review of data center noise")} describes a site in Virginia where new fans lowered the level from 58 to 65 dBA down to 48 to 55, and suggests looking at the difference between dBC, which counts low tones almost fully, and dBA: 20 dB or more is a warning of low tones.</p>
 <h4>What works</h4>
 <p>Large slow fans, coolers that all run slowly rather than half of them fast, distance, a wall close to the source, and silencers on generators. And testing generators at noon, not at night.</p>
 <h4>Vibration</h4>
@@ -2105,7 +2122,7 @@ check:[{k:"u",q:"You replace one machine by four equal ones. How much louder is 
 d8:{t:"Dust, wildfire smoke and corrosive air",d:"What air carries besides heat",h:`
 <p>Air also brings particles and gases. Most sites never notice. A few lose servers to it.</p>
 <h4>Particles</h4>
-<p>Dust insulates fins and blocks filters. Some salts take up water from the air at 60% humidity and become conductive. So the common advice is to stay below 60%. Indoor air usually passes a basic filter (MERV 8), and outdoor air a finer one (MERV 11 to 13).</p>
+<p>Dust insulates fins and blocks filters. Some salts take up water from the air at 60% humidity and become conductive. So the common advice is to stay below 60%. Indoor air usually passes a basic filter (MERV 8), and outdoor air a finer one (MERV 11 to 13). MERV is a US filter rating from 1 to 16. Higher numbers catch finer dust.</p>
 <h4>Gases</h4>
 <p>Sulfur gases from traffic, farms or industry attack copper and silver on circuit boards. The test is cheap: hang small strips of copper and silver in the room for a month and measure the film. ${L(U.dust,"ASHRAE's guidance")} asks for less than 300 ångström of film per month on each. An ångström is a tenth of a millionth of a millimeter.</p>
 <h4>Wildfire smoke</h4>
@@ -2436,7 +2453,7 @@ explain:`
 <p>Think of voltage as pressure and current as flow. The same power can travel as high pressure with little flow, or low pressure with a lot of flow. High pressure needs only a thin pipe. So power travels at high voltage and gets stepped down as late as possible.</p>
 <p>On its way to the rack it meets five machines:</p>
 <ol><li><b>Transformer.</b> Two coils on an iron core. It trades voltage for current and loses 1 to 2% as heat.</li>
-<li><b>Switchgear.</b> Large switches and breakers in steel cabinets. A breaker is a valve that closes the line by itself when something is wrong.</li>
+<li><b>Switchgear.</b> Large electrical switches and breakers in steel cabinets. These switches open and close power lines. They are not the network switches of module 2, which pass data. A breaker is a valve that closes the line by itself when something is wrong.</li>
 <li><b>UPS.</b> Uninterruptible power supply: electronics with a battery. It bridges the seconds and minutes until something else feeds the load.</li>
 <li><b>Busway or cables.</b> The main pipes of the hall, with a tap for each rack.</li>
 <li><b>Power shelf.</b> Inside the rack, it makes direct current, today mostly about 54 volts.</li></ol>
@@ -2475,7 +2492,7 @@ guess:{q:"The batteries last five minutes. The generators start in ten seconds. 
 explain:`
 <p>A good power cut is boring. The lights blink, engines start outside, and users notice nothing. Here is what happens in that minute:</p>
 <div class="scroll"><table><thead><tr><th>Time</th><th>What happens</th><th>What can go wrong</th></tr></thead><tbody>
-<tr><td>0 s</td><td>The batteries feed the computers without a gap.</td><td>An old battery string gives up.</td></tr>
+<tr><td>0 s</td><td>The batteries feed the computers without a gap.</td><td>An old battery string, a row of batteries wired one after another, gives up.</td></tr>
 <tr><td>2 to 5 s</td><td>The controls decide that this is a real power cut and not a flicker, and call the engines.</td><td>The controller itself has no power.</td></tr>
 <tr><td>10 s</td><td>The generators run at full speed.</td><td>A dead starter battery, the most common reason.</td></tr>
 <tr><td>10 to 20 s</td><td>They match each other's rhythm, and the switches move the load to them.</td><td>The switch does not move.</td></tr>
@@ -2608,7 +2625,7 @@ d12:{t:"Protection, grounding and arc flash",d:"What a mechanical engineer must 
 check:[{k:"u",q:"What is the most practical way to make an arc flash weaker?",o:["Use thicker cables", "Make the breaker open faster", "Lower the room temperature"],a:1,w:"Energy grows with time. Milliseconds decide about burns."},
 {k:"w",q:"A breaker near the rack and the main breaker both see the same fault. For uptime, which one should open?",o:["Only the one near the rack","Only the main breaker","Both together"],a:0,w:"Then one rack goes dark and not the hall. This is selectivity."}]},
 d13:{t:"Power quality",d:"When the current is not a clean wave",h:`
-<p>Motors with drives, UPS systems and power supplies do not take current evenly. They take it in bites. The result is a bent wave. You can describe it as the clean 60 Hz wave plus faster ripples, called <b>harmonics</b>.</p>`,
+<p>Motors with variable-speed drives (electronics that change the motor speed), UPS systems and power supplies do not take current evenly. They take it in bites. The result is a bent wave. You can describe it as the clean 60 Hz wave plus faster ripples, called <b>harmonics</b>.</p>`,
 fig:FIG.wave,cap:"The dashed line is the clean wave. The thick line is what flows.",h2:`
 <h4>Why you should care</h4>
 <ul><li>Transformers, cables and motors run hotter at the same power. That heat lands in your rooms.</li><li>Your own pump and fan drives are a main source. Order them with filters or as low-harmonic types, and say so early.</li><li>Generators are softer than the grid, so the same drives bend the voltage more in a power cut. A plant that is fine on the grid can trip on its engines.</li></ul>
@@ -2625,7 +2642,7 @@ fig:FIG.volt,cap:"Real cross-section of the bars, for a cautious 2 A per mm².",
 <h4>What is hard</h4>
 <ul><li><b>Arcs.</b> Alternating current passes through zero 120 times a second, and arcs go out there. Direct current never does. Breakers must be electronic or much larger.</li><li><b>People.</b> Few electricians have worked on 800 V DC in buildings.</li><li><b>Mixed halls.</b> For years, old and new racks will stand side by side, and pumps and fans will still want AC.</li></ul>
 <h4>What changes for cooling</h4>
-<p>Fewer conversion steps mean less heat in electrical rooms and more of it at one place. New “sidecar” cabinets with rectifiers stand beside the racks and need cooling too, often liquid. Ask where the conversion happens, and how many kW it leaves there.</p>`,
+<p>Fewer conversion steps mean less heat in electrical rooms and more of it at one place. New “sidecar” cabinets with rectifiers, which turn AC into DC, stand beside the racks and need cooling too, often liquid. Ask where the conversion happens, and how many kW it leaves there.</p>`,
 check:[{k:"c",q:"A 1 MW rack gets 800 V direct current. How many amperes flow?",v:1250,tol:.01,u:"A",w:"1,000,000 ÷ 800 = 1,250 A. At 54 V it would be 18,519 A."},
 {k:"u",q:"Why is it harder to switch off direct current?",o:["It never passes through zero, so an arc does not go out by itself.","It is always stronger than alternating current.","The wires are thinner."],a:0,w:"AC breakers use the natural zero. DC breakers must create one."}]},
 d15:{t:"Electricity prices and contracts",d:"Why the last kilowatt costs more than the first",h:`
@@ -2935,7 +2952,7 @@ figT:"Roll a rack into the building",figIntro:"The rack must survive three floor
 deeper:`
 <h4>From weight to pressure</h4>
 <div class="eq"><div>Pressure = mass × 9.81 ÷ area</div><div>1,590 kg × 9.81 ÷ 0.72 m² = 21.7 kPa</div></div>
-<p>The minimum in the US load standard for floors with access panels is ${L(U.struct,"100 psf, which is 4.8 kPa")}. An AI rack presses more than four times as hard. The Open Compute specification plans for ${L(U.ocpspec,"3,629 kg on 0.87 m²")}, which is 41 kPa. While the rack rolls, four small wheels carry everything, so movers lay down steel plates.</p>
+<p>The minimum in the US load standard for floors with access panels is ${L(U.struct,"100 psf (pounds per square foot), which is 4.8 kPa")}. An AI rack presses more than four times as hard. The Open Compute specification plans for ${L(U.ocpspec,"3,629 kg on 0.87 m²")}, which is 41 kPa. While the rack rolls, four small wheels carry everything, so movers lay down steel plates.</p>
 <h4>Loads that only you know</h4>
 <p>The structural engineer cannot guess your pipes. A 33 cm steel pipe with water weighs about 170 kg for each meter, and it hangs from the same roof that carries the coolers. A roof has room for snow and people. A dry cooler of 6 tonnes with running fans is another matter. Send a list with weight, position, and what shakes. Send it early, because steel is ordered early.</p>
 <h4>Pipes grow</h4>
@@ -3115,7 +3132,7 @@ fig:FIG.retro,cap:"The part of the heat that stays in the air often decides.",h2
 check:[{k:"c",q:"The air system of an old hall carries 800 kW. New racks have 100 kW each and send 80% into liquid. How many racks can the air system support?",v:40,tol:.001,u:"racks",w:"Each rack leaves 20 kW in the air. 800 ÷ 20 = 40 racks."},
 {k:"w",q:"You install CDUs that give their heat to the hall air. What does the old air system feel?",o:["All of the heat, as if there were no liquid", "Only the 15% that never went into liquid", "Nothing, because the heat is in the coolant"],a:0,w:"Liquid moves the heat from the chip to the CDU, and then it lands in the same room."}]},
 d19:{t:"Supply delays and buying strategy",d:"How to buy things that take two years",h:`
-<p>In 2026 the slowest parts were electrical: ${L(U.cush,"transformers 68 to 113 weeks, generators 60 to 100, medium-voltage switchgear 38 to 63")}. So buying became a design task. You choose the machine that you can get, and design around it.</p>`,
+<p>In 2026 the slowest parts were electrical: ${L(U.cush,"transformers 68 to 113 weeks, generators 60 to 100, medium-voltage switchgear 38 to 63")}. Medium voltage means about 1,000 to 35,000 V. So buying became a design task. You choose the machine that you can get, and design around it.</p>`,
 fig:FIG.delay,cap:"Expected loss is the loss multiplied by its chance.",h2:`
 <h4>Tools that work</h4>
 <ul><li><b>Reserve capacity, not machines.</b> Large buyers book production slots at the factory and name the exact model later.</li><li><b>Two approved models for each item.</b> Draw pipes and floors so that both fit.</li><li><b>Standard sizes.</b> A special pump saves 1% of energy and costs six months when it breaks.</li><li><b>Spare parts in the first order.</b> Seals, a pump motor, control boards, quick connectors. Ask what takes longest to replace.</li></ul>
@@ -4339,6 +4356,87 @@ d14:[EQ("Current at a direct voltage",`${sy("I")} = ${sy("P")} ÷ ${sy("U")}`,[[
 for(const k in EQS)if(MODS[k])MODS[k].eqs=EQS[k].join("");
 for(const k in DIVEQS)if(DIVES[k])DIVES[k].eqs=DIVEQS[k].join("");
 
+/* ---------- words: plain explanations for a mechanical engineer without IT or electrical background ---------- */
+const WORDS=[
+["Computers and networks",[
+ ["Server","One computer without a screen or keyboard, built as a flat drawer that slides into a rack. In an AI rack the drawers are called trays."],
+ ["Compute tray and switch tray","The two kinds of drawers in an AI rack. A compute tray holds GPUs and CPUs. A switch tray holds network switches."],
+ ["Rack","A steel cabinet about 60 cm wide and a little over 2 m high that holds servers stacked like drawers. Power, coolant and network cables come in at the back."],
+ ["Data hall","The room where the racks stand, in rows."],
+ ["Chip","A small piece of silicon with billions of tiny electronic switches, called transistors. All the electricity a chip takes becomes heat."],
+ ["CPU","Central processing unit. The general-purpose chip that runs the program. A few hundred watts."],
+ ["GPU","Graphics processing unit. First built to draw video game images, it does thousands of simple calculations at the same time, which is exactly what AI needs. About 1,000 W or more each, the largest heat source in the hall."],
+ ["Memory","Very fast storage next to the chips that holds the numbers being worked on. It forgets everything when the power goes off."],
+ ["Storage","Disks and flash drives that keep data when the power is off. Slower than memory."],
+ ["Network","The cables and boxes that carry data between computers, and between the site and the outside world."],
+ ["Network switch","A box that passes data between computers, like a telephone exchange. Every GPU has cables to the switches. Not the same thing as an electrical switch."],
+ ["Copper cable and glass fiber","Two ways to carry data. Copper carries an electric signal and needs no extra power, but a very fast signal fades after about 1 to 2 m. Glass fiber carries light over long distances, but each end needs an optical module, a small converter between electricity and light that uses 15 to 30 W."],
+ ["AI model","A very large set of numbers that a program uses to answer questions or make text and pictures."],
+ ["Training","Finding the numbers of an AI model by computing on huge amounts of data. Thousands of GPUs work for weeks on one job. Nobody waits for each single answer."],
+ ["Inference","Using a finished model to answer people. Many small, quick jobs that follow the time of day."],
+ ["Saving the state","A training job stops for a moment to copy all its numbers to storage, so that it can restart from there after a failure instead of from the beginning."],
+ ["IT load, critical load","IT means information technology, so: the power of the computers alone, without cooling and losses. Data centers are sized by it."],
+ ["Colocation, cloud, edge","Three business types. Colocation: an operator owns the building and rents power and space to tenants who bring their own computers. Cloud: one large company owns everything and rents out computing. Edge: small sites close to users."],
+ ["Tenant, operator, utility","The tenant rents the space and power. The operator runs the building. The utility is the company that sells electricity over the grid."]]],
+["Electricity",[
+ ["Voltage and current","Think of voltage as pressure and current as flow. Power = voltage × current. Volts (V) for voltage, amperes (A) for current."],
+ ["AC and DC","Alternating current (AC) changes direction 60 times a second in the US. The grid and motors use it. Direct current (DC) flows one way at a steady voltage. Chips and batteries use it."],
+ ["Three-phase power","Large power uses three wires whose voltages swing one after another, a third of a cycle apart. The total is smooth, and motors run without shaking."],
+ ["kW, kVA and power factor","kW is the power that does work and becomes heat. kVA is voltage × current and sizes cables and transformers. Power factor = kW ÷ kVA, a little below 1."],
+ ["kW and kWh","kW is a rate, like liters per second. kWh is an amount, like liters. 1 kW for 1 hour is 1 kWh."],
+ ["Grid and frequency","The grid is the network of power lines and power plants. Its frequency, 60 Hz in the US, stays steady only while plants make exactly as much as everyone uses."],
+ ["Transformer","Two coils on an iron core that change voltage: high voltage for long distances, low voltage near the load. It loses 1 to 2% as heat."],
+ ["Medium voltage","In buildings: roughly 1,000 to 35,000 V. Data centers often receive 13,800 V."],
+ ["Switchgear","Steel cabinets with large electrical switches and breakers. They decide where power goes, for example from the grid or from the generators."],
+ ["Breaker","An electrical switch that opens by itself when the current is too high, like a relief valve that closes the line."],
+ ["UPS","Uninterruptible power supply. Electronics with batteries that feed the computers without a gap until the generators run. It loses about 4% as heat."],
+ ["Battery string","Batteries wired one after another to reach the voltage of the UPS. One weak battery can stop the whole string."],
+ ["Generator","A large diesel or gas engine that turns an electric generator. It takes over in a power cut after about 10 seconds."],
+ ["Busway and busbar","Busway: a covered copper bar that runs above the racks like a main pipe, with a tap for each rack. Busbar: a copper bar inside the rack that feeds every drawer."],
+ ["Power shelf and rectifier","A rectifier turns AC into DC. A power shelf is a row of rectifiers inside the rack that makes about 50 V DC for the trays."],
+ ["PDU","Power distribution unit. In a rack: the power strip that feeds the equipment. The same name is also used for larger cabinets that share power out to several racks."],
+ ["A and B paths","Two complete, separate power chains to every rack. Each server has two power cords, one to each. Each path must be able to carry everything alone."],
+ ["Variable-speed drive","Electronics that change the speed of a motor, for pumps and fans. Also called VFD."],
+ ["Harmonics","Distortion of the AC wave caused by electronics that draw current in bites. It heats cables and transformers."]]],
+["Cooling",[
+ ["Cold plate","A copper plate with fine channels that sits on a chip. Coolant flows through it and carries the heat away."],
+ ["Thermal paste","A thin layer between chip and cold plate that fills tiny air gaps. Better than air, much worse than copper."],
+ ["Coolant and PG25","The liquid in the rack loop. PG25 is water with 25% propylene glycol and chemicals against corrosion, called inhibitors."],
+ ["Manifold","Two vertical pipes at the back of the rack, one supply and one return, with a quick connector for each drawer."],
+ ["CDU","Coolant distribution unit. A cabinet with pumps, a filter and a heat exchanger that separates the clean rack loop from the building water."],
+ ["TCS and FWS","Technology cooling system: the small, clean loop through the racks. Facility water system: the large building loop that takes the heat outside."],
+ ["Approach","The temperature difference that a heat exchanger cannot close, for example 4 °C between building water in and coolant out."],
+ ["Dry cooler","An outdoor radiator with large fans. Water flows in finned tubes and the air cools it. No water is used, but it can never get colder than the air."],
+ ["Cooling tower","An outdoor unit where part of the water evaporates. It can cool water close to the wet bulb temperature, but it uses water."],
+ ["Chiller","A refrigeration machine. A compressor moves heat from cold water to a warmer place, which costs electricity."],
+ ["COP","Coefficient of performance: heat moved ÷ electricity used. A chiller with COP 4 moves 4 kW of heat for each 1 kW of electricity."],
+ ["Fan wall","A wall of large fans with water coils that cools the air of the hall."],
+ ["Hot aisle and cold aisle","Racks stand in rows that face each other. Cool air enters the servers from the cold aisle at the front, and hot air leaves into the hot aisle at the back."],
+ ["Containment","Doors and a roof that close off an aisle, so hot and cold air cannot mix."],
+ ["Blank panel","A plastic or metal cover for an empty space in a rack, so hot air cannot flow back to the front."],
+ ["Rear-door cooler","A water coil in the back door of a rack that cools the hot air before it leaves the rack."],
+ ["Immersion","Servers that hang in a bath of liquid that does not conduct electricity."],
+ ["Dew point and wet bulb","Dew point: below this surface temperature, water condenses. Wet bulb: the lowest temperature that evaporation can reach. Dry bulb is the normal air temperature."],
+ ["CFM","Cubic feet per minute, the US unit of air flow. 1 m³/s = 2,119 CFM."],
+ ["NPSH","Net positive suction head: how far above boiling the pressure at the pump inlet must stay. Too little and the pump cavitates."]]],
+["Numbers, rules and work",[
+ ["PUE","Power usage effectiveness: energy of the whole site ÷ energy of the computers. 1.2 means 0.2 kWh extra for each kWh of computing."],
+ ["WUE","Water usage effectiveness: liters of water used on site ÷ kWh of the computers."],
+ ["N, N+1, 2N","N units are just enough. N+1 has one spare. 2N is two complete systems."],
+ ["Tier","A rating from the Uptime Institute, I to IV, of what a design can survive."],
+ ["Availability","The share of time that something works, for example 99.99%."],
+ ["Outage","A stop of the service, for example the computers losing power or cooling."],
+ ["Commissioning","Testing a new building in five levels, from each machine in the factory to the whole site under full load with a power cut."],
+ ["Sequence of operations","The written document that says what the controls do: what starts first, what happens when a unit fails, and what each valve does without a signal."],
+ ["MOP, SOP, EOP","Method of procedure for risky work, standard procedure for routine, emergency procedure for bad days."],
+ ["Code, standard, guideline","A code is a rule that a state has made law. A standard or guideline binds only when a law or contract names it."],
+ ["dB, dBA, dBC","Decibels measure sound level: +10 dB is ten times the power. dBA weights the sound like human hearing, which hears low tones poorly. dBC counts low tones almost fully."],
+ ["ppm","Parts per million. 1 ppm is 1 mg in a liter of water."]]]
+];
+function wordsView(m){
+  m.innerHTML=`<h1>Words</h1><p class="lede">The course is written for mechanical engineers. Here are the computer, network and electrical words in plain language, plus the cooling words that are special to data centers. Most are also explained in the text where they first appear.</p>${WORDS.map(([g,list])=>`<h2 style="margin:34px 0 10px">${g}</h2><dl class="words">${list.map(([w,d])=>`<dt>${w}</dt><dd>${d}</dd>`).join("")}</dl>`).join("")}${foot(["home","Course"],null)}`;
+}
+
 /* ---------- cause and effect: predict first, then compare ---------- */
 const AREAS=[["chip","Chip temperature",["colder","same","hotter"]],["loop","Coolant loop: flow and pump work",["less","same","more"]],["heat","Work to push the heat outside",["less","same","more"]],["pow","Peak power from the grid",["less","same","more"]],["wat","Water used on the site",["less","same","more"]],["bld","Building: space and weight",["less","same","more"]],["rel","Risk of a stop",["less","same","more"]],["cost","Total cost",["less","same","more"]]];
 const EFFECTS=[
@@ -4455,7 +4553,7 @@ const modsOf=n=>PHASES[n].mods,divesOf=n=>PHASES[n].dives;
 const partsOf=n=>[...(n===1?["warmup"]:[]),...modsOf(n),"t"+n];
 const phaseOf=v=>{for(const n in PHASES)if([`p${n}`,`t${n}`,`s${n}`,`x${n}`].includes(v)||modsOf(n).includes(v)||divesOf(n).includes(v)||(v==="warmup"&&+n===1))return+n;return 0};
 const OLD={start:"p1",test:"t1",summary:"s1"};
-const TOP={home:"Course",effects:"Cause and effect",sources:"Sources"};
+const TOP={home:"Course",words:"Words",effects:"Cause and effect",sources:"Sources"};
 const here=()=>{let k=location.hash.slice(1);k=OLD[k]||k;return TOP[k]||phaseOf(k)?k:"home"};
 const TICK=`<svg class="tick" viewBox="0 0 14 14" role="img" aria-label="done"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function nav(){
@@ -4547,7 +4645,7 @@ function homeView(m){
   const all=Object.keys(MODS).length,fin=Object.keys(MODS).filter(done).length;
   m.innerHTML=`<h1>Data centers for mechanical engineers</h1>
   <p class="lede">Six phases take you from “what is inside a rack” to designing a 10 MW AI hall and defending it. You guess first, move a figure, calculate, and check yourself.</p>
-  <div class="btns" style="margin:0 0 8px">${nx?`<a class="btn main" href="#${nx}">${any&&nx!=="warmup"?`Continue with ${nameOf(nx).replace(/^[A-Z]/,c=>c.toLowerCase())}`:"Start with the warm-up"}</a>`:`<a class="btn main" href="#m29">You finished. Open the design brief</a>`}<a class="btn" href="#effects">Cause and effect</a></div>
+  <div class="btns" style="margin:0 0 8px">${nx?`<a class="btn main" href="#${nx}">${any&&nx!=="warmup"?`Continue with ${nameOf(nx).replace(/^[A-Z]/,c=>c.toLowerCase())}`:"Start with the warm-up"}</a>`:`<a class="btn main" href="#m29">You finished. Open the design brief</a>`}<a class="btn" href="#effects">Cause and effect</a><a class="btn" href="#words">Words explained</a></div>
   <section class="step"><h3>The six phases</h3><ul class="list">${Object.keys(PHASES).map(n=>{const P=PHASES[n],ps=partsOf(+n),d=ps.filter(done).length;
     return`<li>${card("p"+n,`${n}. ${P.t}`,`${P.after1} <span class="prog" role="img" aria-label="${d} of ${ps.length} parts done"><i style="width:${(d/ps.length*100).toFixed(1)}%"></i></span>`,d===ps.length?"done":d?`${d} of ${ps.length} parts`:`${modsOf(+n).length} modules`)}</li>`}).join("")}</ul>
     <p class="meta">${fin} of ${all} modules done. A module takes about 20 minutes. One a day, with a test day after each phase, takes about five weeks.</p></section>
@@ -4649,7 +4747,7 @@ const MECH=["d4","d5","d6","d7","d10","d18","d21","d23"];
 const tags=a=>`<p class="tags">Trains ${a.length===8?"all eight expert questions":a.map(i=>`question ${i}: ${EXPERT[i-1][0].replace(/\?$/,"").replace(/^./,c=>c.toLowerCase())}`).join("; and ")}.</p>`;
 function moduleView(m,k){
   const x=MODS[k];
-  m.innerHTML=`<h2>${x.n}. ${x.t}</h2>${tags(x.tags)}`;
+  m.innerHTML=`<h2>${x.n}. ${x.t}</h2>${tags(x.tags)}<p class="meta" style="margin:6px 0 0">A word you do not know? See <a href="#words">Words</a>.</p>`;
   if(x.view){x.view(m,k);m.append(h(`<div>${foot(...around(k))}</div>`));return}
   const g=step(k+"-guess","Guess first",`<div class="read"></div>`);m.append(g);
   const rest=h(`<div></div>`);
@@ -4692,9 +4790,9 @@ function render(){
   const v=here(),m=document.getElementById("main");m.innerHTML="";
   const box=h(`<div class="view" id="v-${v}"></div>`);m.append(box);
   if(MODS[v])moduleView(box,v);else if(DIVES[v])diveView(box,v);
-  else if(v==="home")homeView(box);else if(v==="effects")effectsView(box);else if(v==="sources")sourcesView(box);else if(v==="warmup")warmupView(box);
+  else if(v==="home")homeView(box);else if(v==="effects")effectsView(box);else if(v==="words")wordsView(box);else if(v==="sources")sourcesView(box);else if(v==="warmup")warmupView(box);
   else({p:phaseView,t:testView,s:summaryView,x:divesView})[v[0]](box,+v[1]);
-  document.title=v==="home"?DOCTITLE:`${v==="effects"?"Cause and effect":v==="sources"?"Sources":DIVES[v]?DIVES[v].t:v[0]==="p"?PHASES[v[1]].t:nameOf(v)} · ${DOCTITLE}`;
+  document.title=v==="home"?DOCTITLE:`${v==="effects"?"Cause and effect":v==="words"?"Words":v==="sources"?"Sources":DIVES[v]?DIVES[v].t:v[0]==="p"?PHASES[v[1]].t:nameOf(v)} · ${DOCTITLE}`;
   nav();saveNote();
 }
 const DOCTITLE=document.title;
