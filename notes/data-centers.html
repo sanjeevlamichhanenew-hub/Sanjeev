@@ -152,6 +152,28 @@ details>div{padding:2px 0 16px}
 .panel .eq{background:var(--bg)}
 .eqb{background:var(--panel);border-radius:12px;padding:16px 18px;margin:0 0 14px}
 .panel .eqb{background:var(--bg)}
+.rackfig .rk-how{font-size:15.5px;line-height:1.5;margin:0 0 14px;max-width:760px}
+.rk-split{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:0 0 18px;font-size:13.5px;font-weight:600;color:#fff;background:var(--line)}
+.rk-split span{display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;transition:flex-basis .25s}
+.rk-l{background:var(--water)}.rk-a{background:var(--air)}
+.rk-h{margin:16px 0 6px;font-weight:600}.rk-h[data-h="1"]{margin-top:0}
+.prow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;border-top:1px solid var(--line);padding:4px 0}
+.prow .part{all:unset;cursor:pointer;min-height:48px;display:grid;align-content:center;gap:2px;padding:4px 0;border-radius:4px}
+.prow .part:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.prow .pt{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.3}
+.prow .pk{font-variant-numeric:tabular-nums;white-space:nowrap}
+.prow .ps{font-size:13.5px;line-height:1.35;color:var(--soft)}
+.prow .pb{display:block;height:8px;margin-top:4px}.prow .pb i{display:block;height:100%;border-radius:0 4px 4px 0;transition:width .25s}
+.prow.sel .pn{font-weight:600}
+.prow.gone .pn,.prow.gone .ps{text-decoration:line-through;opacity:.55}
+.prow .pa{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.prow .pa .btn{font-size:14.5px;min-height:36px}
+.rk-tot{margin:16px 0 0;font-size:15.5px}
+.rk-eq{margin:18px 0 0}
+.rk-key{list-style:none;padding:0;margin:8px 0 0;font-size:13.5px;line-height:1.4;color:var(--soft)}
+.rk-key li{display:flex;gap:8px;align-items:flex-start;margin:0 0 6px}
+.rk-key .sw{flex:none;width:22px;height:11px;border-radius:2px;margin-top:3px}
+.rk-key .ln{flex:none;width:22px;height:4px;border-radius:2px;margin-top:7px}
 .words{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:10px 22px;margin:0;max-width:880px}
 .words dt{font-weight:600}
 .words dd{margin:0;color:var(--ink)}
@@ -684,7 +706,7 @@ explain:`
 </tbody></table></div>
 <p>All these parts end the same way. Electricity goes in, and heat of the same size comes out. So the electric meter of a rack is also its heat meter.</p>`,
 figT:"Take a rack apart",
-figIntro:"Select a part to see what it does. Take parts out and watch how much heat the liquid and the air still have to carry.",
+figIntro:"Select the name of a part to see what it does and where it sits. Then take a part out, or cool it with liquid, and watch the split between liquid and air, the flows and the drawing change.",
 fig:x=>rackFig(x,"rk",F.rack),
 deeper:`
 <h4>Why the GPUs sit so close together</h4>
@@ -1237,58 +1259,100 @@ function historyFig(host,id,state){
 
 /* ---------- take a rack apart (a teaching split of 130 kW) ---------- */
 const PARTS=[
- {k:"gpu",t:"72 GPUs with their memory",kw:86.4,liq:1,on:"tray",d:"About 1,200 W each. The memory sits on the same package, so one cold plate cools both. This is two thirds of the whole rack."},
- {k:"sw",t:"Switch chips",kw:12.9,liq:1,on:"switch",d:"Nine trays in the middle of the rack connect every GPU with every other GPU. They sit in the middle to keep the copper cables short."},
- {k:"cpu",t:"36 CPUs",kw:11.2,liq:1,on:"tray",d:"About 310 W each. They run the program and hand work to the GPUs."},
- {k:"small",t:"Network cards, storage and small parts",kw:12.5,liq:0,on:"tray",d:"Hundreds of small parts, spread over every tray. A cold plate for each one costs too much, so air cools them. Newer racks move more of them to liquid."},
- {k:"shelf",t:"Power shelves",kw:4,liq:0,on:"power",d:"They turn alternating current into about 50 V direct current. A few percent is lost here."},
- {k:"fans",t:"Fans in the trays",kw:2.5,liq:0,on:"tray",d:"They move the air for the small parts. Fan power follows the cube of the speed, so a warm room costs extra here."},
- {k:"mgmt",t:"Management switches",kw:.5,liq:0,on:"mgmt",d:"Two small switches that let people watch and control the rack."}
+ {k:"gpu",t:"72 GPUs with their memory",s:"The AI chips, about 1,200 W each with the memory on the same package",kw:86.4,liq:1,on:"tray",d:"About 1,200 W each. The memory sits on the same package, so one cold plate cools both. This is two thirds of the whole rack."},
+ {k:"sw",t:"Switch chips",s:"Pass data between the GPUs. The copper cables from every GPU run to them",kw:12.9,liq:1,on:"switch",d:"Nine trays in the middle of the rack connect every GPU with every other GPU. They sit in the middle to keep the copper cables short."},
+ {k:"cpu",t:"36 CPUs",s:"Run the program and hand work to the GPUs, about 310 W each",kw:11.2,liq:1,on:"tray",d:"About 310 W each. They run the program and hand work to the GPUs."},
+ {k:"small",t:"Network cards, storage and small parts",s:"Cards that connect the rack to other racks, disks, and small chips on every tray",kw:12.5,liq:0,on:"tray",d:"Hundreds of small parts, spread over every tray. A cold plate for each one costs too much, so air cools them. Newer racks move more of them to liquid."},
+ {k:"shelf",t:"Power shelves",s:"Turn AC from the building into about 50 V DC for the trays",kw:4,liq:0,on:"power",d:"They turn alternating current into about 50 V direct current. A few percent is lost here, as heat in the air."},
+ {k:"fans",t:"Fans in the trays",s:"Small fans that blow room air over the air-cooled parts",kw:2.5,liq:0,on:"tray",d:"They move the air for the small parts. Fan power follows the cube of the speed, so a warm room costs extra here."},
+ {k:"mgmt",t:"Management switches",s:"Two small switches that let people watch and control the rack",kw:.5,liq:0,on:"mgmt",d:"Two small switches that let people watch and control the rack."}
 ];
 function rackFig(host,id,state){
-  const st=state;st.out=st.out||{};
-  const root=h(`<div class="fig"><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));align-items:start"><div class="draw" style="max-width:270px;width:100%;margin:0 auto"></div><div><div class="rows"></div></div></div><div class="info" aria-live="polite"></div></div>`);
-  host.append(root);const box=root.querySelector(".draw"),rows=root.querySelector(".rows"),info=root.querySelector(".info");
+  const st=state;st.out=st.out||{};st.mv=st.mv||{};
+  const RHO=1.2,CP=1.005,DTA=12,RC=3960,DTL=10;
+  const rowHtml=p=>`<div class="prow" data-row="${p.k}">
+      <button type="button" class="part" id="${id}-p-${p.k}" data-part="${p.k}" aria-pressed="false"><span class="pt"><span class="pn">${p.t}</span><span class="pk"></span></span><span class="ps">${p.s}</span><span class="pb"><i></i></span></button>
+      <span class="pa"><button type="button" class="btn plain" id="${id}-o-${p.k}" data-out="${p.k}" aria-pressed="false">Take out</button>${p.liq?"":`<button type="button" class="btn plain" id="${id}-m-${p.k}" data-mv="${p.k}" aria-pressed="false">Cool with liquid</button>`}</span></div>`;
+  const root=h(`<div class="fig rackfig">
+   <p class="rk-how"><b>How to use it.</b> Each line is one kind of part in our 130 kW rack. <b>Take out</b> is a thought experiment: what if this part made no heat at all? <b>Cool with liquid</b> asks: what if it got a cold plate instead of air? The totals, the split, the air flow below and the drawing change at once. Press again to put the part back.</p>
+   <div class="rk-split" aria-hidden="true"><span class="rk-l"></span><span class="rk-a"></span></div>
+   <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));align-items:start"><div style="max-width:300px;width:100%;margin:0 auto"><div class="draw"></div>
+   <ul class="rk-key">
+    <li><span class="sw" style="background:var(--water);opacity:.75"></span>Blue: the heat of this part goes into liquid, through cold plates.</li>
+    <li><span class="sw" style="background:var(--air)"></span>Green: the heat goes into the room air.</li>
+    <li><span class="sw" style="background:linear-gradient(90deg,var(--water) 0 78%,var(--air) 78%);opacity:.85"></span>Blue with a green end: a compute tray. Its GPUs and CPUs are on liquid, its small parts and fans on air.</li>
+    <li><span class="sw" style="border:1px dashed var(--soft)"></span>Dashed outline: every part in this place is taken out.</li>
+    <li><span class="sw" style="border:2.5px solid var(--ink)"></span>Black frame: where the part you selected sits.</li>
+    <li><span class="ln" style="background:var(--water)"></span>Blue line on the left: cool coolant coming from the CDU, about 45 °C.</li>
+    <li><span class="ln" style="background:var(--heat)"></span>Red line: warm coolant going back to the CDU, about 55 °C.</li>
+    <li>Bars on the right use the same blue and green, so each bar shows where that part's heat goes.</li></ul></div>
+   <div><p class="rk-h" data-h="1"></p><div data-g="1">${PARTS.filter(p=>p.liq).map(rowHtml).join("")}</div><p class="rk-h" data-h="0"></p><div data-g="0">${PARTS.filter(p=>!p.liq).map(rowHtml).join("")}</div><p class="rk-tot" aria-live="polite"></p></div></div>
+   <div class="eqb rk-eq"></div>
+   <div class="info" aria-live="polite"></div></div>`);
+  host.append(root);
+  const box=root.querySelector(".draw"),info=root.querySelector(".info"),eq=root.querySelector(".rk-eq");
   const order=[["power",4],["mgmt",2],["tray",10],["switch",9],["tray",8],["power",4]];
+  const where=p=>st.out[p.k]?"out":p.liq||st.mv[p.k]?"liq":"air";
+  function sums(){let liq=0,air=0;for(const p of PARTS){const w=where(p);if(w==="liq")liq+=p.kw;else if(w==="air")air+=p.kw}return{liq,air,tot:liq+air}}
   function draw(){
     const W=260,x=54,w=150,ph=11.6;let y=14,g="";
     const sel=PARTS.find(p=>p.k===st.sel);
     g+=`<rect x="${x-10}" y="4" width="${w+20}" height="${37*ph+22}" rx="6" fill="var(--panel)" stroke="var(--soft)"/>`;
     const spans=[];
     for(const [kind,n] of order){
-      const y0=y;
+      const y0=y,mine=PARTS.filter(p=>p.on===kind),gone=mine.every(p=>st.out[p.k]),air=mine.some(p=>where(p)==="air"),liq=mine.some(p=>where(p)==="liq");
+      const hot=sel&&sel.on===kind;
       for(let i=0;i<n;i++){
-        const gone=PARTS.filter(p=>p.on===kind).every(p=>st.out[p.k]);
-        const hot=sel&&sel.on===kind;
-        g+=`<rect x="${x}" y="${y}" width="${w}" height="${ph-2}" rx="2" fill="${gone?"transparent":kind==="tray"||kind==="switch"?"var(--water)":"var(--air)"}" fill-opacity="${gone?0:hot?1:sel?.28:.62}" stroke="${gone?"var(--line)":hot?"var(--ink)":"none"}" ${gone?'stroke-dasharray="3 3"':""}/>`;
+        const fill=gone?"transparent":air&&!liq?"var(--air)":"var(--water)";
+        g+=`<rect x="${x}" y="${y}" width="${w}" height="${ph-2}" rx="2" fill="${fill}" fill-opacity="${gone?0:.75}" stroke="${gone?"var(--soft)":"none"}" ${gone?'stroke-dasharray="3 3"':""}/>`;
+        if(!gone&&air&&liq)g+=`<rect x="${x+w-30}" y="${y}" width="30" height="${ph-2}" rx="2" fill="var(--air)" fill-opacity=".9"/>`;
         y+=ph;
       }
+      if(hot)g+=`<rect x="${x-4}" y="${y0-3}" width="${w+8}" height="${y-y0+4}" rx="4" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
       spans.push([kind,y0,y]);
     }
-    const H=y+52;
-    const lab=(t,i,lines)=>{const [,a,b]=spans[i];return `<path d="M${x+w+14} ${a+1}h5V${b-3}h-5" fill="none" stroke="var(--soft)"/>`};
-    g+=spans.map((s,i)=>lab("",i)).join("");
+    const H=y+10;
+    g+=spans.map(([,a,b])=>`<path d="M${x+w+14} ${a+1}h5V${b-3}h-5" fill="none" stroke="var(--soft)"/>`).join("");
     g+=`<path d="M${x-18} 16V${y-4}" stroke="var(--water)" stroke-width="5"/><path d="M${x-28} 16V${y-4}" stroke="var(--heat)" stroke-width="5"/>`;
-    g+=words(["Two manifolds bring","coolant in and out"],x-32,y+30,{size:13,anchor:"start",fill:"var(--soft)"});
     const names=[["Power"],["Mgmt"],["10","trays"],["9","switch","trays"],["8","trays"],["Power"]];
     g+=spans.map(([,a,b],i)=>words(names[i],x+w+24,(a+b)/2+4-(names[i].length-1)*8,{size:13,anchor:"start"})).join("");
-    box.innerHTML=`<svg viewBox="0 0 ${W+8} ${H}" role="img" aria-label="Front view of a rack. From top to bottom: four power shelves, two management switches, ten compute trays, nine switch trays, eight compute trays and four power shelves.">${g}</svg>`;
+    box.innerHTML=`<svg viewBox="0 0 ${W+8} ${H}" role="img" aria-label="Front view of a rack. From top to bottom: four power shelves, two management switches, ten compute trays, nine switch trays, eight compute trays and four power shelves. Blue means cooled by liquid, green means cooled by air. Compute trays are blue with a green end, because their chips are on liquid and their small parts on air.">${g}</svg>`;
   }
-  function text(){
-    const kept=PARTS.filter(p=>!st.out[p.k]),liq=kept.filter(p=>p.liq).reduce((a,p)=>a+p.kw,0),air=kept.filter(p=>!p.liq).reduce((a,p)=>a+p.kw,0),max=86.4;
-    const foc=document.activeElement&&rows.contains(document.activeElement)?document.activeElement.id:null;
-    rows.innerHTML=[1,0].map(m=>`<p style="margin:${m?0:16}px 0 6px;font-weight:600">${m?`Heat into liquid: ${fmt(liq,1)} kW`:`Heat into air: ${fmt(air,1)} kW`}</p>`+PARTS.filter(p=>p.liq===m).map(p=>`<div style="display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;border-top:1px solid var(--line)">
-      <button type="button" class="part" id="${id}-p-${p.k}" data-part="${p.k}" aria-pressed="${st.sel===p.k}" style="all:unset;cursor:pointer;min-height:48px;display:grid;align-content:center;padding:4px 0;${st.out[p.k]?"opacity:.45":""}"><span style="display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.3;${st.sel===p.k?"font-weight:600":""}"><span>${p.t}</span><span style="font-variant-numeric:tabular-nums;white-space:nowrap">${fmt(p.kw,1)} kW</span></span><span style="display:block;height:8px;margin-top:5px;border-radius:0 4px 4px 0;width:${Math.max(.8,p.kw/max*100)}%;background:${m?"var(--water)":"var(--air)"}"></span></button>
-      <button type="button" class="btn plain" id="${id}-o-${p.k}" data-out="${p.k}" aria-label="${st.out[p.k]?"Put back":"Take out"}: ${p.t}" style="font-size:15px">${st.out[p.k]?"Put back":"Take out"}</button></div>`).join("")).join("")+
-      `<p style="margin:16px 0 0;font-size:15.5px"><b>Total ${fmt(liq+air,1)} kW.</b> ${liq+air?`Liquid carries ${fmt(liq/(liq+air)*100)}%, and air carries ${fmt(air/(liq+air)*100)}%. The air part needs ${fmt(air*.0691,2)} m³ of air each second.`:"The rack is empty."}</p>`;
+  function update(){
+    const {liq,air,tot}=sums(),max=86.4;
+    for(const p of PARTS){
+      const row=root.querySelector(`[data-row="${p.k}"]`),w=where(p);
+      row.classList.toggle("gone",w==="out");row.classList.toggle("sel",st.sel===p.k);
+      row.querySelector(".part").setAttribute("aria-pressed",String(st.sel===p.k));
+      row.querySelector(".pk").textContent=w==="out"?"0 kW (taken out)":`${fmt(p.kw,1)} kW${!p.liq&&w==="liq"?", now in liquid":""}`;
+      const bar=row.querySelector(".pb i");bar.style.width=`${w==="out"?0:Math.max(.8,p.kw/max*100)}%`;bar.style.background=w==="liq"?"var(--water)":"var(--air)";
+      const ob=row.querySelector("[data-out]");ob.textContent=w==="out"?"Put back":"Take out";ob.setAttribute("aria-pressed",String(w==="out"));ob.setAttribute("aria-label",`${w==="out"?"Put back":"Take out"}: ${p.t}`);
+      const mb=row.querySelector("[data-mv]");if(mb){mb.textContent=st.mv[p.k]?"Back to air":"Cool with liquid";mb.setAttribute("aria-pressed",String(!!st.mv[p.k]));mb.disabled=w==="out";mb.setAttribute("aria-label",`${st.mv[p.k]?"Back to air":"Cool with liquid"}: ${p.t}`)}
+    }
+    root.querySelector('[data-h="1"]').textContent=`Heat into liquid: ${fmt(liq,1)} kW`;
+    root.querySelector('[data-h="0"]').textContent=`Heat into air: ${fmt(air,1)} kW`;
+    const sp=root.querySelector(".rk-split");sp.querySelector(".rk-l").style.flexBasis=`${tot?liq/tot*100:0}%`;sp.querySelector(".rk-a").style.flexBasis=`${tot?air/tot*100:0}%`;
+    sp.querySelector(".rk-l").textContent=tot&&liq/tot>.08?`Liquid ${fmt(liq,1)} kW`:"";sp.querySelector(".rk-a").textContent=tot&&air/tot>.08?`Air ${fmt(air,1)} kW`:"";
+    const removed=PARTS.filter(p=>st.out[p.k]).length,moved=PARTS.filter(p=>st.mv[p.k]&&!st.out[p.k]).length;
+    root.querySelector(".rk-tot").innerHTML=`<b>Total ${fmt(tot,1)} kW${tot<130-1e-6?` instead of 130 kW`:""}.</b> ${tot?`Liquid carries ${fmt(liq/tot*100)}%, and air carries ${fmt(air/tot*100)}%.`:"The rack makes no heat."}${removed||moved?` ${removed?`${removed} part${removed>1?"s":""} taken out. `:""}${moved?`${moved} moved to liquid.`:""}`:""}`;
+    const vA=air/(RHO*CP*DTA),vL=liq/(RC*DTL)*1000;
+    eq.innerHTML=`<p class="eqt">How the flows are worked out</p>
+      <div class="eqf"><i>V̇</i><sub>air</sub> = <i>Q</i><sub>air</sub> ÷ (<i>ρ</i> × <i>c</i><sub>p</sub> × Δ<i>T</i><sub>air</sub>) = ${fmt(air,1)} ÷ (1.2 × 1.005 × 12) = <b>${fmt(vA,2)} m³/s</b> (${fmt(vA*2119)} CFM)<br><i>V̇</i><sub>liq</sub> = <i>Q</i><sub>liq</sub> ÷ (<i>ρc</i> × Δ<i>T</i><sub>liq</sub>) = ${fmt(liq,1)} ÷ (3,960 × 10) = <b>${fmt(vL,2)} L/s</b></div>
+      <dl class="sym"><dt><i>V̇</i><sub>air</sub></dt><dd>air that must flow through the rack each second <span class="u">[m³/s]</span></dd><dt><i>Q</i><sub>air</sub>, <i>Q</i><sub>liq</sub></dt><dd>heat that goes into the air and into the liquid, the two headings above <span class="u">[kW]</span></dd><dt><i>ρ</i></dt><dd>density of air, about 1.2 <span class="u">[kg/m³]</span></dd><dt><i>c</i><sub>p</sub></dt><dd>specific heat of air, about 1.005 <span class="u">[kJ/(kg·K)]</span></dd><dt>Δ<i>T</i><sub>air</sub></dt><dd>how much the air warms from the front of the rack to the back, 12 here <span class="u">[K]</span></dd><dt><i>V̇</i><sub>liq</sub></dt><dd>coolant flow <span class="u">[L/s]</span></dd><dt><i>ρc</i></dt><dd>heat that one cubic meter of PG25 coolant stores for each degree, about 3,960 <span class="u">[kJ/(m³·K)]</span></dd><dt>Δ<i>T</i><sub>liq</sub></dt><dd>how much the coolant warms in the rack, 10 here <span class="u">[K]</span></dd></dl>
+      <p class="eqn">1 m³/s = 2,119 CFM (cubic feet per minute). 1 m³ = 1,000 L.</p>`;
     const p=PARTS.find(p=>p.k===st.sel);
-    info.innerHTML=p?`<h4>${p.t}</h4><p>${p.d}</p>`:`<p>Select a part. The numbers are a teaching split that adds up to our 130 kW example. The counts of trays, shelves, GPUs and CPUs follow ${L(SRC.gb200,"NVIDIA's guide")}. Each maker publishes its own split.</p>`;
-    if(foc){const f=document.getElementById(foc);f&&f.focus({preventScroll:true})}
+    info.innerHTML=p?`<h4>${p.t}</h4><p>${p.d}</p>`:`<p>Select the name of a part to read what it does and to see where it sits in the rack. The numbers are a teaching split that adds up to our 130 kW example. The counts of trays, shelves, GPUs and CPUs follow ${L(SRC.gb200,"NVIDIA's guide")}. Each maker publishes its own split.</p>`;
+    draw();
   }
-  const all=()=>{text();draw()};
-  root.addEventListener("click",e=>{const p=e.target.closest("[data-part]"),o=e.target.closest("[data-out]");
-    if(p){st.sel=p.dataset.part;all()}else if(o){const k=o.dataset.out;if(st.out[k])delete st.out[k];else st.out[k]=1;st.sel=k;all()}});
-  all();
+  root.addEventListener("click",e=>{
+    const b=e.target.closest("button");if(!b||!root.contains(b))return;
+    if(b.dataset.part){st.sel=b.dataset.part}
+    else if(b.dataset.out){const k=b.dataset.out;if(st.out[k])delete st.out[k];else st.out[k]=1;st.sel=k}
+    else if(b.dataset.mv){const k=b.dataset.mv;if(st.mv[k])delete st.mv[k];else st.mv[k]=1;st.sel=k}
+    else return;
+    update();
+  });
+  update();
 }
 
 /* ---------- two data centers side by side ---------- */
